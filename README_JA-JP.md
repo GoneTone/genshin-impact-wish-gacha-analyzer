@@ -29,9 +29,11 @@ Android 版は通信を傍受せず、システムログを読み取って、原
 
 ## ソフトのダウンロード
 
-本ソフトはインストールや実行の際に、ウイルス対策ソフトにブロックされることがあります。これは、本ソフトがローカルのルート証明書を自ら生成・インストールし、更新を押した際に原神の WebView の祈願履歴リクエストを傍受するために一時的にシステムプロキシを設定するためで、こうした挙動がマルウェアと似ているからです。ただし、本ソフトが傍受するのは `*.hoyoverse.com` 上の `getGachaLog`（祈願）と `getBeyondGachaLog`（星願）という 2 つの祈願履歴 API のみで、証明書もお使いのパソコン内にしか残りません。正常に動作しない場合は、ウイルス対策ソフトを一度無効にしてから実行してみてください。本ソフトは無害であることを保証します。
+<a href="https://play.google.com/store/apps/details?id=tw.reh.genshin.gacha"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" alt="Google Play で手に入れよう" height="80"></a> <a href="https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/releases/latest"><img src="docs/images/ja-JP/download-windows.svg" alt="Windows 版をダウンロード" height="80"></a>
 
-<https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/releases>
+Windows 版はインストールや実行の際に、ウイルス対策ソフトにブロックされることがあります。これは、本ソフトがローカルのルート証明書を自ら生成・インストールし、更新を押した際に原神の WebView の祈願履歴リクエストを傍受するために一時的にシステムプロキシを設定するためで、こうした挙動がマルウェアと似ているからです。ただし、本ソフトが傍受するのは `*.hoyoverse.com` 上の `getGachaLog`（祈願）と `getBeyondGachaLog`（星願）という 2 つの祈願履歴 API のみで、証明書もお使いのパソコン内にしか残りません。正常に動作しない場合は、ウイルス対策ソフトを一度無効にしてから実行してみてください。本ソフトは無害であることを保証します。
+
+<sub>Google Play および Google Play ロゴは Google LLC の商標です。</sub>
 
 ### 他のゲームに対応したバージョンもあります
 

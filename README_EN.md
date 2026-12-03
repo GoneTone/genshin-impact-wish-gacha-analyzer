@@ -29,9 +29,11 @@ Please help us translate this software.
  
 ## Download Software
  
-The utility may trigger anti-virus software during installation and execution. This is because it generates and installs a local root certificate, and briefly configures a system proxy when you press *Update* to intercept the in-game WebView's wish history request — behavior that resembles malware. However, the utility only intercepts the `getGachaLog` (Wish) and `getBeyondGachaLog` (Ode) wish-history endpoints on `*.hoyoverse.com`, and the certificate stays on your computer. If the utility doesn't function correctly, please try disabling any anti-virus software you have installed. We guarantee this utility is safe and virus-free.
+<a href="https://play.google.com/store/apps/details?id=tw.reh.genshin.gacha"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a> <a href="https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/releases/latest"><img src="docs/images/en/download-windows.svg" alt="Download for Windows" height="80"></a>
 
-<https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/releases>
+The Windows version may trigger anti-virus software during installation and execution. This is because it generates and installs a local root certificate, and briefly configures a system proxy when you press *Update* to intercept the in-game WebView's wish history request — behavior that resembles malware. However, the utility only intercepts the `getGachaLog` (Wish) and `getBeyondGachaLog` (Ode) wish-history endpoints on `*.hoyoverse.com`, and the certificate stays on your computer. If the utility doesn't function correctly, please try disabling any anti-virus software you have installed. We guarantee this utility is safe and virus-free.
+
+<sub>Google Play and the Google Play logo are trademarks of Google LLC.</sub>
 
 ### Versions for Other Games
 

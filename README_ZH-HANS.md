@@ -29,9 +29,11 @@ Android 版不拦截连接，改为读取系统 log，从中找出原神打开�
 
 ## 下载软件
 
-软件在安装或运行时有可能会被杀毒软件拦截。原因是本软件会自行生成并安装一张本机根证书，并在按下更新时短暂设置系统代理以拦截原神 WebView 的卡池历史请求——这类行为与恶意程序相似，但本软件只拦截 `*.hoyoverse.com` 上的 `getGachaLog`（祈愿）与 `getBeyondGachaLog`（颂愿）这两条卡池历史 API，且证书只留在您的电脑上。如果无法正常运行，请尝试关闭杀毒软件后再运行试试，本软件保证无毒。
+<a href="https://play.google.com/store/apps/details?id=tw.reh.genshin.gacha"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/zh-cn_badge_web_generic.png" alt="去 Google Play 下载" height="80"></a> <a href="https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/releases/latest"><img src="docs/images/zh-Hans/download-windows.svg" alt="立即下载 Windows 版" height="80"></a>
 
-<https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/releases>
+Windows 版在安装或运行时有可能会被杀毒软件拦截。原因是本软件会自行生成并安装一张本机根证书，并在按下更新时短暂设置系统代理以拦截原神 WebView 的卡池历史请求——这类行为与恶意程序相似，但本软件只拦截 `*.hoyoverse.com` 上的 `getGachaLog`（祈愿）与 `getBeyondGachaLog`（颂愿）这两条卡池历史 API，且证书只留在您的电脑上。如果无法正常运行，请尝试关闭杀毒软件后再运行试试，本软件保证无毒。
+
+<sub>Google Play 和 Google Play 徽标是 Google LLC 的商标。</sub>
 
 ### 也有支持其他游戏的版本
 
