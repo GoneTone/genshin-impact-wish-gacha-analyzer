@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "På Samsung-enheder: Hvis trådløs fejlretning ikke kan slås til, skal du gå til \"Indstillinger\" → \"Sikkerhed og fortrolighed\" → \"Automatisk blokering\" og slå den fra.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Kunne ikke oprette forbindelse til trådløs fejlretning. Parringen er muligvis udløbet; par igen.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Tryk på knappen nedenfor for at åbne Trådløs fejlretning\n2. Slå \"Brug trådløs fejlretning\" til, og tryk på \"Par enhed ved hjælp af en parringskode\"\n3. Stryg ned fra toppen af skærmen, og indtast i appens notifikation den 6-cifrede parringskode, der vises på parringsskærmen for Trådløs fejlretning",
+  "setupStepPairBody": "1. Tryk på knappen nedenfor for at åbne Trådløs fejlretning\n2. Slå \"Trådløs fejlretning\" til, og tryk på \"Par enhed ved hjælp af en parringskode\"\n3. Stryg ned fra toppen af skærmen, og indtast i appens notifikation den 6-cifrede parringskode, der vises på parringsskærmen for Trådløs fejlretning",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Samsung-enheder: Hvis kontakten \"Trådløs fejlretning\" er grå og ikke reagerer, skal du gå til \"Indstillinger\" → \"Sikkerhed og fortrolighed\" → \"Automatisk blokering\" og slå den fra.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Venter på, at du indtaster parringskoden i notifikationen...\nIndtast den, mens parringsskærmen i Trådløs fejlretning stadig er åben.",
   "@setupWaitingCode": {

@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Op Samsung-apparaten: Als draadloze foutopsporing niet kan worden ingeschakeld, ga dan naar \"Instellingen\" → \"Beveiliging en privacy\" → \"Automatisch blokkeren\" en zet dit uit.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Kan geen verbinding maken met draadloze foutopsporing. De koppeling is mogelijk verlopen; koppel opnieuw.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Tik op de knop hieronder om Draadloze foutopsporing te openen\n2. Zet \"Draadloze foutopsporing gebruiken\" aan en tik op \"Apparaat koppelen met koppelingscode\"\n3. Veeg vanaf de bovenkant van het scherm omlaag en voer in de melding van deze app de 6-cijferige koppelingscode in die op het koppelingsscherm van Draadloze foutopsporing wordt getoond",
+  "setupStepPairBody": "1. Tik op de knop hieronder om Draadloze foutopsporing te openen\n2. Zet \"Draadloze foutopsporing\" aan en tik op \"Apparaat koppelen met koppelingscode\"\n3. Veeg vanaf de bovenkant van het scherm omlaag en voer in de melding van deze app de 6-cijferige koppelingscode in die op het koppelingsscherm van Draadloze foutopsporing wordt getoond",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Samsung-apparaten: Als de schakelaar \"Draadloze foutopsporing\" grijs is en niet reageert, ga dan naar \"Instellingen\" → \"Beveiliging en privacy\" → \"Automatisch blokkeren\" en zet dit uit.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Wachten tot je de koppelingscode in de melding invoert...\nVoer de code in terwijl het koppelingsscherm van Draadloze foutopsporing nog open is.",
   "@setupWaitingCode": {

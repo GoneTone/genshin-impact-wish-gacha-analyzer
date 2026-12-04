@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "En dispositivos Samsung: si no se puede activar la depuración inalámbrica, ve a \"Ajustes\" → \"Seguridad y privacidad\" → \"Bloqueador automático\" y desactívalo.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "No se pudo conectar con la depuración inalámbrica. Puede que la vinculación haya caducado; vuelve a vincular.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Toca el botón de abajo para abrir Depuración inalámbrica\n2. Activa \"Usar depuración inalámbrica\" y toca \"Vincular dispositivo con código de vinculación\"\n3. Desliza hacia abajo desde la parte superior de la pantalla y, en la notificación de esta app, introduce el código de vinculación de 6 dígitos que aparece en la pantalla de vinculación de Depuración inalámbrica",
+  "setupStepPairBody": "1. Toca el botón de abajo para abrir Depuración inalámbrica\n2. Activa \"Depuración inalámbrica\" y toca \"Vincular dispositivo con código de vinculación\"\n3. Desliza hacia abajo desde la parte superior de la pantalla y, en la notificación de esta app, introduce el código de vinculación de 6 dígitos que aparece en la pantalla de vinculación de Depuración inalámbrica",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Dispositivos Samsung: si el interruptor de \"Depuración inalámbrica\" está en gris y no responde, ve a \"Ajustes\" → \"Seguridad y privacidad\" → \"Bloqueador automático\" y desactívalo.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Esperando a que introduzcas el código de vinculación en la notificación...\nIntrodúcelo mientras la pantalla de vinculación de Depuración inalámbrica siga abierta.",
   "@setupWaitingCode": {

@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Auf Samsung-Geräten: Wenn sich Debugging über WLAN nicht einschalten lässt, öffne „Einstellungen“ → „Sicherheit und Datenschutz“ → „Automatische Sperre“ und deaktiviere sie.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Verbindung zu Debugging über WLAN fehlgeschlagen. Die Kopplung ist möglicherweise abgelaufen; bitte kopple erneut.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Tippe unten auf die Schaltfläche, um „Debugging über WLAN“ zu öffnen\n2. Aktiviere „Debugging über WLAN verwenden“ und tippe auf „Gerät über einen Kopplungscode koppeln“\n3. Wische vom oberen Bildschirmrand nach unten und gib in der Benachrichtigung dieser App den 6-stelligen Kopplungscode ein, der auf dem Kopplungsbildschirm von „Debugging über WLAN“ angezeigt wird",
+  "setupStepPairBody": "1. Tippe unten auf die Schaltfläche, um „Debugging über WLAN“ zu öffnen\n2. Aktiviere „Debugging über WLAN“ und tippe auf „Gerät über einen Kopplungscode koppeln“\n3. Wische vom oberen Bildschirmrand nach unten und gib in der Benachrichtigung dieser App den 6-stelligen Kopplungscode ein, der auf dem Kopplungsbildschirm von „Debugging über WLAN“ angezeigt wird",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Samsung-Geräte: Wenn der Schalter „Debugging über WLAN“ grau ist und nicht reagiert, öffne „Einstellungen“ → „Sicherheit und Datenschutz“ → „Automatische Sperre“ und deaktiviere sie.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Warte auf die Eingabe des Kopplungscodes in der Benachrichtigung...\nGib ihn ein, solange der Kopplungsbildschirm unter „Debugging über WLAN“ noch geöffnet ist.",
   "@setupWaitingCode": {

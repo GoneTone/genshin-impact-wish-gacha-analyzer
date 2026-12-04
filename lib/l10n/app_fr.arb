@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Sur les appareils Samsung : si le débogage sans fil ne peut pas être activé, allez dans « Paramètres » → « Sécurité et confidentialité » → « Bloqueur automatique » et désactivez-le.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Impossible de se connecter au débogage sans fil. L'association a peut-être expiré ; veuillez associer à nouveau.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Appuyez sur le bouton ci-dessous pour ouvrir Débogage sans fil\n2. Activez « Utiliser le débogage sans fil » et appuyez sur « Associer l'appareil avec un code d'association »\n3. Balayez l'écran vers le bas depuis le haut et, dans la notification de cette application, saisissez le code d'association à 6 chiffres affiché sur l'écran d'association de Débogage sans fil",
+  "setupStepPairBody": "1. Appuyez sur le bouton ci-dessous pour ouvrir Débogage sans fil\n2. Activez « Débogage sans fil » et appuyez sur « Associer l'appareil avec un code d'association »\n3. Balayez l'écran vers le bas depuis le haut et, dans la notification de cette application, saisissez le code d'association à 6 chiffres affiché sur l'écran d'association de Débogage sans fil",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Appareils Samsung : si l'interrupteur « Débogage sans fil » est grisé et ne répond pas, allez dans « Paramètres » → « Sécurité et confidentialité » → « Bloqueur automatique » et désactivez-le.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "En attente de la saisie du code d'association dans la notification...\nSaisissez-le pendant que l'écran d'association du débogage sans fil est encore ouvert.",
   "@setupWaitingCode": {

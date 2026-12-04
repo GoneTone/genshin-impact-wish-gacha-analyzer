@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Samsung 端末でワイヤレスデバッグをオンにできない場合は、「設定」→「セキュリティおよびプライバシー」→「自動ブロッカー」をオフにしてください。",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "ワイヤレスデバッグに接続できません。ペア設定が無効になった可能性があります。もう一度ペア設定してください。",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. 下のボタンで「ワイヤレスデバッグ」を開く\n2. 「ワイヤレスデバッグを使用」をオンにして「ペア設定コードによるデバイスのペア設定」をタップ\n3. 画面上部から下にスワイプし、このアプリの通知に、「ワイヤレスデバッグ」のペア設定画面に表示された 6 桁のペア設定コードを入力",
+  "setupStepPairBody": "1. 下のボタンで「ワイヤレスデバッグ」を開く\n2. 「ワイヤレスデバッグ」をオンにして「ペア設定コードによるデバイスのペア設定」をタップ\n3. 画面上部から下にスワイプし、このアプリの通知に、「ワイヤレスデバッグ」のペア設定画面に表示された 6 桁のペア設定コードを入力",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Samsung 端末：「ワイヤレスデバッグ」のスイッチがグレーで反応しない場合は、「設定」→「セキュリティおよびプライバシー」→「自動ブロッカー」をオフにしてください。",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "通知からペア設定コードを入力してください...\nワイヤレスデバッグのペア設定画面を開いたまま入力してください。",
   "@setupWaitingCode": {

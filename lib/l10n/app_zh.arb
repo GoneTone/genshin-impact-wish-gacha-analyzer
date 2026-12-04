@@ -984,6 +984,10 @@
   "@logUnavailableNoWifi": {"description": "Reason shown when the device is not on Wi-Fi"},
   "logRootDeniedHint": "偵測到 root，但本 App 沒有取得 root 授權。如果要用 root 讀取，請到 root 工具（例如 Magisk 的「超級使用者」）允許本 App，回到本 App 就會自動重試。",
   "@logRootDeniedHint": {"description": "Hint shown when the device is rooted but root access was not granted"},
+  "logSamsungAutoBlockerHint": "三星裝置如果無法開啟無線偵錯，請到「設定」→「安全性與隱私權」→「自動封鎖程式」把它關閉。",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "連不上無線偵錯。可能是配對已失效，請重新配對。",
   "@logUnavailableAdbFailed": {"description": "Reason shown when connecting to wireless debugging failed"},
   "logUnavailableWirelessOff": "你的裝置不允許本 App 自動開啟無線偵錯。請在無線偵錯頁打開開關，再回到本 App，就會自動繼續。",
@@ -1100,9 +1104,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. 按下方按鈕，會跳到「無線偵錯」\n2. 打開「使用無線偵錯功能」，點「使用配對碼配對裝置」\n3. 從螢幕頂端往下拉，在本 App 的通知中，輸入「無線偵錯」配對畫面上顯示的 6 位數配對碼",
+  "setupStepPairBody": "1. 按下方按鈕，會跳到「無線偵錯」\n2. 打開「無線偵錯」，點「使用配對碼配對裝置」\n3. 從螢幕頂端往下拉，在本 App 的通知中，輸入「無線偵錯」配對畫面上顯示的 6 位數配對碼",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "三星裝置：如果「無線偵錯」的開關是灰色、按了沒反應，請到「設定」→「安全性與隱私權」→「自動封鎖程式」把它關閉。",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "等待你在通知輸入配對碼...\n配對碼要在「無線偵錯」的配對畫面開著時輸入。",
   "@setupWaitingCode": {

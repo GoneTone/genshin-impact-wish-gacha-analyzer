@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "On Samsung devices: If wireless debugging can't be turned on, go to \"Settings\" → \"Security and privacy\" → \"Auto Blocker\" and turn it off.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Couldn't connect to wireless debugging. The pairing may have expired; please pair again.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Tap the button below to open Wireless debugging\n2. Turn on \"Use wireless debugging\" and tap \"Pair device with pairing code\"\n3. Swipe down from the top of the screen and, in this app's notification, enter the 6-digit pairing code shown on the Wireless debugging pairing screen",
+  "setupStepPairBody": "1. Tap the button below to open Wireless debugging\n2. Turn on \"Wireless debugging\" and tap \"Pair device with pairing code\"\n3. Swipe down from the top of the screen and, in this app's notification, enter the 6-digit pairing code shown on the Wireless debugging pairing screen",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Samsung devices: If the \"Wireless debugging\" switch is greyed out and doesn't respond, go to \"Settings\" → \"Security and privacy\" → \"Auto Blocker\" and turn it off.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Waiting for you to enter the pairing code in the notification...\nEnter it while the pairing screen in Wireless debugging is still open.",
   "@setupWaitingCode": {

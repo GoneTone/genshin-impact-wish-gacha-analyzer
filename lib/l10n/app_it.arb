@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Sui dispositivi Samsung: se non riesci ad attivare il debug wireless, vai in «Impostazioni» → «Sicurezza e privacy» → «Blocco automatico» e disattivalo.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Impossibile connettersi al debug wireless. L'accoppiamento potrebbe essere scaduto; effettua di nuovo l'accoppiamento.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Tocca il pulsante qui sotto per aprire Debug wireless\n2. Attiva «Usa debug wireless» e tocca «Accoppia dispositivo con codice di accoppiamento»\n3. Scorri verso il basso dalla parte superiore dello schermo e, nella notifica di questa app, inserisci il codice di accoppiamento a 6 cifre mostrato nella schermata di accoppiamento di Debug wireless",
+  "setupStepPairBody": "1. Tocca il pulsante qui sotto per aprire Debug wireless\n2. Attiva «Debug wireless» e tocca «Accoppia dispositivo con codice di accoppiamento»\n3. Scorri verso il basso dalla parte superiore dello schermo e, nella notifica di questa app, inserisci il codice di accoppiamento a 6 cifre mostrato nella schermata di accoppiamento di Debug wireless",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Dispositivi Samsung: se l'interruttore «Debug wireless» è grigio e non risponde, vai in «Impostazioni» → «Sicurezza e privacy» → «Blocco automatico» e disattivalo.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "In attesa che inserisci il codice di accoppiamento nella notifica...\nInseriscilo mentre la schermata di accoppiamento di Debug wireless è ancora aperta.",
   "@setupWaitingCode": {

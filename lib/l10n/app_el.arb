@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Σε συσκευές Samsung: Αν δεν είναι δυνατή η ενεργοποίηση του ασύρματου εντοπισμού σφαλμάτων, μεταβείτε στις «Ρυθμίσεις» → «Ασφάλεια και απόρρητο» → «Εργαλείο αυτόματου αποκλεισμού» και απενεργοποιήστε το.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Δεν ήταν δυνατή η σύνδεση στον ασύρματο εντοπισμό σφαλμάτων. Η σύζευξη ίσως έχει λήξει. Κάντε ξανά σύζευξη.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Πατήστε το παρακάτω κουμπί για να ανοίξετε τον Ασύρματο εντοπισμό σφαλμάτων\n2. Ενεργοποιήστε τη «Χρήση ασύρματου εντοπισμού σφαλμάτων» και πατήστε «Σύζευξη συσκευής με κωδικό σύζευξης»\n3. Σύρετε προς τα κάτω από το επάνω μέρος της οθόνης και, στην ειδοποίηση αυτής της εφαρμογής, εισαγάγετε τον 6ψήφιο κωδικό σύζευξης που εμφανίζεται στην οθόνη σύζευξης του Ασύρματου εντοπισμού σφαλμάτων",
+  "setupStepPairBody": "1. Πατήστε το παρακάτω κουμπί για να ανοίξετε τον Ασύρματο εντοπισμό σφαλμάτων\n2. Ενεργοποιήστε τον «Ασύρματο εντοπισμό σφαλμάτων» και πατήστε «Σύζευξη συσκευής με κωδικό σύζευξης»\n3. Σύρετε προς τα κάτω από το επάνω μέρος της οθόνης και, στην ειδοποίηση αυτής της εφαρμογής, εισαγάγετε τον 6ψήφιο κωδικό σύζευξης που εμφανίζεται στην οθόνη σύζευξης του Ασύρματου εντοπισμού σφαλμάτων",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Συσκευές Samsung: Αν ο διακόπτης «Ασύρματος εντοπισμός σφαλμάτων» είναι γκρι και δεν αντιδρά, μεταβείτε στις «Ρυθμίσεις» → «Ασφάλεια και απόρρητο» → «Εργαλείο αυτόματου αποκλεισμού» και απενεργοποιήστε το.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Αναμονή για εισαγωγή του κωδικού σύζευξης στην ειδοποίηση...\nΕισαγάγετέ τον ενώ η οθόνη σύζευξης του ασύρματου εντοπισμού σφαλμάτων είναι ακόμα ανοιχτή.",
   "@setupWaitingCode": {

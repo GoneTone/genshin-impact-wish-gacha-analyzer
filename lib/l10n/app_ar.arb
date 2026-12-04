@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "على أجهزة Samsung: إذا تعذّر تشغيل تصحيح الأخطاء اللاسلكي، فانتقل إلى «الضبط» ← «الحماية والخصوصية» ← «أداة الحظر التلقائي» وأوقفها.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "تعذّر الاتصال بتصحيح الأخطاء اللاسلكي. ربما انتهت صلاحية الإقران؛ يُرجى الإقران مجددًا.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. اضغط على الزر أدناه لفتح تصحيح الأخطاء اللاسلكي\n2. فعّل «استخدام تصحيح الأخطاء اللاسلكي» واضغط «إقران الجهاز باستخدام رمز الإقران»\n3. اسحب من أعلى الشاشة لأسفل، وفي إشعار هذا التطبيق أدخل رمز الإقران المكوّن من 6 أرقام الظاهر في شاشة الإقران ضمن تصحيح الأخطاء اللاسلكي",
+  "setupStepPairBody": "1. اضغط على الزر أدناه لفتح تصحيح الأخطاء اللاسلكي\n2. فعّل «تصحيح الأخطاء اللاسلكي» واضغط «إقران الجهاز باستخدام رمز الإقران»\n3. اسحب من أعلى الشاشة لأسفل، وفي إشعار هذا التطبيق أدخل رمز الإقران المكوّن من 6 أرقام الظاهر في شاشة الإقران ضمن تصحيح الأخطاء اللاسلكي",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "أجهزة Samsung: إذا كان مفتاح «تصحيح الأخطاء اللاسلكي» رماديًا ولا يستجيب، فانتقل إلى «الضبط» ← «الحماية والخصوصية» ← «أداة الحظر التلقائي» وأوقفها.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "في انتظار إدخالك رمز الإقران في الإشعار...\nأدخله بينما لا تزال شاشة الإقران في تصحيح الأخطاء اللاسلكي مفتوحة.",
   "@setupWaitingCode": {

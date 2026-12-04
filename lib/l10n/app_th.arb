@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "บนอุปกรณ์ Samsung: หากเปิดการแก้ไขข้อบกพร่องแบบไร้สายไม่ได้ ให้ไปที่ “การตั้งค่า” → “ความปลอดภัยและความเป็นส่วนตัว” → “ตัวบล็อกอัตโนมัติ” แล้วปิด",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "เชื่อมต่อการแก้ไขข้อบกพร่องแบบไร้สายไม่ได้ การจับคู่อาจหมดอายุ โปรดจับคู่ใหม่",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. แตะปุ่มด้านล่างเพื่อเปิดการแก้ไขข้อบกพร่องแบบไร้สาย\n2. เปิด “ใช้การแก้ไขข้อบกพร่องแบบไร้สาย” แล้วแตะ “จับคู่อุปกรณ์ด้วยรหัสการจับคู่”\n3. ปัดลงจากด้านบนของหน้าจอ แล้วป้อนรหัสการจับคู่ 6 หลักที่แสดงบนหน้าจอจับคู่ของการแก้ไขข้อบกพร่องแบบไร้สายในการแจ้งเตือนของแอปนี้",
+  "setupStepPairBody": "1. แตะปุ่มด้านล่างเพื่อเปิดการแก้ไขข้อบกพร่องแบบไร้สาย\n2. เปิด “การแก้ไขข้อบกพร่องแบบไร้สาย” แล้วแตะ “จับคู่อุปกรณ์ด้วยรหัสการจับคู่”\n3. ปัดลงจากด้านบนของหน้าจอ แล้วป้อนรหัสการจับคู่ 6 หลักที่แสดงบนหน้าจอจับคู่ของการแก้ไขข้อบกพร่องแบบไร้สายในการแจ้งเตือนของแอปนี้",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "อุปกรณ์ Samsung: หากสวิตช์ “การแก้ไขข้อบกพร่องแบบไร้สาย” เป็นสีเทาและกดแล้วไม่ตอบสนอง ให้ไปที่ “การตั้งค่า” → “ความปลอดภัยและความเป็นส่วนตัว” → “ตัวบล็อกอัตโนมัติ” แล้วปิด",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "กำลังรอให้คุณป้อนรหัสจับคู่ในการแจ้งเตือน...\nป้อนรหัสขณะที่หน้าจับคู่ในการแก้ไขข้อบกพร่องแบบไร้สายยังเปิดอยู่",
   "@setupWaitingCode": {

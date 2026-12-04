@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Op Samsung-toestelle: As draadlose ontfouting nie aangeskakel kan word nie, gaan na “Instellings” → “Sekuriteit en privaatheid” → “Outoblokkeerder” en skakel dit af.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Kon nie aan draadlose ontfouting koppel nie. Die saambinding het dalk verval; bind asseblief weer saam.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Tik op die knoppie hieronder om Draadlose ontfouting oop te maak\n2. Skakel “Gebruik draadlose ontfouting” aan en tik op “Gebruik saambindkode om toestel saam te bind”\n3. Swiep van die bokant van die skerm af en voer in hierdie app se kennisgewing die 6-syfer-saambindkode in wat op die saambindskerm van Draadlose ontfouting gewys word",
+  "setupStepPairBody": "1. Tik op die knoppie hieronder om Draadlose ontfouting oop te maak\n2. Skakel “Draadlose ontfouting” aan en tik op “Gebruik saambindkode om toestel saam te bind”\n3. Swiep van die bokant van die skerm af en voer in hierdie app se kennisgewing die 6-syfer-saambindkode in wat op die saambindskerm van Draadlose ontfouting gewys word",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Samsung-toestelle: As die “Draadlose ontfouting”-skakelaar grys is en nie reageer nie, gaan na “Instellings” → “Sekuriteit en privaatheid” → “Outoblokkeerder” en skakel dit af.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Wag dat jy die saambindkode in die kennisgewing invoer...\nVoer dit in terwyl die saambindskerm van Draadlose ontfouting nog oop is.",
   "@setupWaitingCode": {

@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "삼성 기기에서 무선 디버깅을 켤 수 없다면 “설정” → “보안 및 개인정보 보호” → “보안 위험 자동 차단”으로 이동해 끄세요.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "무선 디버깅에 연결하지 못했습니다. 페어링이 만료되었을 수 있으니 다시 페어링해 주세요.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. 아래 버튼을 눌러 무선 디버깅을 엽니다\n2. “무선 디버깅 사용”을 켜고 “페어링 코드로 기기 페어링”을 누릅니다\n3. 화면 위에서 아래로 스와이프한 다음, 이 앱의 알림에 무선 디버깅 페어링 화면에 표시된 6자리 페어링 코드를 입력합니다",
+  "setupStepPairBody": "1. 아래 버튼을 눌러 무선 디버깅을 엽니다\n2. “무선 디버깅”을 켜고 “페어링 코드로 기기 페어링”을 누릅니다\n3. 화면 위에서 아래로 스와이프한 다음, 이 앱의 알림에 무선 디버깅 페어링 화면에 표시된 6자리 페어링 코드를 입력합니다",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "삼성 기기: “무선 디버깅” 스위치가 회색이고 눌러도 반응이 없다면 “설정” → “보안 및 개인정보 보호” → “보안 위험 자동 차단”으로 이동해 끄세요.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "알림에 페어링 코드를 입력하기를 기다리는 중...\n무선 디버깅의 페어링 화면이 열려 있는 동안 입력하세요.",
   "@setupWaitingCode": {

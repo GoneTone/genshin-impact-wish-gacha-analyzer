@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Samsung cihazlarda kablosuz hata ayıklama açılamıyorsa \"Ayarlar\" → \"Güvenlik ve gizlilik\" → \"Otomatik Engelleyici\" bölümüne gidip kapatın.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Kablosuz hata ayıklamaya bağlanılamadı. Eşlemenin süresi dolmuş olabilir; lütfen yeniden eşleyin.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Kablosuz hata ayıklamayı açmak için aşağıdaki düğmeye dokunun\n2. \"Kablosuz hata ayıklamayı kullan\"ı açın ve \"Eşleme kodu ile cihaz eşle\"ye dokunun\n3. Ekranın üstünden aşağı kaydırın ve Kablosuz hata ayıklama eşleme ekranında gösterilen 6 haneli eşleme kodunu bu uygulamanın bildirimine girin",
+  "setupStepPairBody": "1. Kablosuz hata ayıklamayı açmak için aşağıdaki düğmeye dokunun\n2. \"Kablosuz hata ayıklama\"yı açın ve \"Eşleme kodu ile cihaz eşle\"ye dokunun\n3. Ekranın üstünden aşağı kaydırın ve Kablosuz hata ayıklama eşleme ekranında gösterilen 6 haneli eşleme kodunu bu uygulamanın bildirimine girin",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Samsung cihazlar: \"Kablosuz hata ayıklama\" anahtarı griyse ve tepki vermiyorsa \"Ayarlar\" → \"Güvenlik ve gizlilik\" → \"Otomatik Engelleyici\" bölümüne gidip kapatın.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Eşleme kodunu bildirime girmeniz bekleniyor...\nKablosuz hata ayıklamadaki eşleme ekranı hâlâ açıkken girin.",
   "@setupWaitingCode": {
