@@ -16,11 +16,13 @@ import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizati
 import 'package:genshin_impact_wish_gacha_analyzer/state/localization_metadata.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/models/banner_storage.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/pages/app_shell.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/services/play_review.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/play_update.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/app_release.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/cloud_sync.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/review_prompt.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/settings.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/last_updated_label.dart';
@@ -49,6 +51,31 @@ class _Repo extends GachaRepository {
 
   @override
   Future<void> update({bool afterPairing = false}) async => updates++;
+
+  /// 直接把更新進度設為 [p]。
+  void setProgress(UpdateProgress p) => state = state.copyWith(progress: p);
+}
+
+/// 記錄 [onUpdateDialogClosed] 呼叫的評分替身。
+class _Prompt extends ReviewPrompt {
+  /// 建立替身。
+  _Prompt() : super(gateway: _NoGateway(), isAndroid: false);
+
+  /// 收到的完成狀態與「是否有其他對話框」。
+  final calls = <(UpdateCompleted, bool)>[];
+
+  @override
+  Future<void> onUpdateDialogClosed(
+    UpdateCompleted done, {
+    required bool otherDialogOpen,
+  }) async => calls.add((done, otherDialogOpen));
+}
+
+/// 不該被呼叫的 [ReviewGateway]。
+class _NoGateway implements ReviewGateway {
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('unexpected gateway call');
 }
 
 /// 不發請求的版本檢查替身。
@@ -80,6 +107,7 @@ void main() {
   late ProviderContainer container;
   late _Download download;
   late StreamController<PlayDownloadProgress> progress;
+  late _Prompt prompt;
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
@@ -104,6 +132,7 @@ void main() {
     download = _Download();
     progress = StreamController<PlayDownloadProgress>.broadcast();
     addTearDown(progress.close);
+    prompt = _Prompt();
     container = ProviderContainer(
       overrides: [
         appVersionProvider.overrideWithValue('1.8.1'),
@@ -112,6 +141,7 @@ void main() {
         cloudSyncProvider.overrideWith(_Sync.new),
         playUpdateDownloadProvider.overrideWith(() => download),
         playDownloadProgressProvider.overrideWith((ref) => progress.stream),
+        reviewPromptProvider.overrideWithValue(prompt),
       ],
     );
     addTearDown(container.dispose);
@@ -159,6 +189,27 @@ void main() {
       tester.element(find.byType(AppShell)),
     ).openAppDrawerTooltip,
   );
+
+  testWidgets('closing a completed update dialog notifies ReviewPrompt', (
+    tester,
+  ) async {
+    await pump(tester, const Size(360, 800));
+    final done = UpdateCompleted(
+      totalNewRecords: 1,
+      failedBanners: const [],
+      updatedAt: DateTime.utc(2026, 12, 4),
+      hoYoWikiImagesDownloaded: 0,
+      fromRecordUpdate: true,
+    );
+    repo.setProgress(done);
+    await tester.pumpAndSettle();
+    expect(prompt.calls, isEmpty);
+    repo.clearProgress();
+    await tester.pumpAndSettle();
+    expect(prompt.calls, hasLength(1));
+    expect(prompt.calls.single.$1, same(done));
+    expect(prompt.calls.single.$2, isFalse);
+  });
 
   testWidgets('downloaded update shows a persistent restart snackbar', (
     tester,
