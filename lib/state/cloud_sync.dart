@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:window_manager/window_manager.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/app_info.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/accounts_export.dart';
@@ -17,6 +16,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/services/cloud_sync/cloud_syn
 import 'package:genshin_impact_wish_gacha_analyzer/services/cloud_sync/google_auth_service.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/cloud_sync/google_authorization_gateway.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/cloud_sync/token_store.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/services/window_state_keeper.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/settings.dart';
@@ -99,9 +99,11 @@ final cloudSyncUrlOpenerProvider = Provider<void Function(String url)>(
 final windowForegroundProvider = Provider<Future<void> Function()>(
   (ref) => () async {
     try {
-      if (await windowManager.isMinimized()) await windowManager.restore();
-      await windowManager.show();
-      await windowManager.focus();
+      final window = WindowStateKeeper.mainWindow;
+      if (window == null) return;
+      if (window.isMinimized) window.restore();
+      window.show();
+      window.focus();
     } catch (e, st) {
       Logger('cloudsync.sync').warning('bring-to-foreground failed', e, st);
     }

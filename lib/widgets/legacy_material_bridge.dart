@@ -22,7 +22,7 @@ const List<LocalizationsDelegate<dynamic>> _legacyLocalizationsDelegates = [
 ];
 
 /// 把 App 的主題與在地化轉給仍 import `package:flutter/material.dart` 的第三方套件
-/// （fl_chart、flutter_html、markdown_widget、window_manager 等）；包在
+/// （fl_chart、flutter_html、markdown_widget、google_mobile_ads 等）；包在
 /// `MaterialApp.builder` 裡。
 ///
 /// 不加這層的話，這些套件的 `Theme.of` 會拿到舊版預設主題，markdown_widget 的
