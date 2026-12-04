@@ -12,23 +12,23 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_rust_bridge: ^2.12.0
-  crypto: ^3.0.7
+  crypto: ^3.0.8
   ffi: ^2.2.0
   flutter_adb: 1.0.0
   file_picker: ^11.0.3
   share_plus: ^12.0.2
-  flutter_riverpod: ^3.4.3
-  go_router: ^18.0.1
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.4
   http: ^1.6.0
   path_provider: ^2.1.6
-  shared_preferences: ^2.5.5
-  fl_chart: ^1.2.0
+  shared_preferences: ^2.5.6
+  fl_chart: ^1.3.1
   intl: ^0.20.2
   logging: ^1.3.0
   package_info_plus: ^9.0.1
   window_manager: ^0.5.2
   screen_retriever: ^0.2.2
-  url_launcher: ^6.3.2
+  url_launcher: ^6.3.3
   flutter_html: ^3.0.0
   # html 0.15.7 移除了 flutter_html 3.0.0 依賴的 `matches`，上游修好前先卡在 0.15.7 以下。
   html: '>=0.15.5 <0.15.7'
@@ -36,10 +36,10 @@ dependencies:
   pub_semver: ^2.2.1
   markdown_widget: ^2.3.2+8
   super_clipboard: ^0.9.1
-  synchronized: ^3.4.2
-  googleapis: ^17.0.0
-  googleapis_auth: ^2.3.3
-  flutter_secure_storage: ^10.3.1
+  synchronized: ^3.6.1+1
+  googleapis: ^19.0.0
+  googleapis_auth: ^2.3.7
+  flutter_secure_storage: ^10.3.4
   win32: ^5.15.0
   win32_registry: ^2.1.0
   google_sign_in: ^7.2.0
@@ -52,7 +52,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   fake_async: ^1.3.3
-  image: ^4.10.1
+  image: ^4.13.1
   url_launcher_platform_interface: ^2.3.2
   flutter_native_splash: ^2.4.8
 
