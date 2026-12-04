@@ -1138,6 +1138,10 @@
   "@aboutViewReleaseNotes": {
     "description": "Settings > About: button next to the version label that opens the current-release dialog."
   },
+  "aboutRateOnPlay": "Oceń w Google Play",
+  "@aboutRateOnPlay": {
+    "description": "Settings > About (Android only): button on its own row that opens the app's Google Play store listing so the user can rate it."
+  },
   "updateErrorWipeHoyoWikiCache": "Nie udało się wyczyścić pamięci podręcznej obrazów przedmiotów: {detail}",
   "@updateErrorWipeHoyoWikiCache": {
     "description": "Force-refetch flow: failed to clear hoyowiki_index.json or hoyowiki_cache/ directory. {detail} is the sanitized exception message.",
