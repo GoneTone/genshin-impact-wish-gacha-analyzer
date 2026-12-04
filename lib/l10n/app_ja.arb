@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "ワイヤレスデバッグは Wi‑Fi 接続時のみ使えます。Wi‑Fi に接続してアプリに戻ると、自動で続行します。URL を手動で入力することもできます。",
+  "logUnavailableNoWifi": "ワイヤレス デバッグは Wi‑Fi 接続時のみ使えます。Wi‑Fi に接続してアプリに戻ると、自動で続行します。URL を手動で入力することもできます。",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1320,19 +1320,19 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
-  "logSamsungAutoBlockerHint": "Samsung 端末でワイヤレスデバッグをオンにできない場合は、「設定」→「セキュリティおよびプライバシー」→「自動ブロッカー」をオフにしてください。",
+  "logSamsungAutoBlockerHint": "Samsung 端末でワイヤレス デバッグをオンにできない場合は、「設定」→「セキュリティおよびプライバシー」→「自動ブロッカー」をオフにしてください。",
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "ワイヤレスデバッグに接続できません。ペア設定が無効になった可能性があります。もう一度ペア設定してください。",
+  "logUnavailableAdbFailed": "ワイヤレス デバッグに接続できません。ペア設定が無効になった可能性があります。もう一度ペア設定してください。",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },
-  "logUnavailableWirelessOff": "このデバイスでは、アプリがワイヤレスデバッグを自動でオンにできません。ワイヤレスデバッグの画面でオンにしてからアプリに戻ると、自動で続行します。",
+  "logUnavailableWirelessOff": "このデバイスでは、アプリがワイヤレス デバッグを自動でオンにできません。ワイヤレス デバッグの画面でオンにしてからアプリに戻ると、自動で続行します。",
   "@logUnavailableWirelessOff": {
     "description": "Reason shown when the app cannot turn on wireless debugging itself"
   },
-  "logUnavailableNetworkNotAllowed": "この Wi‑Fi ではまだワイヤレスデバッグが許可されていません。システムの確認画面で「許可」をタップすると自動で続行します（「このネットワークで常に許可する」にチェックすると次回から確認されません）。確認画面を閉じた場合は「再試行」をタップしてください。",
+  "logUnavailableNetworkNotAllowed": "この Wi‑Fi ではまだワイヤレス デバッグが許可されていません。システムの確認画面で「許可」をタップすると自動で続行します（「このネットワークで常に許可する」にチェックすると次回から確認されません）。確認画面を閉じた場合は「再試行」をタップしてください。",
   "@logUnavailableNetworkNotAllowed": {
     "description": "Reason shown when the current Wi-Fi is not yet allowed for wireless debugging"
   },
@@ -1348,15 +1348,15 @@
   "@actionOpenGame": {
     "description": "Button that launches Genshin Impact from the Android waiting dialog"
   },
-  "actionOpenWirelessDebugging": "ワイヤレスデバッグを開く",
+  "actionOpenWirelessDebugging": "ワイヤレス デバッグを開く",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging page"
   },
-  "progressLogConnectionLost": "ワイヤレスデバッグとの接続が切れました。再接続しています...復旧しない場合は Wi‑Fi の接続を確認するか、URL を手動で入力してください。",
+  "progressLogConnectionLost": "ワイヤレス デバッグとの接続が切れました。再接続しています...復旧しない場合は Wi‑Fi の接続を確認するか、URL を手動で入力してください。",
   "@progressLogConnectionLost": {
     "description": "Warning shown while the wireless debugging connection is lost and reconnecting"
   },
-  "progressWirelessLeftOnHint": "ワイヤレスデバッグはオンのままです。システム設定でオフにできます。",
+  "progressWirelessLeftOnHint": "ワイヤレス デバッグはオンのままです。システム設定でオフにできます。",
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
@@ -1388,7 +1388,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Android では、アプリが他のアプリのシステムログを直接読むことはできません。このアプリはシステム標準の「ワイヤレスデバッグ」を使って、原神の祈願履歴の URL を読み取ります。",
+  "setupWhyBody": "Android では、アプリが他のアプリのシステムログを直接読むことはできません。このアプリはシステム標準の「ワイヤレス デバッグ」を使って、原神の祈願履歴の URL を読み取ります。",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1396,7 +1396,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "・原神の祈願履歴の URL だけを読み取ります\n・読み取り後すぐに切断します（ワイヤレスデバッグをこのアプリがオンにした場合はオフに戻します）\n・ワイヤレスデバッグのオン／オフを自分で行う権限を付与し、次回からは設定不要です\n・設定画面からいつでも解除できます",
+  "setupWhatBody": "・原神の祈願履歴の URL だけを読み取ります\n・読み取り後すぐに切断します（ワイヤレス デバッグをこのアプリがオンにした場合はオフに戻します）\n・ワイヤレス デバッグのオン／オフを自分で行う権限を付与し、次回からは設定不要です\n・設定画面からいつでも解除できます",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1416,7 +1416,7 @@
   "@setupUseManual": {
     "description": "Disclosure page link to manual input instead"
   },
-  "setupPairTitle": "ワイヤレスデバッグのペア設定",
+  "setupPairTitle": "ワイヤレス デバッグのペア設定",
   "@setupPairTitle": {
     "description": "App bar title of the pairing guide page"
   },
@@ -1464,19 +1464,19 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. 下のボタンで「ワイヤレスデバッグ」を開く\n2. 「ワイヤレスデバッグ」をオンにして「ペア設定コードによるデバイスのペア設定」をタップ\n3. 画面上部から下にスワイプし、このアプリの通知に、「ワイヤレスデバッグ」のペア設定画面に表示された 6 桁のペア設定コードを入力",
+  "setupStepPairBody": "1. 下のボタンで「ワイヤレス デバッグ」を開く\n2. 「ワイヤレス デバッグ」をオンにして「ペア設定コードによるデバイスのペア設定」をタップ\n3. 画面上部から下にスワイプし、このアプリの通知に、「ワイヤレス デバッグ」のペア設定画面に表示された 6 桁のペア設定コードを入力",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
   },
-  "setupSamsungAutoBlockerHint": "Samsung 端末：「ワイヤレスデバッグ」のスイッチがグレーで反応しない場合は、「設定」→「セキュリティおよびプライバシー」→「自動ブロッカー」をオフにしてください。",
+  "setupSamsungAutoBlockerHint": "Samsung 端末：「ワイヤレス デバッグ」のスイッチがグレーで反応しない場合は、「設定」→「セキュリティおよびプライバシー」→「自動ブロッカー」をオフにしてください。",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
-  "setupWaitingCode": "通知からペア設定コードを入力してください...\nワイヤレスデバッグのペア設定画面を開いたまま入力してください。",
+  "setupWaitingCode": "通知からペア設定コードを入力してください...\nワイヤレス デバッグのペア設定画面を開いたまま入力してください。",
   "@setupWaitingCode": {
     "description": "Pairing guide while waiting for the code. Keep the line break."
   },
-  "setupOpenWirelessAgain": "もう一度ワイヤレスデバッグを開く",
+  "setupOpenWirelessAgain": "もう一度ワイヤレス デバッグを開く",
   "@setupOpenWirelessAgain": {
     "description": "Button to open Wireless debugging again while waiting"
   },
@@ -1488,7 +1488,7 @@
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"
   },
-  "setupGrantFailedBody": "このデバイスには追加のセキュリティ制限があります。アプリがワイヤレスデバッグを自動でオン／オフできるよう、もう 1 つオプションをオンにしてください。",
+  "setupGrantFailedBody": "このデバイスには追加のセキュリティ制限があります。アプリがワイヤレス デバッグを自動でオン／オフできるよう、もう 1 つオプションをオンにしてください。",
   "@setupGrantFailedBody": {
     "description": "Explanation when the permission grant failed"
   },
@@ -1496,7 +1496,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. 「開発者向けオプション」を開く\n2. USB デバッグのセキュリティや権限の監視に関するスイッチをオンにする。例：\n・Xiaomi：「USB デバッグ（セキュリティ設定）」\n・OPPO／realme：「権限の監視を無効にする」\n3. ワイヤレスデバッグがオンであることを確認し、アプリに戻って「再試行」をタップ",
+  "setupGrantHowBody": "1. 「開発者向けオプション」を開く\n2. USB デバッグのセキュリティや権限の監視に関するスイッチをオンにする。例：\n・Xiaomi：「USB デバッグ（セキュリティ設定）」\n・OPPO／realme：「権限の監視を無効にする」\n3. ワイヤレス デバッグがオンであることを確認し、アプリに戻って「再試行」をタップ",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },
@@ -1508,7 +1508,7 @@
   "@setupRetry": {
     "description": "Button to retry granting the permission"
   },
-  "setupSkipGrant": "スキップ（更新のたびに手動でワイヤレスデバッグをオン）",
+  "setupSkipGrant": "スキップ（更新のたびに手動でワイヤレス デバッグをオン）",
   "@setupSkipGrant": {
     "description": "Link to skip the grant and use manual toggle mode"
   },
@@ -1520,7 +1520,7 @@
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
-  "setupDoneManualBody": "「データ更新」を押したら、案内に従ってワイヤレスデバッグをオンにしてください。",
+  "setupDoneManualBody": "「データ更新」を押したら、案内に従ってワイヤレス デバッグをオンにしてください。",
   "@setupDoneManualBody": {
     "description": "Body when setup finished in manual toggle mode"
   },
@@ -1536,7 +1536,7 @@
   "@logAccessMethodRoot": {
     "description": "Log access method name: root. 'root' is a technical term, keep it."
   },
-  "logAccessMethodWireless": "ワイヤレスデバッグ",
+  "logAccessMethodWireless": "ワイヤレス デバッグ",
   "@logAccessMethodWireless": {
     "description": "Log access method name: wireless debugging"
   },
@@ -1552,7 +1552,7 @@
   "@settingsPaired": {
     "description": "Pairing status: paired and the app can toggle wireless debugging"
   },
-  "settingsPairedManual": "ペア設定済み（ワイヤレスデバッグは手動でオン）",
+  "settingsPairedManual": "ペア設定済み（ワイヤレス デバッグは手動でオン）",
   "@settingsPairedManual": {
     "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
   },
@@ -1572,7 +1572,7 @@
   "@settingsUnpairConfirmTitle": {
     "description": "Confirm dialog title for removing the pairing"
   },
-  "settingsUnpairConfirmBody": "このアプリのペア設定キーを削除し、アプリのワイヤレスデバッグ切り替え権限を取り消します。再び使うにはもう一度ペア設定が必要です。",
+  "settingsUnpairConfirmBody": "このアプリのペア設定キーを削除し、アプリのワイヤレス デバッグ切り替え権限を取り消します。再び使うにはもう一度ペア設定が必要です。",
   "@settingsUnpairConfirmBody": {
     "description": "Confirm dialog body for removing the pairing"
   },
@@ -1580,7 +1580,7 @@
   "@settingsUnpairDone": {
     "description": "Title of the dialog after the pairing was removed"
   },
-  "settingsUnpairDoneBody": "このアプリのペア設定キーを削除し、ワイヤレスデバッグの切り替え権限を取り消しました。",
+  "settingsUnpairDoneBody": "このアプリのペア設定キーを削除し、ワイヤレス デバッグの切り替え権限を取り消しました。",
   "@settingsUnpairDoneBody": {
     "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
   },
@@ -1588,7 +1588,7 @@
   "@settingsUnpairUnreachableTitle": {
     "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
   },
-  "settingsUnpairUnreachableBody": "このアプリのペア設定キーを削除しましたが、今回はワイヤレスデバッグに接続できず、ワイヤレスデバッグの切り替え権限は取り消せませんでした。",
+  "settingsUnpairUnreachableBody": "このアプリのペア設定キーを削除しましたが、今回はワイヤレス デバッグに接続できず、ワイヤレス デバッグの切り替え権限は取り消せませんでした。",
   "@settingsUnpairUnreachableBody": {
     "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
   },
@@ -1596,7 +1596,7 @@
   "@settingsUnpairUnreachableRevokeHint": {
     "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
   },
-  "settingsUnpairLeftover": "システムの「ワイヤレスデバッグ → ペア設定済みのデバイス」には「{name}」が残ります。このペア設定はもう接続できないため、そのままでも問題ありません。削除する場合はタップして削除してください。",
+  "settingsUnpairLeftover": "システムの「ワイヤレス デバッグ → ペア設定済みのデバイス」には「{name}」が残ります。このペア設定はもう接続できないため、そのままでも問題ありません。削除する場合はタップして削除してください。",
   "@settingsUnpairLeftover": {
     "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
     "placeholders": {
@@ -1605,7 +1605,7 @@
       }
     }
   },
-  "settingsUnpairLeftoverAlso": "システムの「ワイヤレスデバッグ → ペア設定済みのデバイス」にも「{name}」が残っています。タップすると削除できます。",
+  "settingsUnpairLeftoverAlso": "システムの「ワイヤレス デバッグ → ペア設定済みのデバイス」にも「{name}」が残っています。タップすると削除できます。",
   "@settingsUnpairLeftoverAlso": {
     "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
     "placeholders": {

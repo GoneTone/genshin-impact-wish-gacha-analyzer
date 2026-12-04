@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "การแก้ไขข้อบกพร่องแบบไร้สายใช้ได้เฉพาะบน Wi‑Fi เชื่อมต่อ Wi‑Fi แล้วกลับมา แอปจะดำเนินการต่อโดยอัตโนมัติ หรือจะป้อน URL ด้วยตนเองก็ได้",
+  "logUnavailableNoWifi": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ใช้ได้เฉพาะบน Wi‑Fi เชื่อมต่อ Wi‑Fi แล้วกลับมา แอปจะดำเนินการต่อโดยอัตโนมัติ หรือจะป้อน URL ด้วยตนเองก็ได้",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1320,19 +1320,19 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
-  "logSamsungAutoBlockerHint": "บนอุปกรณ์ Samsung: หากเปิดการแก้ไขข้อบกพร่องแบบไร้สายไม่ได้ ให้ไปที่ “การตั้งค่า” → “ความปลอดภัยและความเป็นส่วนตัว” → “ตัวบล็อกอัตโนมัติ” แล้วปิด",
+  "logSamsungAutoBlockerHint": "บนอุปกรณ์ Samsung: หากเปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้ ให้ไปที่ “การตั้งค่า” → “ความปลอดภัยและความเป็นส่วนตัว” → “ตัวบล็อกอัตโนมัติ” แล้วปิด",
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "เชื่อมต่อการแก้ไขข้อบกพร่องแบบไร้สายไม่ได้ การจับคู่อาจหมดอายุ โปรดจับคู่ใหม่",
+  "logUnavailableAdbFailed": "เชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้ การจับคู่อาจหมดอายุ โปรดจับคู่ใหม่",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },
-  "logUnavailableWirelessOff": "อุปกรณ์ของคุณไม่อนุญาตให้แอปนี้เปิดการแก้ไขข้อบกพร่องแบบไร้สาย โปรดเปิดเองในหน้าการแก้ไขข้อบกพร่องแบบไร้สายแล้วกลับมา แอปจะดำเนินการต่อโดยอัตโนมัติ",
+  "logUnavailableWirelessOff": "อุปกรณ์ของคุณไม่อนุญาตให้แอปนี้เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi โปรดเปิดเองในหน้าการแก้ไขข้อบกพร่องผ่าน Wi‑Fi แล้วกลับมา แอปจะดำเนินการต่อโดยอัตโนมัติ",
   "@logUnavailableWirelessOff": {
     "description": "Reason shown when the app cannot turn on wireless debugging itself"
   },
-  "logUnavailableNetworkNotAllowed": "เครือข่าย Wi‑Fi นี้ยังไม่ได้รับอนุญาตสำหรับการแก้ไขข้อบกพร่องแบบไร้สาย แตะอนุญาตในหน้าต่างของระบบ (ติ๊ก “อนุญาตในเครือข่ายนี้เสมอ” เพื่อไม่ให้ถามอีก) แล้วแอปจะดำเนินการต่อโดยอัตโนมัติ หากปิดหน้าต่างไปแล้ว ให้แตะลองอีกครั้ง",
+  "logUnavailableNetworkNotAllowed": "เครือข่าย Wi‑Fi นี้ยังไม่ได้รับอนุญาตสำหรับการแก้ไขข้อบกพร่องผ่าน Wi‑Fi แตะอนุญาตในหน้าต่างของระบบ (ติ๊ก “อนุญาตในเครือข่ายนี้เสมอ” เพื่อไม่ให้ถามอีก) แล้วแอปจะดำเนินการต่อโดยอัตโนมัติ หากปิดหน้าต่างไปแล้ว ให้แตะลองอีกครั้ง",
   "@logUnavailableNetworkNotAllowed": {
     "description": "Reason shown when the current Wi-Fi is not yet allowed for wireless debugging"
   },
@@ -1348,15 +1348,15 @@
   "@actionOpenGame": {
     "description": "Button that launches Genshin Impact from the Android waiting dialog"
   },
-  "actionOpenWirelessDebugging": "เปิดการแก้ไขข้อบกพร่องแบบไร้สาย",
+  "actionOpenWirelessDebugging": "เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging page"
   },
-  "progressLogConnectionLost": "การเชื่อมต่อการแก้ไขข้อบกพร่องแบบไร้สายขาดหาย กำลังเชื่อมต่อใหม่... หากไม่กลับมา โปรดตรวจสอบ Wi‑Fi หรือป้อน URL ด้วยตนเอง",
+  "progressLogConnectionLost": "การเชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ขาดหาย กำลังเชื่อมต่อใหม่... หากไม่กลับมา โปรดตรวจสอบ Wi‑Fi หรือป้อน URL ด้วยตนเอง",
   "@progressLogConnectionLost": {
     "description": "Warning shown while the wireless debugging connection is lost and reconnecting"
   },
-  "progressWirelessLeftOnHint": "การแก้ไขข้อบกพร่องแบบไร้สายยังเปิดอยู่ คุณปิดได้ในการตั้งค่าระบบ",
+  "progressWirelessLeftOnHint": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ยังเปิดอยู่ คุณปิดได้ในการตั้งค่าระบบ",
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
@@ -1388,7 +1388,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Android ไม่อนุญาตให้แอปอ่านบันทึกระบบของแอปอื่นโดยตรง แอปนี้จึงใช้ฟีเจอร์การแก้ไขข้อบกพร่องแบบไร้สายที่มีในระบบเพื่ออ่าน URL ประวัติการอธิษฐานของ Genshin Impact",
+  "setupWhyBody": "Android ไม่อนุญาตให้แอปอ่านบันทึกระบบของแอปอื่นโดยตรง แอปนี้จึงใช้ฟีเจอร์การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ที่มีในระบบเพื่ออ่าน URL ประวัติการอธิษฐานของ Genshin Impact",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1396,7 +1396,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• อ่านเฉพาะ URL ประวัติการอธิษฐานของ Genshin Impact\n• ตัดการเชื่อมต่อทันทีหลังอ่านเสร็จ และปิดการแก้ไขข้อบกพร่องแบบไร้สายหากแอปนี้เป็นผู้เปิดไว้\n• ให้สิทธิ์ตัวเองในการเปิดและปิดการแก้ไขข้อบกพร่องแบบไร้สาย เพื่อที่คุณจะไม่ต้องตั้งค่าใหม่\n• ยกเลิกได้ทุกเมื่อในการตั้งค่า",
+  "setupWhatBody": "• อ่านเฉพาะ URL ประวัติการอธิษฐานของ Genshin Impact\n• ตัดการเชื่อมต่อทันทีหลังอ่านเสร็จ และปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi หากแอปนี้เป็นผู้เปิดไว้\n• ให้สิทธิ์ตัวเองในการเปิดและปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เพื่อที่คุณจะไม่ต้องตั้งค่าใหม่\n• ยกเลิกได้ทุกเมื่อในการตั้งค่า",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1416,7 +1416,7 @@
   "@setupUseManual": {
     "description": "Disclosure page link to manual input instead"
   },
-  "setupPairTitle": "จับคู่การแก้ไขข้อบกพร่องแบบไร้สาย",
+  "setupPairTitle": "จับคู่การแก้ไขข้อบกพร่องผ่าน Wi‑Fi",
   "@setupPairTitle": {
     "description": "App bar title of the pairing guide page"
   },
@@ -1464,19 +1464,19 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. แตะปุ่มด้านล่างเพื่อเปิดการแก้ไขข้อบกพร่องแบบไร้สาย\n2. เปิด “การแก้ไขข้อบกพร่องแบบไร้สาย” แล้วแตะ “จับคู่อุปกรณ์ด้วยรหัสการจับคู่”\n3. ปัดลงจากด้านบนของหน้าจอ แล้วป้อนรหัสการจับคู่ 6 หลักที่แสดงบนหน้าจอจับคู่ของการแก้ไขข้อบกพร่องแบบไร้สายในการแจ้งเตือนของแอปนี้",
+  "setupStepPairBody": "1. แตะปุ่มด้านล่างเพื่อเปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi\n2. เปิด “การแก้ไขข้อบกพร่องผ่าน Wi‑Fi” แล้วแตะ “จับคู่อุปกรณ์ด้วยรหัสการจับคู่”\n3. ปัดลงจากด้านบนของหน้าจอ แล้วป้อนรหัสการจับคู่ 6 หลักที่แสดงบนหน้าจอจับคู่ของการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ในการแจ้งเตือนของแอปนี้",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
   },
-  "setupSamsungAutoBlockerHint": "อุปกรณ์ Samsung: หากสวิตช์ “การแก้ไขข้อบกพร่องแบบไร้สาย” เป็นสีเทาและกดแล้วไม่ตอบสนอง ให้ไปที่ “การตั้งค่า” → “ความปลอดภัยและความเป็นส่วนตัว” → “ตัวบล็อกอัตโนมัติ” แล้วปิด",
+  "setupSamsungAutoBlockerHint": "อุปกรณ์ Samsung: หากสวิตช์ “การแก้ไขข้อบกพร่องผ่าน Wi‑Fi” เป็นสีเทาและกดแล้วไม่ตอบสนอง ให้ไปที่ “การตั้งค่า” → “ความปลอดภัยและความเป็นส่วนตัว” → “ตัวบล็อกอัตโนมัติ” แล้วปิด",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
-  "setupWaitingCode": "กำลังรอให้คุณป้อนรหัสจับคู่ในการแจ้งเตือน...\nป้อนรหัสขณะที่หน้าจับคู่ในการแก้ไขข้อบกพร่องแบบไร้สายยังเปิดอยู่",
+  "setupWaitingCode": "กำลังรอให้คุณป้อนรหัสจับคู่ในการแจ้งเตือน...\nป้อนรหัสขณะที่หน้าจับคู่ในการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ยังเปิดอยู่",
   "@setupWaitingCode": {
     "description": "Pairing guide while waiting for the code. Keep the line break."
   },
-  "setupOpenWirelessAgain": "เปิดการแก้ไขข้อบกพร่องแบบไร้สายอีกครั้ง",
+  "setupOpenWirelessAgain": "เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi อีกครั้ง",
   "@setupOpenWirelessAgain": {
     "description": "Button to open Wireless debugging again while waiting"
   },
@@ -1488,7 +1488,7 @@
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"
   },
-  "setupGrantFailedBody": "อุปกรณ์ของคุณมีข้อจำกัดด้านความปลอดภัยเพิ่มเติม โปรดเปิดอีกหนึ่งตัวเลือกเพื่อให้แอปนี้เปิดและปิดการแก้ไขข้อบกพร่องแบบไร้สายได้โดยอัตโนมัติ",
+  "setupGrantFailedBody": "อุปกรณ์ของคุณมีข้อจำกัดด้านความปลอดภัยเพิ่มเติม โปรดเปิดอีกหนึ่งตัวเลือกเพื่อให้แอปนี้เปิดและปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ได้โดยอัตโนมัติ",
   "@setupGrantFailedBody": {
     "description": "Explanation when the permission grant failed"
   },
@@ -1496,7 +1496,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. เปิดตัวเลือกสำหรับนักพัฒนาแอป\n2. หาสวิตช์ที่เกี่ยวกับความปลอดภัยของการแก้ไขข้อบกพร่อง USB หรือการตรวจสอบสิทธิ์ แล้วเปิด เช่น:\n• Xiaomi: “การแก้ไขข้อบกพร่อง USB (การตั้งค่าความปลอดภัย)”\n• OPPO / realme: “ปิดใช้งานการตรวจสอบสิทธิ์”\n3. ตรวจสอบว่าการแก้ไขข้อบกพร่องแบบไร้สายเปิดอยู่ แล้วกลับมาแตะลองอีกครั้ง",
+  "setupGrantHowBody": "1. เปิดตัวเลือกสำหรับนักพัฒนาแอป\n2. หาสวิตช์ที่เกี่ยวกับความปลอดภัยของการแก้ไขข้อบกพร่อง USB หรือการตรวจสอบสิทธิ์ แล้วเปิด เช่น:\n• Xiaomi: “การแก้ไขข้อบกพร่อง USB (การตั้งค่าความปลอดภัย)”\n• OPPO / realme: “ปิดใช้งานการตรวจสอบสิทธิ์”\n3. ตรวจสอบว่าการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เปิดอยู่ แล้วกลับมาแตะลองอีกครั้ง",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },
@@ -1508,7 +1508,7 @@
   "@setupRetry": {
     "description": "Button to retry granting the permission"
   },
-  "setupSkipGrant": "ข้าม (เปิดการแก้ไขข้อบกพร่องแบบไร้สายเองทุกครั้งที่อัปเดต)",
+  "setupSkipGrant": "ข้าม (เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เองทุกครั้งที่อัปเดต)",
   "@setupSkipGrant": {
     "description": "Link to skip the grant and use manual toggle mode"
   },
@@ -1520,7 +1520,7 @@
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
-  "setupDoneManualBody": "เมื่อแตะอัปเดต ให้เปิดการแก้ไขข้อบกพร่องแบบไร้สายเมื่อระบบขอ",
+  "setupDoneManualBody": "เมื่อแตะอัปเดต ให้เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เมื่อระบบขอ",
   "@setupDoneManualBody": {
     "description": "Body when setup finished in manual toggle mode"
   },
@@ -1536,7 +1536,7 @@
   "@logAccessMethodRoot": {
     "description": "Log access method name: root. 'root' is a technical term, keep it."
   },
-  "logAccessMethodWireless": "การแก้ไขข้อบกพร่องแบบไร้สาย",
+  "logAccessMethodWireless": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi",
   "@logAccessMethodWireless": {
     "description": "Log access method name: wireless debugging"
   },
@@ -1552,7 +1552,7 @@
   "@settingsPaired": {
     "description": "Pairing status: paired and the app can toggle wireless debugging"
   },
-  "settingsPairedManual": "จับคู่แล้ว (เปิดการแก้ไขข้อบกพร่องแบบไร้สายเอง)",
+  "settingsPairedManual": "จับคู่แล้ว (เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เอง)",
   "@settingsPairedManual": {
     "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
   },
@@ -1572,7 +1572,7 @@
   "@settingsUnpairConfirmTitle": {
     "description": "Confirm dialog title for removing the pairing"
   },
-  "settingsUnpairConfirmBody": "การดำเนินการนี้จะลบคีย์การจับคู่ของแอปนี้ และเพิกถอนสิทธิ์ของแอปนี้ในการเปิดปิดการแก้ไขข้อบกพร่องแบบไร้สาย หากต้องการใช้การแก้ไขข้อบกพร่องแบบไร้สายในภายหลัง จะต้องจับคู่ใหม่",
+  "settingsUnpairConfirmBody": "การดำเนินการนี้จะลบคีย์การจับคู่ของแอปนี้ และเพิกถอนสิทธิ์ของแอปนี้ในการเปิดปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi หากต้องการใช้การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ในภายหลัง จะต้องจับคู่ใหม่",
   "@settingsUnpairConfirmBody": {
     "description": "Confirm dialog body for removing the pairing"
   },
@@ -1580,7 +1580,7 @@
   "@settingsUnpairDone": {
     "description": "Title of the dialog after the pairing was removed"
   },
-  "settingsUnpairDoneBody": "ลบคีย์การจับคู่ของแอปนี้แล้ว และเพิกถอนสิทธิ์ในการเปิดปิดการแก้ไขข้อบกพร่องแบบไร้สายแล้ว",
+  "settingsUnpairDoneBody": "ลบคีย์การจับคู่ของแอปนี้แล้ว และเพิกถอนสิทธิ์ในการเปิดปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi แล้ว",
   "@settingsUnpairDoneBody": {
     "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
   },
@@ -1588,7 +1588,7 @@
   "@settingsUnpairUnreachableTitle": {
     "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
   },
-  "settingsUnpairUnreachableBody": "ลบคีย์การจับคู่ของแอปนี้แล้ว แต่ครั้งนี้เชื่อมต่อการแก้ไขข้อบกพร่องแบบไร้สายไม่ได้ จึงยังไม่ได้เพิกถอนสิทธิ์ในการเปิดปิดการแก้ไขข้อบกพร่องแบบไร้สาย",
+  "settingsUnpairUnreachableBody": "ลบคีย์การจับคู่ของแอปนี้แล้ว แต่ครั้งนี้เชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้ จึงยังไม่ได้เพิกถอนสิทธิ์ในการเปิดปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi",
   "@settingsUnpairUnreachableBody": {
     "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
   },
@@ -1596,7 +1596,7 @@
   "@settingsUnpairUnreachableRevokeHint": {
     "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
   },
-  "settingsUnpairLeftover": "รายการ การแก้ไขข้อบกพร่องแบบไร้สาย → อุปกรณ์ที่จับคู่ ของระบบจะยังแสดง \"{name}\" อยู่ อุปกรณ์นี้เชื่อมต่อไม่ได้แล้ว จึงปล่อยไว้ได้ หากต้องการนำออก ให้แตะแล้วลบ",
+  "settingsUnpairLeftover": "รายการ การแก้ไขข้อบกพร่องผ่าน Wi‑Fi → อุปกรณ์ที่จับคู่ ของระบบจะยังแสดง \"{name}\" อยู่ อุปกรณ์นี้เชื่อมต่อไม่ได้แล้ว จึงปล่อยไว้ได้ หากต้องการนำออก ให้แตะแล้วลบ",
   "@settingsUnpairLeftover": {
     "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
     "placeholders": {
@@ -1605,7 +1605,7 @@
       }
     }
   },
-  "settingsUnpairLeftoverAlso": "รายการ การแก้ไขข้อบกพร่องแบบไร้สาย → อุปกรณ์ที่จับคู่ ของระบบยังแสดง \"{name}\" อยู่ด้วย แตะเพื่อลบได้",
+  "settingsUnpairLeftoverAlso": "รายการ การแก้ไขข้อบกพร่องผ่าน Wi‑Fi → อุปกรณ์ที่จับคู่ ของระบบยังแสดง \"{name}\" อยู่ด้วย แตะเพื่อลบได้",
   "@settingsUnpairLeftoverAlso": {
     "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
     "placeholders": {
