@@ -25,6 +25,18 @@ void main() {
       expect(uri.host, isNotEmpty);
     });
 
+    test('名稱與網域為米遊宇宙共研社', () {
+      expect(TeamInfo.name, '米遊宇宙共研社 MiYouverse Lab');
+      for (final url in [
+        TeamInfo.websiteUrl,
+        TeamInfo.facebookUrl,
+        TeamInfo.discordUrl,
+        TeamInfo.lineUrl,
+      ]) {
+        expect(Uri.parse(url).host, 'miyouverse.reh.tw');
+      }
+    });
+
     test('lineUrl 是 https URL', () {
       final uri = Uri.parse(TeamInfo.lineUrl);
       expect(uri.scheme, 'https');
