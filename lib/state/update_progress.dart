@@ -121,6 +121,7 @@ class UpdateCompleted extends UpdateProgress {
     this.hoyoWikiEntriesRefreshed,
     this.hoyoWikiStaleItemsPruned = 0,
     this.wirelessDebuggingLeftOn = false,
+    this.fromRecordUpdate = false,
   });
 
   /// 本次更新新增的總紀錄數（update 流程用；import 流程為 0）。
@@ -149,6 +150,9 @@ class UpdateCompleted extends UpdateProgress {
 
   /// Android 手動開關模式：照規則該關掉無線偵錯但沒有權限關，完成畫面提示玩家自行關閉。
   final bool wirelessDebuggingLeftOn;
+
+  /// 是否來自「更新祈願紀錄」流程；匯入、更新物品資料、重抓圖片等流程為 false。
+  final bool fromRecordUpdate;
 }
 
 /// 更新失敗。

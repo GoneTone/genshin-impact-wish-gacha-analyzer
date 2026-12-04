@@ -173,6 +173,7 @@ void main() {
       2,
       reason: '兩個物品各有 icon，共下載 2 張（過渡版本）',
     );
+    expect(progress.fromRecordUpdate, isFalse);
   });
 
   test('空紀錄：不打 fetcher、直接 emit UpdateCompleted', () async {

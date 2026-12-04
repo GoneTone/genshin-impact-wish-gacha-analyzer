@@ -143,7 +143,11 @@ void main() {
       expect(hits.first.queryParameters['authkey'], 'manualkey');
       expect(
         container.read(gachaRepositoryProvider).progress,
-        isA<UpdateCompleted>(),
+        isA<UpdateCompleted>().having(
+          (d) => d.fromRecordUpdate,
+          'fromRecordUpdate',
+          isTrue,
+        ),
       );
     },
   );
