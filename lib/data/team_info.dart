@@ -20,4 +20,7 @@ class TeamInfo {
 
   /// LINE 社群 URL。
   static const String lineUrl = 'https://miyouverse.reh.tw/line';
+
+  /// 設定頁「關於」區塊的團隊橫幅圖檔。
+  static const String bannerAsset = 'assets/banners/miyouverse_banner.png';
 }

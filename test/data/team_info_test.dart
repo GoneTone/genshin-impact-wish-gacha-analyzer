@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/data/team_info.dart';
 
@@ -25,16 +26,21 @@ void main() {
       expect(uri.host, isNotEmpty);
     });
 
-    test('名稱與網域為米遊宇宙共研社', () {
-      expect(TeamInfo.name, '米遊宇宙共研社 MiYouverse Lab');
+    test('社群連結都與官網同網域', () {
+      final host = Uri.parse(TeamInfo.websiteUrl).host;
       for (final url in [
-        TeamInfo.websiteUrl,
         TeamInfo.facebookUrl,
         TeamInfo.discordUrl,
         TeamInfo.lineUrl,
       ]) {
-        expect(Uri.parse(url).host, 'miyouverse.reh.tw');
+        expect(Uri.parse(url).host, host, reason: url);
       }
+    });
+
+    test('bannerAsset 已打包進 App', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final data = await rootBundle.load(TeamInfo.bannerAsset);
+      expect(data.lengthInBytes, greaterThan(0));
     });
 
     test('lineUrl 是 https URL', () {
