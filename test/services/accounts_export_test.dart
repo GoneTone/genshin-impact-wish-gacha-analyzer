@@ -46,8 +46,8 @@ void main() {
     expect(accounts[2]['alias_updated_at'], '2026-11-24T01:00:00.000Z');
     expect(accounts[0].containsKey('alias_updated_at'), isFalse);
 
-    // pretty-printed → contains newlines + 2-space indent
-    expect(out.contains('\n  '), isTrue);
+    // 不縮排，整份單行
+    expect(out.contains('\n'), isFalse);
   });
 
   test('exports only the byUid subset it was given', () {
