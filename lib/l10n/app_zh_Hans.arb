@@ -1316,6 +1316,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "三星设备如果无法开启无线调试，请到「设置」→「安全与隐私」→「自动拦截程序」把它关闭。",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "连不上无线调试。可能是配对已失效，请重新配对。",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1456,9 +1460,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. 点下方按钮，会跳到「无线调试」\n2. 打开「使用无线调试」，点「使用配对码配对设备」\n3. 从屏幕顶端往下拉，在本 App 的通知中，输入「无线调试」配对画面上显示的 6 位数配对码",
+  "setupStepPairBody": "1. 点下方按钮，会跳到「无线调试」\n2. 打开「无线调试」，点「使用配对码配对设备」\n3. 从屏幕顶端往下拉，在本 App 的通知中，输入「无线调试」配对画面上显示的 6 位数配对码",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "三星设备：如果「无线调试」的开关是灰色、点了没反应，请到「设置」→「安全与隐私」→「自动拦截程序」把它关闭。",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "等待你在通知输入配对码...\n配对码要在「无线调试」的配对画面开着时输入。",
   "@setupWaitingCode": {

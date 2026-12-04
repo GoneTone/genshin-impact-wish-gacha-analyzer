@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Na urządzeniach Samsung: jeśli nie można włączyć debugowania bezprzewodowego, przejdź do „Ustawienia” → „Bezpieczeństwo i prywatność” → „Automatyczna blokada” i wyłącz tę funkcję.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Nie udało się połączyć z debugowaniem bezprzewodowym. Parowanie mogło wygasnąć; sparuj ponownie.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1463,6 +1467,10 @@
   "setupStepPairBody": "1. Dotknij przycisku poniżej, aby otworzyć Debugowanie bezprzewodowe\n2. Włącz „Debugowanie bezprzewodowe” i dotknij „Sparuj urządzenie przy pomocy kodu parowania”\n3. Przesuń palcem w dół od góry ekranu i w powiadomieniu tej aplikacji wpisz 6-cyfrowy kod parowania widoczny na ekranie parowania w Debugowaniu bezprzewodowym",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Urządzenia Samsung: jeśli przełącznik „Debugowanie bezprzewodowe” jest szary i nie reaguje, przejdź do „Ustawienia” → „Bezpieczeństwo i prywatność” → „Automatyczna blokada” i wyłącz tę funkcję.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Oczekiwanie na wpisanie kodu parowania w powiadomieniu...\nWpisz go, dopóki ekran parowania w Debugowaniu bezprzewodowym jest otwarty.",
   "@setupWaitingCode": {

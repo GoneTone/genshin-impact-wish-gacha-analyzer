@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Gỡ lỗi không dây chỉ hoạt động qua Wi‑Fi. Hãy kết nối Wi‑Fi rồi quay lại, ứng dụng sẽ tự động tiếp tục. Bạn cũng có thể nhập URL thủ công.",
+  "logUnavailableNoWifi": "Gỡ lỗi qua Wi‑Fi chỉ hoạt động khi kết nối Wi‑Fi. Hãy kết nối Wi‑Fi rồi quay lại, ứng dụng sẽ tự động tiếp tục. Bạn cũng có thể nhập URL thủ công.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1320,15 +1320,19 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
-  "logUnavailableAdbFailed": "Không kết nối được gỡ lỗi không dây. Việc ghép nối có thể đã hết hạn, vui lòng ghép nối lại.",
+  "logSamsungAutoBlockerHint": "Trên thiết bị Samsung: nếu không thể bật gỡ lỗi qua Wi‑Fi, hãy vào “Cài đặt” → “Bảo mật và riêng tư” → “Tự động chặn” và tắt tính năng này.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
+  "logUnavailableAdbFailed": "Không kết nối được gỡ lỗi qua Wi‑Fi. Việc ghép nối có thể đã hết hạn, vui lòng ghép nối lại.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },
-  "logUnavailableWirelessOff": "Thiết bị của bạn không cho phép ứng dụng này bật gỡ lỗi không dây. Hãy bật trong trang Gỡ lỗi không dây rồi quay lại, ứng dụng sẽ tự động tiếp tục.",
+  "logUnavailableWirelessOff": "Thiết bị của bạn không cho phép ứng dụng này bật gỡ lỗi qua Wi‑Fi. Hãy bật trong trang Gỡ lỗi qua Wi‑Fi rồi quay lại, ứng dụng sẽ tự động tiếp tục.",
   "@logUnavailableWirelessOff": {
     "description": "Reason shown when the app cannot turn on wireless debugging itself"
   },
-  "logUnavailableNetworkNotAllowed": "Mạng Wi‑Fi này chưa được phép dùng gỡ lỗi không dây. Nhấn Cho phép trong hộp thoại hệ thống (đánh dấu “Luôn cho phép trên mạng này” để không bị hỏi lại) và ứng dụng sẽ tự động tiếp tục. Nếu bạn đã đóng hộp thoại, hãy nhấn Thử lại.",
+  "logUnavailableNetworkNotAllowed": "Mạng Wi‑Fi này chưa được phép dùng gỡ lỗi qua Wi‑Fi. Nhấn Cho phép trong hộp thoại hệ thống (đánh dấu “Luôn cho phép trên mạng này” để không bị hỏi lại) và ứng dụng sẽ tự động tiếp tục. Nếu bạn đã đóng hộp thoại, hãy nhấn Thử lại.",
   "@logUnavailableNetworkNotAllowed": {
     "description": "Reason shown when the current Wi-Fi is not yet allowed for wireless debugging"
   },
@@ -1344,15 +1348,15 @@
   "@actionOpenGame": {
     "description": "Button that launches Genshin Impact from the Android waiting dialog"
   },
-  "actionOpenWirelessDebugging": "Mở Gỡ lỗi không dây",
+  "actionOpenWirelessDebugging": "Mở Gỡ lỗi qua Wi‑Fi",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging page"
   },
-  "progressLogConnectionLost": "Mất kết nối gỡ lỗi không dây, đang kết nối lại... Nếu không khôi phục được, hãy kiểm tra Wi‑Fi hoặc nhập URL thủ công.",
+  "progressLogConnectionLost": "Mất kết nối gỡ lỗi qua Wi‑Fi, đang kết nối lại... Nếu không khôi phục được, hãy kiểm tra Wi‑Fi hoặc nhập URL thủ công.",
   "@progressLogConnectionLost": {
     "description": "Warning shown while the wireless debugging connection is lost and reconnecting"
   },
-  "progressWirelessLeftOnHint": "Gỡ lỗi không dây vẫn đang bật. Bạn có thể tắt trong cài đặt hệ thống.",
+  "progressWirelessLeftOnHint": "Gỡ lỗi qua Wi‑Fi vẫn đang bật. Bạn có thể tắt trong cài đặt hệ thống.",
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
@@ -1384,7 +1388,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Android không cho ứng dụng đọc trực tiếp nhật ký hệ thống của ứng dụng khác. Ứng dụng này dùng tính năng Gỡ lỗi không dây có sẵn để đọc URL Lịch Sử Cầu Nguyện của Genshin Impact.",
+  "setupWhyBody": "Android không cho ứng dụng đọc trực tiếp nhật ký hệ thống của ứng dụng khác. Ứng dụng này dùng tính năng Gỡ lỗi qua Wi‑Fi có sẵn để đọc URL Lịch Sử Cầu Nguyện của Genshin Impact.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1392,7 +1396,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Chỉ đọc URL Lịch Sử Cầu Nguyện của Genshin Impact\n• Ngắt kết nối ngay sau khi đọc, và tắt gỡ lỗi không dây nếu chính ứng dụng này đã bật\n• Tự cấp quyền bật/tắt gỡ lỗi không dây để bạn không phải thiết lập lại\n• Bạn có thể gỡ bỏ bất cứ lúc nào trong Cài đặt",
+  "setupWhatBody": "• Chỉ đọc URL Lịch Sử Cầu Nguyện của Genshin Impact\n• Ngắt kết nối ngay sau khi đọc, và tắt gỡ lỗi qua Wi‑Fi nếu chính ứng dụng này đã bật\n• Tự cấp quyền bật/tắt gỡ lỗi qua Wi‑Fi để bạn không phải thiết lập lại\n• Bạn có thể gỡ bỏ bất cứ lúc nào trong Cài đặt",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1412,7 +1416,7 @@
   "@setupUseManual": {
     "description": "Disclosure page link to manual input instead"
   },
-  "setupPairTitle": "Ghép nối gỡ lỗi không dây",
+  "setupPairTitle": "Ghép nối gỡ lỗi qua Wi‑Fi",
   "@setupPairTitle": {
     "description": "App bar title of the pairing guide page"
   },
@@ -1460,15 +1464,19 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Nhấn nút bên dưới để mở Gỡ lỗi không dây\n2. Bật “Sử dụng tính năng gỡ lỗi không dây” và nhấn “Ghép nối thiết bị bằng mã ghép nối”\n3. Vuốt xuống từ đầu màn hình và nhập mã ghép nối 6 chữ số hiển thị trên màn hình ghép nối của Gỡ lỗi không dây vào thông báo của ứng dụng này",
+  "setupStepPairBody": "1. Nhấn nút bên dưới để mở Gỡ lỗi qua Wi‑Fi\n2. Bật “Gỡ lỗi qua Wi‑Fi” và nhấn “Ghép nối thiết bị bằng mã ghép nối”\n3. Vuốt xuống từ đầu màn hình và nhập mã ghép nối 6 chữ số hiển thị trên màn hình ghép nối của Gỡ lỗi qua Wi‑Fi vào thông báo của ứng dụng này",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
   },
-  "setupWaitingCode": "Đang chờ bạn nhập mã ghép nối trong thông báo...\nHãy nhập khi màn hình ghép nối trong Gỡ lỗi không dây vẫn đang mở.",
+  "setupSamsungAutoBlockerHint": "Thiết bị Samsung: nếu công tắc “Gỡ lỗi qua Wi‑Fi” bị xám và nhấn không phản hồi, hãy vào “Cài đặt” → “Bảo mật và riêng tư” → “Tự động chặn” và tắt tính năng này.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupWaitingCode": "Đang chờ bạn nhập mã ghép nối trong thông báo...\nHãy nhập khi màn hình ghép nối trong Gỡ lỗi qua Wi‑Fi vẫn đang mở.",
   "@setupWaitingCode": {
     "description": "Pairing guide while waiting for the code. Keep the line break."
   },
-  "setupOpenWirelessAgain": "Mở lại Gỡ lỗi không dây",
+  "setupOpenWirelessAgain": "Mở lại Gỡ lỗi qua Wi‑Fi",
   "@setupOpenWirelessAgain": {
     "description": "Button to open Wireless debugging again while waiting"
   },
@@ -1480,7 +1488,7 @@
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"
   },
-  "setupGrantFailedBody": "Thiết bị của bạn có thêm một hạn chế bảo mật. Hãy bật thêm một tùy chọn để ứng dụng này có thể tự động bật/tắt gỡ lỗi không dây.",
+  "setupGrantFailedBody": "Thiết bị của bạn có thêm một hạn chế bảo mật. Hãy bật thêm một tùy chọn để ứng dụng này có thể tự động bật/tắt gỡ lỗi qua Wi‑Fi.",
   "@setupGrantFailedBody": {
     "description": "Explanation when the permission grant failed"
   },
@@ -1488,7 +1496,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Mở Tùy chọn cho nhà phát triển\n2. Tìm công tắc liên quan đến bảo mật gỡ lỗi USB hoặc giám sát quyền và bật lên, ví dụ:\n• Xiaomi: “Gỡ lỗi USB (Cài đặt bảo mật)”\n• OPPO / realme: “Tắt giám sát quyền”\n3. Đảm bảo gỡ lỗi không dây đang bật, rồi quay lại và nhấn Thử lại",
+  "setupGrantHowBody": "1. Mở Tùy chọn cho nhà phát triển\n2. Tìm công tắc liên quan đến bảo mật gỡ lỗi USB hoặc giám sát quyền và bật lên, ví dụ:\n• Xiaomi: “Gỡ lỗi USB (Cài đặt bảo mật)”\n• OPPO / realme: “Tắt giám sát quyền”\n3. Đảm bảo gỡ lỗi qua Wi‑Fi đang bật, rồi quay lại và nhấn Thử lại",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },
@@ -1500,7 +1508,7 @@
   "@setupRetry": {
     "description": "Button to retry granting the permission"
   },
-  "setupSkipGrant": "Bỏ qua (tự bật gỡ lỗi không dây mỗi lần cập nhật)",
+  "setupSkipGrant": "Bỏ qua (tự bật gỡ lỗi qua Wi‑Fi mỗi lần cập nhật)",
   "@setupSkipGrant": {
     "description": "Link to skip the grant and use manual toggle mode"
   },
@@ -1512,7 +1520,7 @@
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
-  "setupDoneManualBody": "Khi nhấn Cập nhật, hãy bật gỡ lỗi không dây khi được nhắc.",
+  "setupDoneManualBody": "Khi nhấn Cập nhật, hãy bật gỡ lỗi qua Wi‑Fi khi được nhắc.",
   "@setupDoneManualBody": {
     "description": "Body when setup finished in manual toggle mode"
   },
@@ -1528,7 +1536,7 @@
   "@logAccessMethodRoot": {
     "description": "Log access method name: root. 'root' is a technical term, keep it."
   },
-  "logAccessMethodWireless": "Gỡ lỗi không dây",
+  "logAccessMethodWireless": "Gỡ lỗi qua Wi‑Fi",
   "@logAccessMethodWireless": {
     "description": "Log access method name: wireless debugging"
   },
@@ -1544,7 +1552,7 @@
   "@settingsPaired": {
     "description": "Pairing status: paired and the app can toggle wireless debugging"
   },
-  "settingsPairedManual": "Đã ghép nối (tự bật gỡ lỗi không dây)",
+  "settingsPairedManual": "Đã ghép nối (tự bật gỡ lỗi qua Wi‑Fi)",
   "@settingsPairedManual": {
     "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
   },
@@ -1564,7 +1572,7 @@
   "@settingsUnpairConfirmTitle": {
     "description": "Confirm dialog title for removing the pairing"
   },
-  "settingsUnpairConfirmBody": "Thao tác này sẽ xóa khóa ghép nối của ứng dụng này và thu hồi quyền bật/tắt gỡ lỗi không dây của ứng dụng. Sau này muốn dùng gỡ lỗi không dây, bạn sẽ cần ghép nối lại.",
+  "settingsUnpairConfirmBody": "Thao tác này sẽ xóa khóa ghép nối của ứng dụng này và thu hồi quyền bật/tắt gỡ lỗi qua Wi‑Fi của ứng dụng. Sau này muốn dùng gỡ lỗi qua Wi‑Fi, bạn sẽ cần ghép nối lại.",
   "@settingsUnpairConfirmBody": {
     "description": "Confirm dialog body for removing the pairing"
   },
@@ -1572,7 +1580,7 @@
   "@settingsUnpairDone": {
     "description": "Title of the dialog after the pairing was removed"
   },
-  "settingsUnpairDoneBody": "Đã xóa khóa ghép nối của ứng dụng này và thu hồi quyền bật/tắt gỡ lỗi không dây.",
+  "settingsUnpairDoneBody": "Đã xóa khóa ghép nối của ứng dụng này và thu hồi quyền bật/tắt gỡ lỗi qua Wi‑Fi.",
   "@settingsUnpairDoneBody": {
     "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
   },
@@ -1580,7 +1588,7 @@
   "@settingsUnpairUnreachableTitle": {
     "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
   },
-  "settingsUnpairUnreachableBody": "Đã xóa khóa ghép nối của ứng dụng này, nhưng lần này không kết nối được gỡ lỗi không dây nên chưa thu hồi được quyền bật/tắt gỡ lỗi không dây.",
+  "settingsUnpairUnreachableBody": "Đã xóa khóa ghép nối của ứng dụng này, nhưng lần này không kết nối được gỡ lỗi qua Wi‑Fi nên chưa thu hồi được quyền bật/tắt gỡ lỗi qua Wi‑Fi.",
   "@settingsUnpairUnreachableBody": {
     "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
   },
@@ -1588,7 +1596,7 @@
   "@settingsUnpairUnreachableRevokeHint": {
     "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
   },
-  "settingsUnpairLeftover": "Danh sách Gỡ lỗi không dây → Thiết bị đã ghép nối của hệ thống vẫn sẽ hiển thị \"{name}\". Mục này không thể kết nối được nữa nên bạn có thể để nguyên; muốn xóa thì nhấn vào và xóa.",
+  "settingsUnpairLeftover": "Danh sách Gỡ lỗi qua Wi‑Fi → Thiết bị đã ghép nối của hệ thống vẫn sẽ hiển thị \"{name}\". Mục này không thể kết nối được nữa nên bạn có thể để nguyên; muốn xóa thì nhấn vào và xóa.",
   "@settingsUnpairLeftover": {
     "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
     "placeholders": {
@@ -1597,7 +1605,7 @@
       }
     }
   },
-  "settingsUnpairLeftoverAlso": "Danh sách Gỡ lỗi không dây → Thiết bị đã ghép nối của hệ thống cũng vẫn hiển thị \"{name}\"; nhấn vào để xóa.",
+  "settingsUnpairLeftoverAlso": "Danh sách Gỡ lỗi qua Wi‑Fi → Thiết bị đã ghép nối của hệ thống cũng vẫn hiển thị \"{name}\"; nhấn vào để xóa.",
   "@settingsUnpairLeftoverAlso": {
     "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
     "placeholders": {

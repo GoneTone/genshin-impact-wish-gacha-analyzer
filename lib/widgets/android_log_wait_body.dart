@@ -8,6 +8,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/pages/log_access_setup_page.d
 import 'package:genshin_impact_wish_gacha_analyzer/services/android/genshin_game_package.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/services/android/wireless_blocker_vendor.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
@@ -120,6 +121,15 @@ class _AndroidLogWaitBodyState extends ConsumerState<AndroidLogWaitBody> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(_reasonText(reason, l), textAlign: TextAlign.center),
+          if (_wirelessBlockedReasons.contains(reason) &&
+              ref.watch(showSamsungAutoBlockerHintProvider)) ...[
+            const SizedBox(height: AppSpacing.s),
+            Text(
+              l.logSamsungAutoBlockerHint,
+              textAlign: TextAlign.center,
+              style: warning,
+            ),
+          ],
           if (p.rootDenied) ...[
             const SizedBox(height: AppSpacing.s),
             Text(
@@ -222,6 +232,13 @@ class _AndroidLogWaitBodyState extends ConsumerState<AndroidLogWaitBody> {
       ],
     );
   }
+
+  /// 可能是廠牌安全功能擋住無線偵錯的原因。
+  static const _wirelessBlockedReasons = {
+    LogAccessUnavailable.wirelessDebuggingOff,
+    LogAccessUnavailable.networkNotAllowed,
+    LogAccessUnavailable.adbConnectFailed,
+  };
 
   /// 各原因對應的說明文字。
   static String _reasonText(

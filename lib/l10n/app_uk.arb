@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "На пристроях Samsung: якщо не вдається ввімкнути налагодження через Wi‑Fi, відкрийте «Налаштування» → «Безпека й конфіденційність» → «Автоблокування» та вимкніть його.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Не вдалося підключитися до налагодження через Wi‑Fi. Можливо, підключення застаріло — виконайте його знову.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1463,6 +1467,10 @@
   "setupStepPairBody": "1. Натисніть кнопку нижче, щоб відкрити «Налагодження через Wi‑Fi»\n2. Увімкніть «Налагодження через Wi‑Fi» й натисніть «Підключати пристрій за допомогою коду підключення»\n3. Проведіть униз від верхнього краю екрана й у сповіщенні цього застосунку введіть 6-значний код, показаний на екрані підключення в «Налагодженні через Wi‑Fi»",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Пристрої Samsung: якщо перемикач «Налагодження через Wi‑Fi» сірий і не реагує, відкрийте «Налаштування» → «Безпека й конфіденційність» → «Автоблокування» та вимкніть його.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Очікування введення коду підключення в сповіщенні...\nВведіть його, поки екран підключення в «Налагодженні через Wi‑Fi» ще відкритий.",
   "@setupWaitingCode": {

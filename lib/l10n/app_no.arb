@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "På Samsung-enheter: Hvis trådløs feilsøking ikke kan slås på, går du til «Innstillinger» → «Sikkerhet og personvern» → «Automatisk blokkering» og slår den av.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Kunne ikke koble til trådløs feilsøking. Sammenkoblingen kan ha utløpt. Koble sammen på nytt.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Trykk på knappen nedenfor for å åpne Trådløs feilsøking\n2. Slå på «Bruk trådløs feilsøking» og trykk på «Koble til enheten med en tilkoblingskode»\n3. Sveip ned fra toppen av skjermen, og skriv inn den 6-sifrede tilkoblingskoden som vises på tilkoblingsskjermen for Trådløs feilsøking, i varselet fra denne appen",
+  "setupStepPairBody": "1. Trykk på knappen nedenfor for å åpne Trådløs feilsøking\n2. Slå på «Trådløs feilsøking» og trykk på «Koble til enheten med en tilkoblingskode»\n3. Sveip ned fra toppen av skjermen, og skriv inn den 6-sifrede tilkoblingskoden som vises på tilkoblingsskjermen for Trådløs feilsøking, i varselet fra denne appen",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Samsung-enheter: Hvis bryteren «Trådløs feilsøking» er grå og ikke reagerer, går du til «Innstillinger» → «Sikkerhet og personvern» → «Automatisk blokkering» og slår den av.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Venter på at du skriver inn tilkoblingskoden i varselet...\nSkriv den inn mens tilkoblingsskjermen i Trådløs feilsøking fortsatt er åpen.",
   "@setupWaitingCode": {

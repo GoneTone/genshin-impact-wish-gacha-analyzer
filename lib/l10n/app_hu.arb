@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Samsung-eszközökön: Ha a vezeték nélküli hibakeresés nem kapcsolható be, nyissa meg a „Beállítások” → „Biztonság és adatvédelem” → „Autoblokkoló” menüt, és kapcsolja ki.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Nem sikerült csatlakozni a vezeték nélküli hibakereséshez. Lehet, hogy a párosítás lejárt; párosítsa újra.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Koppintson az alábbi gombra a Vezeték nélküli hibakeresés megnyitásához\n2. Kapcsolja be a „Vezeték nélküli hibakeresés használata” lehetőséget, és koppintson az „Eszköz párosítása párosítókóddal” elemre\n3. Húzza le az ujját a képernyő tetejéről, és az alkalmazás értesítésébe írja be a Vezeték nélküli hibakeresés párosítási képernyőjén látható 6 számjegyű párosítókódot",
+  "setupStepPairBody": "1. Koppintson az alábbi gombra a Vezeték nélküli hibakeresés megnyitásához\n2. Kapcsolja be a „Vezeték nélküli hibakeresés” lehetőséget, és koppintson az „Eszköz párosítása párosítókóddal” elemre\n3. Húzza le az ujját a képernyő tetejéről, és az alkalmazás értesítésébe írja be a Vezeték nélküli hibakeresés párosítási képernyőjén látható 6 számjegyű párosítókódot",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Samsung-eszközök: Ha a „Vezeték nélküli hibakeresés” kapcsoló szürke és nem reagál, nyissa meg a „Beállítások” → „Biztonság és adatvédelem” → „Autoblokkoló” menüt, és kapcsolja ki.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Várakozás a párosítókód megadására az értesítésben...\nAdja meg, amíg a Vezeték nélküli hibakeresés párosítási képernyője még nyitva van.",
   "@setupWaitingCode": {

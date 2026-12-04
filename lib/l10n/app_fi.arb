@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Samsung-laitteissa: Jos langatonta virheenkorjausta ei voi ottaa käyttöön, siirry kohtaan ”Asetukset” → ”Tietoturva ja tietosuoja” → ”Automaattinen esto” ja poista se käytöstä.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Langattomaan virheenkorjaukseen ei saatu yhteyttä. Laitepari on ehkä vanhentunut. Muodosta laitepari uudelleen.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Avaa Langaton virheenkorjaus alla olevalla painikkeella\n2. Ota käyttöön ”Käytä langatonta virheenkorjausta” ja napauta ”Yhdistä laite laiteparikoodilla”\n3. Pyyhkäise alas näytön yläreunasta ja syötä tämän sovelluksen ilmoitukseen 6-numeroinen laiteparikoodi, joka näkyy langattoman virheenkorjauksen laiteparinäytöllä",
+  "setupStepPairBody": "1. Avaa Langaton virheenkorjaus alla olevalla painikkeella\n2. Ota käyttöön ”Langaton virheenkorjaus” ja napauta ”Yhdistä laite laiteparikoodilla”\n3. Pyyhkäise alas näytön yläreunasta ja syötä tämän sovelluksen ilmoitukseen 6-numeroinen laiteparikoodi, joka näkyy langattoman virheenkorjauksen laiteparinäytöllä",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Samsung-laitteet: Jos ”Langaton virheenkorjaus” -kytkin on harmaa eikä reagoi, siirry kohtaan ”Asetukset” → ”Tietoturva ja tietosuoja” → ”Automaattinen esto” ja poista se käytöstä.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Odotetaan, että syötät laiteparikoodin ilmoitukseen...\nSyötä se, kun langattoman virheenkorjauksen laiteparinäkymä on vielä auki.",
   "@setupWaitingCode": {

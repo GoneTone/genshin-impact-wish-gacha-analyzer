@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "На устройствах Samsung: если не удаётся включить отладку по Wi‑Fi, откройте «Настройки» → «Безопасность и конфиденциальность» → «Автоблокировка» и выключите её.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Не удалось подключиться к отладке по Wi‑Fi. Возможно, сопряжение устарело — выполните его заново.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Нажмите кнопку ниже, чтобы открыть «Отладку по Wi‑Fi»\n2. Включите «Использовать отладку по Wi‑Fi» и нажмите «Подключить устройство с помощью кода подключения»\n3. Проведите вниз от верхнего края экрана и в уведомлении этого приложения введите 6-значный код, показанный на экране подключения в «Отладке по Wi‑Fi»",
+  "setupStepPairBody": "1. Нажмите кнопку ниже, чтобы открыть «Отладку по Wi‑Fi»\n2. Включите «Отладку по Wi‑Fi» и нажмите «Подключить устройство с помощью кода подключения»\n3. Проведите вниз от верхнего края экрана и в уведомлении этого приложения введите 6-значный код, показанный на экране подключения в «Отладке по Wi‑Fi»",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Устройства Samsung: если переключатель «Отладка по Wi‑Fi» серый и не реагирует, откройте «Настройки» → «Безопасность и конфиденциальность» → «Автоблокировка» и выключите её.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Ожидание ввода кода сопряжения в уведомлении...\nВведите его, пока экран сопряжения в «Отладке по Wi‑Fi» ещё открыт.",
   "@setupWaitingCode": {

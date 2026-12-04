@@ -33,6 +33,9 @@ class LogAccessPlatform {
   /// `Build.VERSION.SDK_INT`；取不到時回 0。
   Future<int> sdkInt() => _call('sdkInt', 0);
 
+  /// `Build.MANUFACTURER`；取不到時回空字串。
+  Future<String> manufacturer() => _call('manufacturer', '');
+
   /// 目前的網路是否為 Wi‑Fi。
   Future<bool> isWifiConnected() => _call('isWifiConnected', false);
 

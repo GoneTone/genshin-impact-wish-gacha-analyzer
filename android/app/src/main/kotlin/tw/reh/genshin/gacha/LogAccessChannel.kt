@@ -52,6 +52,7 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
         val resolver = activity.contentResolver
         when (call.method) {
             "sdkInt" -> result.success(Build.VERSION.SDK_INT)
+            "manufacturer" -> result.success(Build.MANUFACTURER)
             "isWifiConnected" -> result.success(isWifiConnected())
             "developmentSettingsEnabledRaw" -> result.success(
                 Settings.Global.getString(resolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED)

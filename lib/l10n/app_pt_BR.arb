@@ -1320,6 +1320,10 @@
   "@logRootDeniedHint": {
     "description": "Hint shown when the device is rooted but root access was not granted"
   },
+  "logSamsungAutoBlockerHint": "Em dispositivos Samsung: se não for possível ativar a depuração por Wi‑Fi, acesse \"Configurações\" → \"Segurança e privacidade\" → \"Bloqueador automático\" e desative-o.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
   "logUnavailableAdbFailed": "Não foi possível conectar à depuração por Wi‑Fi. O pareamento pode ter expirado; pareie de novo.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
@@ -1460,9 +1464,13 @@
   "@setupStepPair": {
     "description": "Pairing guide step 3 title"
   },
-  "setupStepPairBody": "1. Toque no botão abaixo para abrir a Depuração por Wi‑Fi\n2. Ative \"Usar a depuração por Wi‑Fi\" e toque em \"Parear o dispositivo com um código de pareamento\"\n3. Deslize para baixo a partir do topo da tela e, na notificação deste app, digite o código de pareamento de 6 dígitos mostrado na tela de pareamento da Depuração por Wi‑Fi",
+  "setupStepPairBody": "1. Toque no botão abaixo para abrir a Depuração por Wi‑Fi\n2. Ative \"Depuração por Wi‑Fi\" e toque em \"Parear o dispositivo com um código de pareamento\"\n3. Deslize para baixo a partir do topo da tela e, na notificação deste app, digite o código de pareamento de 6 dígitos mostrado na tela de pareamento da Depuração por Wi‑Fi",
   "@setupStepPairBody": {
     "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Dispositivos Samsung: se a chave \"Depuração por Wi‑Fi\" estiver cinza e não responder, acesse \"Configurações\" → \"Segurança e privacidade\" → \"Bloqueador automático\" e desative-o.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
   },
   "setupWaitingCode": "Aguardando você digitar o código de pareamento na notificação...\nDigite enquanto a tela de pareamento da Depuração por Wi‑Fi ainda estiver aberta.",
   "@setupWaitingCode": {
