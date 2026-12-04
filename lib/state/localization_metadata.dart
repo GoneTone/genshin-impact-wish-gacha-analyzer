@@ -1,6 +1,7 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
@@ -86,26 +87,29 @@ final localeMetadataProvider = Provider<Map<String, LocaleMetadata>>((ref) {
   return result;
 });
 
-/// `MaterialApp.localizationsDelegates` 用的 delegate 清單：與
-/// [AppLocalizations.localizationsDelegates] 相同，但 Material／Cupertino 內建文字
-/// 在裸 `zh` 時改載繁中（見 [_BareZhAsHantDelegate]）。
+/// `MaterialApp.localizationsDelegates` 用的 delegate 清單（測試也用這份）。
+///
+/// 不用 gen-l10n 產的 [AppLocalizations.localizationsDelegates]：它接的是
+/// `flutter_localizations` 裡舊版 Material／Cupertino 的 delegate，`material_ui`
+/// 的元件讀不到。這裡改接 `material_ui`／`cupertino_ui` 的 delegate，並在裸 `zh`
+/// 時改載繁中（見 [BareZhAsHantDelegate]）。
 const List<LocalizationsDelegate<dynamic>> appLocalizationsDelegates = [
   AppLocalizations.delegate,
-  _BareZhAsHantDelegate<MaterialLocalizations>(
+  BareZhAsHantDelegate<MaterialLocalizations>(
     GlobalMaterialLocalizations.delegate,
   ),
-  _BareZhAsHantDelegate<CupertinoLocalizations>(
+  BareZhAsHantDelegate<CupertinoLocalizations>(
     GlobalCupertinoLocalizations.delegate,
   ),
   GlobalWidgetsLocalizations.delegate,
 ];
 
-/// 本 app 以裸 `zh` 代表繁中，但 flutter_localizations 對裸 `zh` 預設給簡中
+/// 本 app 以裸 `zh` 代表繁中，但 Flutter 內建的 Material／Cupertino 翻譯對裸 `zh` 預設給簡中
 /// （例如 tooltip 會顯示「关闭」）；這個 wrapper 在裸 `zh` 時改用 `zh-Hant-TW` 載入，
 /// 其餘 locale 原樣轉交 [_inner]。
-class _BareZhAsHantDelegate<T> extends LocalizationsDelegate<T> {
+class BareZhAsHantDelegate<T> extends LocalizationsDelegate<T> {
   /// 包住 [_inner]。
-  const _BareZhAsHantDelegate(this._inner);
+  const BareZhAsHantDelegate(this._inner);
 
   /// 實際提供翻譯的 Flutter 內建 delegate。
   final LocalizationsDelegate<T> _inner;
@@ -130,7 +134,7 @@ class _BareZhAsHantDelegate<T> extends LocalizationsDelegate<T> {
   }
 
   @override
-  bool shouldReload(_BareZhAsHantDelegate<T> old) => false;
+  bool shouldReload(BareZhAsHantDelegate<T> old) => false;
 }
 
 /// `MaterialApp.localeListResolutionCallback`：補足 Flutter

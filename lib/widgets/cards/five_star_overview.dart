@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/services/five_star_collection.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';

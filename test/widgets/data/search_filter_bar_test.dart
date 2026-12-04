@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/localization_metadata.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/gacha_filter.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/item_type_kind.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/record_filter.dart';
@@ -10,7 +11,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/widgets/data/sortable_table.d
 
 Widget _wrap(Widget child) => MaterialApp(
   theme: buildDarkTheme(),
-  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  localizationsDelegates: appLocalizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   home: Scaffold(body: child),
 );
@@ -202,7 +203,7 @@ void main() {
     Widget bar(double width, Locale locale) => MaterialApp(
       theme: buildDarkTheme(),
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: Align(

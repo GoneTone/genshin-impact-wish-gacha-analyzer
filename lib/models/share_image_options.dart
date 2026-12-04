@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 生成分享圖前由使用者在 dialog 選定的選項。
 class ShareImageOptions {

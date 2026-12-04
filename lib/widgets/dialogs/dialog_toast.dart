@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 目前在畫面上的 toast entry；新 toast 出現前先移除舊的，避免堆疊重疊。
 OverlayEntry? _activeToast;
