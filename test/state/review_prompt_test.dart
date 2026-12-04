@@ -147,5 +147,6 @@ void main() {
       completes,
     );
     expect(gateway.requests, 1);
+    expect(await lastAt(), isNull);
   });
 }

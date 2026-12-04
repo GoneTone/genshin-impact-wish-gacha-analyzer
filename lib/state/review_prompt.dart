@@ -79,11 +79,17 @@ class ReviewPrompt {
         _log.info('review unavailable, $context');
         return;
       }
-      // 先記錄再請求：Play 不回報結果，請求後才寫入的話，萬一途中出錯會一直重複請求。
+      // 先記錄再請求：請求途中 App 被終止時仍算請求過；拋出例外則在 catch 還原。
       await prefs.setInt(_kLastRequestAt, now.millisecondsSinceEpoch);
       await _gateway.requestReview();
       _log.info('review requested, $context');
     } catch (e, st) {
+      // 請求失敗代表視窗沒有出現，還原請求時間，免得白白等 90 天。
+      if (lastMs == null) {
+        await prefs.remove(_kLastRequestAt);
+      } else {
+        await prefs.setInt(_kLastRequestAt, lastMs);
+      }
       _log.warning('review request failed, $context', e, st);
     }
   }
