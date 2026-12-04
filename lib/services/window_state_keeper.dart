@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
+import 'package:logging/logging.dart';
 import 'package:screen_retriever/screen_retriever.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:window_manager/window_manager.dart';
@@ -85,9 +86,12 @@ Rect resolveInitialBounds({
 }
 
 /// 監聽視窗移動/縮放事件並持久化 bounds；重啟時自動恢復上次位置。
-class WindowStateKeeper with WindowListener {
+class WindowStateKeeper {
   /// 私有建構；透過 [bootstrap] 初始化。
-  WindowStateKeeper._(this._prefs);
+  WindowStateKeeper._(this._prefs, this._window);
+
+  /// App 主視窗；Windows 上由 [bootstrap] 設定，其他平台或找不到視窗時為 null。
+  static Window? mainWindow;
 
   /// SharedPreferences key：視窗左上角 x 座標。
   static const _kX = 'window.state.x';
@@ -110,42 +114,57 @@ class WindowStateKeeper with WindowListener {
   /// SharedPreferences 實例，用於持久化視窗狀態。
   final SharedPreferences _prefs;
 
+  /// 要保存狀態的視窗（即 [mainWindow]）。
+  final Window _window;
+
   /// debounce timer，[_scheduleSave] 使用。
   Timer? _debounceTimer;
 
-  /// 初始化視窗：讀取持久化狀態 → 解析初始 bounds → 套用 → 開始監聽。
-  /// 呼叫端負責先 await `windowManager.ensureInitialized()`。
+  /// 初始化視窗：讀取持久化狀態 → 解析初始 bounds → 套用並顯示 → 開始監聽。
+  ///
+  /// runner 建立的視窗一開始是隱藏的，要等這裡還原 bounds／最大化後才 show。
   static Future<void> bootstrap() async {
+    final log = Logger('app.window');
+    // 視窗還隱藏、不是作用中視窗時，getCurrent 會退而找本程序有標題的隱藏頂層視窗。
+    final window = WindowManager.instance.getCurrent();
+    if (window == null) {
+      log.severe('main window not found, window state not restored');
+      return;
+    }
+    mainWindow = window;
+
     final prefs = await SharedPreferences.getInstance();
-    final keeper = WindowStateKeeper._(prefs);
+    final keeper = WindowStateKeeper._(prefs, window);
 
     final saved = keeper._loadSaved();
     final wasMaximized = prefs.getBool(_kMaximized) ?? false;
 
-    final displays = await screenRetriever.getAllDisplays();
-    final visibleRects = displays.map((d) {
-      final pos = d.visiblePosition ?? Offset.zero;
-      final size = d.visibleSize ?? d.size;
-      return Rect.fromLTWH(pos.dx, pos.dy, size.width, size.height);
-    }).toList();
-
     final bounds = resolveInitialBounds(
       saved: saved,
-      displayVisibleRects: visibleRects,
+      displayVisibleRects: _displayWorkAreas(),
     );
 
-    const opts = WindowOptions(skipTaskbar: false);
-    await windowManager.waitUntilReadyToShow(opts, () async {
-      await windowManager.setMinimumSize(kMinWindowSize);
-      await windowManager.setBounds(bounds);
-      if (wasMaximized) {
-        await windowManager.maximize();
-      }
-      await windowManager.show();
-      await windowManager.focus();
-    });
+    window.minimumSize = kMinWindowSize.toNative();
+    window.bounds = bounds.toNative();
+    if (wasMaximized) window.maximize();
+    window.show();
+    window.focus();
 
-    windowManager.addListener(keeper);
+    window.addListener(keeper._onWindowEvent);
+  }
+
+  /// 各螢幕的工作區，主螢幕排第一（[resolveInitialBounds] 把第一個當主螢幕）。
+  static List<Rect> _displayWorkAreas() {
+    final rects = <Rect>[];
+    for (final display in DisplayManager.instance.getAll()) {
+      try {
+        final rect = display.workArea.toRect();
+        display.isPrimary ? rects.insert(0, rect) : rects.add(rect);
+      } finally {
+        display.dispose();
+      }
+    }
+    return rects;
   }
 
   /// 取消 debounce 並立即觸發儲存。
@@ -172,11 +191,13 @@ class WindowStateKeeper with WindowListener {
 
   /// 立即讀取並儲存目前視窗狀態。
   Future<void> _saveNow() async {
-    final isMax = await windowManager.isMaximized();
+    // 最小化時 Windows 會把視窗移到 (-32000, -32000)，不能存成下次的位置。
+    if (_window.isMinimized) return;
+    final isMax = _window.isMaximized;
     await _prefs.setBool(_kMaximized, isMax);
     // 最大化時刻意不覆蓋 x/y/w/h，保留上次「非最大化」的值。
     if (!isMax) {
-      final b = await windowManager.getBounds();
+      final b = _window.bounds.toRect();
       await _prefs.setDouble(_kX, b.left);
       await _prefs.setDouble(_kY, b.top);
       await _prefs.setDouble(_kWidth, b.width);
@@ -184,22 +205,16 @@ class WindowStateKeeper with WindowListener {
     }
   }
 
-  @override
-  void onWindowResize() => _scheduleSave();
-
-  @override
-  void onWindowMove() => _scheduleSave();
-
-  /// 拖拉縮放結束時立即 flush，避免依賴 debounce 而漏寫最後一次狀態。
-  @override
-  void onWindowResized() => _flushNow();
-
-  @override
-  void onWindowMoved() => _flushNow();
-
-  @override
-  void onWindowMaximize() => _flushNow();
-
-  @override
-  void onWindowUnmaximize() => _flushNow();
+  /// 移動／縮放每次變化都會觸發（沒有「拖拉結束」事件），所以走 debounce；
+  /// 最大化與還原立即儲存。
+  void _onWindowEvent(WindowEvent event) {
+    switch (event) {
+      case WindowMovedEvent() || WindowResizedEvent():
+        _scheduleSave();
+      case WindowMaximizedEvent() || WindowRestoredEvent():
+        _flushNow();
+      default:
+        break;
+    }
+  }
 }
