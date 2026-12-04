@@ -46,6 +46,8 @@ dependencies:
   google_mobile_ads: ^9.2.0
   in_app_update: ^5.0.0
   excel_community: 2.6.2
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
 
 dev_dependencies:
   flutter_test:

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 中性 scale：間距 / 圓角 / 字級。dark 與 light 共用。
 abstract class AppSpacing {

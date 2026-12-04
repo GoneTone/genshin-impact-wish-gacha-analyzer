@@ -1,15 +1,17 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/localization_metadata.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/app_release_checker.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/current_release.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/current_release_dialog.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/release_notes_content.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/widgets/legacy_material_bridge.dart';
 
 AppRelease _release({String tag = 'v1.1.0', String body = '## Hi'}) =>
     AppRelease(
@@ -33,8 +35,9 @@ Future<void> _pumpDialog(
     ProviderScope(
       overrides: [currentReleaseProvider(version).overrideWith(fetcher)],
       child: MaterialApp(
+        builder: (context, child) => LegacyMaterialBridge(child: child!),
         theme: buildDarkTheme(),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('en'),
         home: Scaffold(

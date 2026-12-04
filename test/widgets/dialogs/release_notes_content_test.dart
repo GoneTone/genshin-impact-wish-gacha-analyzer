@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/utils/github_release_linkify.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/release_notes_content.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/widgets/legacy_material_bridge.dart';
 
 /// 蒐集目前畫面上所有 [RichText] 的純文字並串接，用來檢查渲染後的空白。
 String _renderedText(WidgetTester tester) {
@@ -23,6 +24,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        builder: (context, child) => LegacyMaterialBridge(child: child!),
         home: Scaffold(
           body: MarkdownBlock(
             data: data,

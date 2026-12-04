@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:logging/logging.dart';
@@ -31,6 +31,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/layout.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/landscape_input_host.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/widgets/legacy_material_bridge.dart';
 
 /// 應用程式入口：初始化 Flutter、Rust bridge（僅 Windows）、視窗管理、log 服務，然後啟動 app。
 ///
@@ -206,7 +207,8 @@ class _MainAppState extends ConsumerState<MainApp> {
       localeListResolutionCallback: localeListResolution,
       routerConfig: _router,
       actions: appActions,
-      builder: (context, child) => LandscapeInputHost(child: child!),
+      builder: (context, child) =>
+          LegacyMaterialBridge(child: LandscapeInputHost(child: child!)),
     );
   }
 }
