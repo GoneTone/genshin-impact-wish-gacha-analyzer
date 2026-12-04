@@ -44,13 +44,30 @@ class ReviewPrompt {
     UpdateCompleted done, {
     required bool otherDialogOpen,
   }) async {
-    if (!_isAndroid || !countsAsSuccessfulUpdate(done)) return;
+    if (!countsAsSuccessfulUpdate(done)) return;
+    await _countAndMaybeRequest(
+      source: 'update',
+      blockedReason: otherDialogOpen ? 'another dialog is open' : null,
+    );
+  }
+
+  /// 雲端同步合併出新紀錄時呼叫（在電腦更新、手機只同步查看的使用者）：計次，
+  /// [blockedReason] 為 null 且符合門檻時請求評分視窗。
+  Future<void> onCloudSyncPulledRecords({required String? blockedReason}) =>
+      _countAndMaybeRequest(source: 'cloudSync', blockedReason: blockedReason);
+
+  /// 成功次數加一；[blockedReason] 為 null 且符合門檻時請求評分視窗。
+  Future<void> _countAndMaybeRequest({
+    required String source,
+    required String? blockedReason,
+  }) async {
+    if (!_isAndroid) return;
 
     final prefs = await SharedPreferences.getInstance();
     final count = (prefs.getInt(_kSuccessCount) ?? 0) + 1;
     await prefs.setInt(_kSuccessCount, count);
-    if (otherDialogOpen) {
-      _log.info('review skipped: another dialog is open, count=$count');
+    if (blockedReason != null) {
+      _log.info('review skipped: $blockedReason, source=$source count=$count');
       return;
     }
 
@@ -61,7 +78,7 @@ class ReviewPrompt {
         ? null
         : DateTime.fromMillisecondsSinceEpoch(lastMs, isUtc: true);
     final context =
-        'count=$count '
+        'source=$source count=$count '
         'installAgeDays=${installTime == null ? null : now.difference(installTime).inDays} '
         'sinceLastDays=${lastRequestAt == null ? null : now.difference(lastRequestAt).inDays}';
     if (!shouldRequestReview(

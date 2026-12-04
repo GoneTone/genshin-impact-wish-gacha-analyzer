@@ -138,6 +138,30 @@ void main() {
     expect(await lastAt(), isNull);
   });
 
+  test('cloud sync pulls count toward the same threshold', () async {
+    final p = prompt();
+    await p.onUpdateDialogClosed(done(), otherDialogOpen: false);
+    await p.onCloudSyncPulledRecords(blockedReason: null);
+    expect(await count(), 2);
+    expect(gateway.requests, 1);
+    expect(await lastAt(), now.millisecondsSinceEpoch);
+  });
+
+  test('cloud sync pull blocked: counted but no request', () async {
+    final p = prompt();
+    await p.onCloudSyncPulledRecords(blockedReason: null);
+    await p.onCloudSyncPulledRecords(blockedReason: 'app in background');
+    expect(await count(), 2);
+    expect(gateway.requests, 0);
+    expect(await lastAt(), isNull);
+  });
+
+  test('cloud sync pull on non-Android: not counted', () async {
+    final p = prompt(isAndroid: false);
+    await p.onCloudSyncPulledRecords(blockedReason: null);
+    expect(await count(), isNull);
+  });
+
   test('requestReview throws: completes normally', () async {
     gateway.throwOnRequest = true;
     final p = prompt();

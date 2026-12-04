@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -23,11 +24,14 @@ import 'package:genshin_impact_wish_gacha_analyzer/services/gacha_language_conve
 import 'package:genshin_impact_wish_gacha_analyzer/services/gacha_storage.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/hoyowiki_fetcher.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/hoyowiki_index.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/services/play_review.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/app_release.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/cloud_sync.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_language_converter.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/hoyowiki_index.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/review_prompt.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/settings.dart';
 
 import '../helpers/cloud_sync_fakes.dart';
@@ -85,6 +89,26 @@ BannerStorage _localBannerStorage(String uid) => BannerStorage(
     ],
   },
 );
+
+/// 記錄雲端同步計次呼叫的 [ReviewPrompt] 替身。
+class _Prompt extends ReviewPrompt {
+  /// 建立替身。
+  _Prompt() : super(gateway: InAppReviewGateway(), isAndroid: false);
+
+  /// 每次呼叫帶的 blockedReason。
+  final pulls = <String?>[];
+
+  @override
+  Future<void> onCloudSyncPulledRecords({
+    required String? blockedReason,
+  }) async => pulls.add(blockedReason);
+}
+
+/// 一開始就是「有新版本」的版本檢查替身。
+class _ReleaseAvailable extends AppReleaseNotifier {
+  @override
+  ReleaseCheckState build() => const ReleaseAvailable([]);
+}
 
 /// 記錄 [convert] 次數的 converter；轉換一律失敗（被 repository 吞掉、保留原資料）。
 class _CountingConverter extends GachaLanguageConverter {
@@ -181,6 +205,9 @@ void main() {
   /// factory，計數 >0 即證明補抓確實啟動過（結果被靜默壓掉時仍可斷言）。
   var httpFactoryCalls = 0;
 
+  /// 收集雲端同步計次呼叫的替身。
+  late _Prompt prompt;
+
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('cloud_sync_test_');
     SharedPreferences.setMockInitialValues({});
@@ -188,6 +215,7 @@ void main() {
     authService = FakeAuthService(tokenStore);
     remote = FakeRemote();
     httpFactoryCalls = 0;
+    prompt = _Prompt();
     debugCloudSyncConfiguredOverride = true;
   });
 
@@ -202,11 +230,14 @@ void main() {
     CloudAuth? auth,
     GachaStorage? storage,
     GachaLanguageConverter? converter,
+    List<Override> extra = const [],
   }) async {
     final hoyowikiDir = Directory('${tempDir.path}/hoyowiki');
     await hoyowikiDir.create();
     final container = ProviderContainer(
       overrides: [
+        ...extra,
+        reviewPromptProvider.overrideWithValue(prompt),
         appVersionProvider.overrideWithValue('1.6.0'),
         gachaStorageProvider.overrideWithValue(
           storage ?? GachaStorage(tempDir),
@@ -348,7 +379,29 @@ void main() {
     expect(container.read(cloudSyncProvider).phase, CloudSyncPhase.idle);
   });
 
-  test('無新增記錄的同步輪 → 不觸發補抓', () async {
+  test('合併出新記錄 → 補抓結束後計入評分次數、可請求', () async {
+    remote.content = _cloudBundleJson('800000001', withRecord: true);
+    final container = await makeContainer();
+
+    await container.read(cloudSyncProvider.notifier).link();
+    await waitUntil(() => prompt.pulls.isNotEmpty);
+
+    expect(prompt.pulls, [null]);
+  });
+
+  test('合併出新記錄但有新版本通知 → 只計次、不請求', () async {
+    remote.content = _cloudBundleJson('800000001', withRecord: true);
+    final container = await makeContainer(
+      extra: [appReleaseProvider.overrideWith(_ReleaseAvailable.new)],
+    );
+
+    await container.read(cloudSyncProvider.notifier).link();
+    await waitUntil(() => prompt.pulls.isNotEmpty);
+
+    expect(prompt.pulls, ['new version notice may be open']);
+  });
+
+  test('無新增記錄的同步輪 → 不觸發補抓、不計入評分次數', () async {
     final container = await makeContainer();
 
     await container.read(cloudSyncProvider.notifier).link();
@@ -356,6 +409,7 @@ void main() {
 
     expect(httpFactoryCalls, 0);
     expect(container.read(gachaRepositoryProvider).progress, isNull);
+    expect(prompt.pulls, isEmpty);
   });
 
   test('合併一份與本機相同的資料 → 不重寫記錄檔、不替換記憶體中的記錄', () async {

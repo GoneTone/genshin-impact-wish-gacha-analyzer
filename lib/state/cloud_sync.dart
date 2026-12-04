@@ -17,8 +17,11 @@ import 'package:genshin_impact_wish_gacha_analyzer/services/cloud_sync/google_au
 import 'package:genshin_impact_wish_gacha_analyzer/services/cloud_sync/google_authorization_gateway.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/cloud_sync/token_store.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/window_state_keeper.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/app_foreground.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/app_release.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/review_prompt.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/settings.dart';
 
 /// 雲端同步的即時狀態。
@@ -351,11 +354,7 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
           if ((mergeResult?.addedRecords ?? 0) > 0) {
             // 雲端合併出新記錄（如第二台電腦首次同步）→ 補抓缺漏的物品
             // 圖示與詳情，走進度對話框讓使用者看到狀態，結束顯示補圖摘要。
-            unawaited(
-              ref
-                  .read(gachaRepositoryProvider.notifier)
-                  .fetchItemImagesForCloudSync(),
-            );
+            unawaited(_fetchImagesThenCountReview());
           }
         case CloudSyncSkippedSchemaTooNew():
           state = const CloudSyncState(
@@ -412,6 +411,29 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
         unawaited(syncNow(manual: false, trigger: 'rerun'));
       }
     }
+  }
+
+  /// 補抓雲端合併進來的物品圖示與詳情，結束後把這次同步計入評分的成功次數。
+  ///
+  /// 只用電腦更新、手機同步查看的使用者不會看到更新完成對話框，靠這裡計次；
+  /// 畫面上可能有其他視窗或 App 不在前景時只計次、不請求。
+  Future<void> _fetchImagesThenCountReview() async {
+    await ref
+        .read(gachaRepositoryProvider.notifier)
+        .fetchItemImagesForCloudSync();
+    if (!ref.mounted) return;
+    final blockedReason = switch (ref.read(appReleaseProvider)) {
+      _ when ref.read(gachaRepositoryProvider).progress != null =>
+        'progress dialog is open',
+      ReleaseAvailable() ||
+      ReleaseChecking() => 'new version notice may be open',
+      _ when !ref.read(appForegroundProvider).isForeground =>
+        'app in background',
+      _ => null,
+    };
+    await ref
+        .read(reviewPromptProvider)
+        .onCloudSyncPulledRecords(blockedReason: blockedReason);
   }
 
   /// 為同步輪備妥 [_client]；無 token 視同需要重新連結。
