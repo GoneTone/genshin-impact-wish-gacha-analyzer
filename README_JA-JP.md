@@ -19,7 +19,7 @@ Android 版は通信を傍受せず、システムログを読み取って、原
 記事：
 - 巴哈姆特 (Bahamut)：<https://forum.gamer.com.tw/C.php?bsn=36730&snA=11990>
 - HoYoLAB：<https://www.hoyolab.com/genshin/article/552176>
-- 原神資訊站 (Genshin Impact Info)：<https://genshininfo.reh.tw/archives/97>
+- 米遊宇宙共研社 (MiYouverse Lab)：<https://miyouverse.reh.tw/archives/97>
 
 ## 多言語対応
 
