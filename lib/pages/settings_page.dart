@@ -418,7 +418,7 @@ class _AboutContent extends ConsumerWidget {
               height: 64,
             ),
             BannerLink(
-              assetPath: 'assets/banners/genshin_info_banner.png',
+              assetPath: 'assets/banners/miyouverse_banner.png',
               url: TeamInfo.websiteUrl,
               semanticLabel: TeamInfo.name,
               height: 64,
