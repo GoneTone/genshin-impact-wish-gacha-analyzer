@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/services/android/wireless_blocker_vendor.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/adb_pairing.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/layout.dart';
@@ -141,6 +142,12 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
     final pairing = phase == PairingPhase.pairing;
     final waiting = phase == PairingPhase.waitingCode;
     final warning = TextStyle(color: Theme.of(context).gacha.stateWarning);
+    final samsungHint = ref.watch(showSamsungAutoBlockerHintProvider)
+        ? [
+            Text(l.setupSamsungAutoBlockerHint, style: warning),
+            const SizedBox(height: AppSpacing.s),
+          ]
+        : const <Widget>[];
 
     return [
       _Step(
@@ -203,6 +210,7 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
                 ] else if (waiting) ...[
                   Text(l.setupWaitingCode),
                   const SizedBox(height: AppSpacing.s),
+                  ...samsungHint,
                   OutlinedButton(
                     onPressed: platform.openWirelessDebugging,
                     child: Text(l.setupOpenWirelessAgain),
@@ -210,6 +218,7 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
                 ] else ...[
                   Text(l.setupStepPairBody),
                   const SizedBox(height: AppSpacing.s),
+                  ...samsungHint,
                   FilledButton(
                     onPressed: ctl.openWirelessDebugging,
                     child: Text(l.actionOpenWirelessDebugging),

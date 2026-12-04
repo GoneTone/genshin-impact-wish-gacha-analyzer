@@ -6,6 +6,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizati
 import 'package:genshin_impact_wish_gacha_analyzer/state/localization_metadata.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/pages/log_access_setup_page.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/services/android/wireless_blocker_vendor.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/adb_pairing.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
@@ -68,8 +69,9 @@ void main() {
 
   Future<AppLocalizations> pump(
     WidgetTester tester,
-    AdbPairingState initial,
-  ) async {
+    AdbPairingState initial, {
+    WirelessBlockerVendor? vendor,
+  }) async {
     ctl = _Ctl(initial);
     repo = _Repo();
     platform = _Platform();
@@ -80,6 +82,7 @@ void main() {
           adbPairingProvider.overrideWith(() => ctl),
           gachaRepositoryProvider.overrideWith(() => repo),
           logAccessPlatformProvider.overrideWithValue(platform),
+          wirelessBlockerVendorProvider.overrideWith((ref) async => vendor),
         ],
         child: MaterialApp(
           theme: buildDarkTheme(),
@@ -180,6 +183,37 @@ void main() {
     );
     expect(find.text(l.setupWaitingCode), findsOneWidget);
     expect(find.text(l.setupOpenWirelessAgain), findsOneWidget);
+  });
+
+  testWidgets('samsung sees the auto blocker hint while ready and waiting', (
+    tester,
+  ) async {
+    final l = await pump(
+      tester,
+      const AdbPairingState(PairingPhase.ready),
+      vendor: WirelessBlockerVendor.samsung,
+    );
+    expect(find.text(l.setupSamsungAutoBlockerHint), findsOneWidget);
+    ctl.go(PairingPhase.waitingCode);
+    await tester.pump();
+    expect(find.text(l.setupSamsungAutoBlockerHint), findsOneWidget);
+  });
+
+  testWidgets('other vendors do not see the auto blocker hint', (tester) async {
+    final l = await pump(tester, const AdbPairingState(PairingPhase.ready));
+    expect(find.text(l.setupSamsungAutoBlockerHint), findsNothing);
+  });
+
+  testWidgets('auto blocker hint is hidden while pairing', (tester) async {
+    // 配對中的進度條會一直動，pumpAndSettle 等不到；先停在等待配對碼再切過去。
+    final l = await pump(
+      tester,
+      const AdbPairingState(PairingPhase.waitingCode),
+      vendor: WirelessBlockerVendor.samsung,
+    );
+    ctl.go(PairingPhase.pairing);
+    await tester.pump();
+    expect(find.text(l.setupSamsungAutoBlockerHint), findsNothing);
   });
 
   testWidgets('grant failed offers retry and skip', (tester) async {

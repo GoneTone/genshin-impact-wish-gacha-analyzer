@@ -77,11 +77,18 @@ void main() {
     expect(calls.single.arguments, {'package': 'com.miHoYo.GenshinImpact'});
   });
 
+  test('manufacturer maps the platform value', () async {
+    respond((_) => 'samsung');
+    expect(await LogAccessPlatform().manufacturer(), 'samsung');
+    expect(calls.single.method, 'manufacturer');
+  });
+
   test('missing plugin returns conservative defaults', () async {
     final p = LogAccessPlatform();
     expect(await p.isWifiConnected(), isFalse);
     expect(await p.hasWriteSecureSettings(), isFalse);
     expect(await p.sdkInt(), 0);
+    expect(await p.manufacturer(), '');
     expect(await p.discoverAdbConnectPorts(), isEmpty);
     await p.openWirelessDebugging();
     expect(await p.isDevelopmentSettingsEnabled(), isFalse);

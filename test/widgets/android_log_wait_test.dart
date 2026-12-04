@@ -8,6 +8,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/pages/log_access_setup_page.d
 import 'package:genshin_impact_wish_gacha_analyzer/services/android/genshin_game_package.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/services/android/wireless_blocker_vendor.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
@@ -71,6 +72,7 @@ void main() {
     UpdateProgress progress, {
     bool android = true,
     Locale locale = const Locale('zh', 'Hant'),
+    WirelessBlockerVendor? vendor,
   }) async {
     repo = _Repo(progress);
     platform = _Platform();
@@ -81,6 +83,7 @@ void main() {
           isAndroidProvider.overrideWithValue(android),
           logAccessPlatformProvider.overrideWithValue(platform),
           gachaRepositoryProvider.overrideWith(() => repo),
+          wirelessBlockerVendorProvider.overrideWith((ref) async => vendor),
         ],
         child: MaterialApp(
           theme: buildDarkTheme(),
@@ -371,6 +374,141 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  const samsungHintReasons = [
+    LogAccessUnavailable.wirelessDebuggingOff,
+    LogAccessUnavailable.networkNotAllowed,
+    LogAccessUnavailable.adbConnectFailed,
+  ];
+
+  for (final reason in samsungHintReasons) {
+    testWidgets('samsung sees the auto blocker hint on ${reason.name}', (
+      tester,
+    ) async {
+      final l = await pump(
+        tester,
+        WaitingForCapture(logAccessUnavailable: reason),
+        vendor: WirelessBlockerVendor.samsung,
+      );
+      expect(find.text(l.logSamsungAutoBlockerHint), findsOneWidget);
+    });
+
+    testWidgets(
+      'samsung ${reason.name} fits a landscape phone without overflow',
+      (tester) async {
+        tester.view.physicalSize = const Size(873, 393);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final l = await pump(
+          tester,
+          WaitingForCapture(logAccessUnavailable: reason),
+          vendor: WirelessBlockerVendor.samsung,
+        );
+        expect(tester.takeException(), isNull);
+        expect(find.text(l.manualUrlEntry).hitTestable(), findsOneWidget);
+      },
+    );
+  }
+
+  for (final locale in [const Locale('en'), const Locale('de')]) {
+    testWidgets(
+      'samsung networkNotAllowed in ${locale.languageCode} shows a scrollbar in landscape',
+      (tester) async {
+        tester.view.physicalSize = const Size(873, 393);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final l = await pump(
+          tester,
+          const WaitingForCapture(
+            logAccessUnavailable: LogAccessUnavailable.networkNotAllowed,
+          ),
+          locale: locale,
+          vendor: WirelessBlockerVendor.samsung,
+        );
+        expect(tester.takeException(), isNull);
+        // 長語系加上三星提示時，橫向放不下手動輸入；捲軸要常駐，看得出還能往下捲。
+        final position = tester
+            .state<ScrollableState>(
+              find.descendant(
+                of: find.byType(Scrollbar),
+                matching: find.byType(Scrollable),
+              ),
+            )
+            .position;
+        expect(position.maxScrollExtent, greaterThan(0));
+        expect(find.text(l.manualUrlEntry).hitTestable(), findsNothing);
+        expect(
+          tester.widget<Scrollbar>(find.byType(Scrollbar)).thumbVisibility,
+          isTrue,
+        );
+        await tester.dragUntilVisible(
+          find.text(l.manualUrlEntry),
+          find.byType(SingleChildScrollView),
+          const Offset(0, -100),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(l.manualUrlEntry).hitTestable(), findsOneWidget);
+      },
+    );
+  }
+
+  // 測試字型的拉丁字母比實際寬很多，德文在這裡會誤判成要捲；以 Roboto 實測各長語系直向都放得下。
+  for (final locale in [const Locale('zh'), const Locale('en')]) {
+    testWidgets(
+      'portrait phone in ${locale.languageCode} fits without scrolling, so no scrollbar thumb',
+      (tester) async {
+        // 實機直向 1080×2400、dpr 2.625 → 約 411×914 邏輯像素。
+        tester.view.physicalSize = const Size(411, 914);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await pump(
+          tester,
+          const WaitingForCapture(
+            logAccessUnavailable: LogAccessUnavailable.networkNotAllowed,
+          ),
+          locale: locale,
+          vendor: WirelessBlockerVendor.samsung,
+        );
+        // 捲軸常駐只在放不下時畫 thumb；能捲的距離為 0 就不會出現。
+        final position = tester
+            .state<ScrollableState>(
+              find.descendant(
+                of: find.byType(Scrollbar),
+                matching: find.byType(Scrollable),
+              ),
+            )
+            .position;
+        expect(position.maxScrollExtent, 0);
+      },
+    );
+  }
+
+  for (final reason in [
+    LogAccessUnavailable.noWifi,
+    LogAccessUnavailable.notPaired,
+  ]) {
+    testWidgets(
+      'samsung does not see the auto blocker hint on ${reason.name}',
+      (tester) async {
+        final l = await pump(
+          tester,
+          WaitingForCapture(logAccessUnavailable: reason),
+          vendor: WirelessBlockerVendor.samsung,
+        );
+        expect(find.text(l.logSamsungAutoBlockerHint), findsNothing);
+      },
+    );
+  }
+
+  testWidgets('other vendors do not see the auto blocker hint', (tester) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(
+        logAccessUnavailable: LogAccessUnavailable.networkNotAllowed,
+      ),
+    );
+    expect(find.text(l.logSamsungAutoBlockerHint), findsNothing);
+  });
 
   testWidgets('completed shows wireless left on hint', (tester) async {
     final l = await pump(
