@@ -13,6 +13,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/state/app_release.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/cloud_sync.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/review_prompt.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/layout.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
@@ -121,6 +122,16 @@ class _AppShellState extends ConsumerState<AppShell> {
     ref.listen<UpdateProgress?>(
       gachaRepositoryProvider.select((s) => s.progress),
       (prev, next) {
+        if (prev is UpdateCompleted && next == null) {
+          unawaited(
+            ref
+                .read(reviewPromptProvider)
+                .onUpdateDialogClosed(
+                  prev,
+                  otherDialogOpen: _releaseDialogOpen,
+                ),
+          );
+        }
         if (next != null && !_dialogOpen) {
           _dialogOpen = true;
           showDialog(
