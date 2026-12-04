@@ -60,7 +60,7 @@
 
 ## 由我決定的細節（可修正）
 
-- **怎樣算「更新成功」**：`UpdateCompleted` 新增 `fromRecordUpdate` 欄位，預設為 `false`，只有「更新喚取紀錄」流程（`_fetchAllBanners`）會設成 `true`。條件是 `fromRecordUpdate && failedBanners.isEmpty`。匯入、更新物品資料、重抓物品圖片、雲端同步補圖這幾個流程都會產生同樣的 `UpdateCompleted`，用其他欄位判斷不出它們的來源，所以要加一個明確的旗標。部分卡池失敗也不計次。
+- **怎樣算「更新成功」**：`UpdateCompleted` 新增 `fromRecordUpdate` 欄位，預設為 `false`，只有「更新喚取紀錄」流程（`_fetchAllBanners`）會設成 `true`。條件是 `fromRecordUpdate && failedBanners.isEmpty`。匯入、更新物品資料、重抓物品圖片、雲端同步補圖這幾個流程都會產生同樣的 `UpdateCompleted`，用其他欄位判斷不出它們的來源，所以要加一個明確的旗標。部分卡池失敗也不計次。**匯入後來也算一次成功**（使用者追加，包含本軟體備份與第三方平台匯入）：沒開同步的人可能是在電腦匯出、到手機匯入，對他們來說匯入就等於更新。條件是 `importSummary` 的 `addedRecords > 0` 且 `failedUids` 為空；重複匯入沒有新紀錄時不計次。剛裝好就匯入舊資料的情況，有「安裝滿 3 天」的門檻擋住。
 - **觸發時間點**：使用者關掉更新完成的對話框、回到結果畫面那一刻。`app_shell.dart` 開啟 `UpdateProgressDialog` 的 `whenComplete` 正好是這個時間點，不會跟完成對話框疊在一起。如果當下有其他對話框開著（例如新版本通知），這次就跳過，等下一次成功更新再檢查。
 - **什麼時候記錄「上次請求時間」**：只要呼叫了 `requestReview()` 就記錄，不管視窗實際有沒有出現，因為 App 根本無從得知。
 - **計數器存在哪**：成功次數和上次請求時間存在 `shared_preferences`，沿用 `settings_storage.dart` 的寫法。這兩個值只存在本機，不進雲端同步。

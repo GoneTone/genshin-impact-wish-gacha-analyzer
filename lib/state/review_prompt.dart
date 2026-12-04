@@ -6,9 +6,14 @@ import 'package:genshin_impact_wish_gacha_analyzer/services/play_review.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/update_progress.dart';
 
-/// [done] 是否算一次成功的祈願紀錄更新（不含匯入、補圖等流程，也不含部分卡池失敗）。
+/// [done] 是否算一次成功的祈願紀錄更新或匯入（不含補圖、更新物品資料等流程，也不含部分卡池失敗）。
+///
+/// 匯入（含本軟體備份與第三方平台）只在帶進新紀錄且沒有帳號失敗時才算。
 bool countsAsSuccessfulUpdate(UpdateCompleted done) =>
-    done.fromRecordUpdate && done.failedBanners.isEmpty;
+    switch (done.importSummary) {
+      final summary? => summary.addedRecords > 0 && summary.failedUids.isEmpty,
+      null => done.fromRecordUpdate && done.failedBanners.isEmpty,
+    };
 
 /// 依成功更新次數決定何時請求 Play 評分視窗，並提供開啟商店頁的入口（只限 Android）。
 class ReviewPrompt {
@@ -46,7 +51,7 @@ class ReviewPrompt {
   }) async {
     if (!countsAsSuccessfulUpdate(done)) return;
     await _countAndMaybeRequest(
-      source: 'update',
+      source: done.importSummary == null ? 'update' : 'import',
       blockedReason: otherDialogOpen ? 'another dialog is open' : null,
     );
   }

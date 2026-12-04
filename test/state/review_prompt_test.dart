@@ -96,6 +96,47 @@ void main() {
     expect(await count(), isNull);
   });
 
+  /// 建立匯入完成狀態。
+  UpdateCompleted imported({
+    int added = 1,
+    List<String> failedUids = const [],
+  }) => UpdateCompleted(
+    totalNewRecords: 0,
+    failedBanners: const [],
+    updatedAt: now,
+    hoYoWikiImagesDownloaded: 0,
+    importSummary: ImportResult(
+      successAccounts: 1,
+      addedRecords: added,
+      duplicateRecords: 0,
+      failedUids: failedUids,
+    ),
+  );
+
+  test('import with new records: counted', () async {
+    final p = prompt();
+    await p.onUpdateDialogClosed(imported(), otherDialogOpen: false);
+    await p.onUpdateDialogClosed(imported(), otherDialogOpen: false);
+    expect(await count(), 2);
+    expect(gateway.requests, 1);
+  });
+
+  test('import without new records: not counted', () async {
+    await prompt().onUpdateDialogClosed(
+      imported(added: 0),
+      otherDialogOpen: false,
+    );
+    expect(await count(), isNull);
+  });
+
+  test('import with failed accounts: not counted', () async {
+    await prompt().onUpdateDialogClosed(
+      imported(failedUids: ['1']),
+      otherDialogOpen: false,
+    );
+    expect(await count(), isNull);
+  });
+
   test('first success: count 1, no request', () async {
     await prompt().onUpdateDialogClosed(done(), otherDialogOpen: false);
     expect(await count(), 1);
