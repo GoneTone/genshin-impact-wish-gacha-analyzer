@@ -8,7 +8,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/models/banner_storage.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/gacha_storage.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/uid_ordering.dart';
 
-/// 把目前狀態打包成 [AccountsBundle] 並序列化成 pretty-printed JSON 字串。
+/// 把目前狀態打包成 [AccountsBundle] 並序列化成不縮排的 JSON 字串（檔案約小一半）。
 ///
 /// 帳號順序套用 [mergeUidOrder]，與設定頁顯示順序一致。
 String exportAccounts({
@@ -42,7 +42,7 @@ String exportAccounts({
     accounts: accounts,
   );
 
-  return const JsonEncoder.withIndent('  ').convert(bundle.toJson());
+  return jsonEncode(bundle.toJson());
 }
 
 /// 在背景 isolate 跑 [exportAccounts]，回傳 JSON 字串（雲端同步用）。
