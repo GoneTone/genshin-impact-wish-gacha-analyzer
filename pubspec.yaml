@@ -67,8 +67,9 @@ flutter:
     - assets/platforms/
 
 # window_manager／screen_retriever 底層的 cnativeapi 會在建置時編 C++ 核心；
-# Android 用不到（只在 Windows 呼叫），跳過以免多編一份進 APK。
+# 只有 Windows 會呼叫：跳過 Android 以免多編一份進 APK，跳過 Linux 讓
+# CI（Ubuntu）跑 flutter test 時不必裝 GTK／X11 開發套件。
 hooks:
   user_defines:
     cnativeapi:
-      skip_platforms: [android]
+      skip_platforms: [android, linux]
