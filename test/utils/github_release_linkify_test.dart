@@ -59,8 +59,8 @@ void main() {
   group('linkifyGithubReferences — 不該動的情況', () {
     test('非 GitHub 網址維持原樣', () {
       expect(
-        linkifyGithubReferences('https://genshininfo.reh.tw/archives/97'),
-        'https://genshininfo.reh.tw/archives/97',
+        linkifyGithubReferences('https://miyouverse.reh.tw/archives/97'),
+        'https://miyouverse.reh.tw/archives/97',
       );
     });
 

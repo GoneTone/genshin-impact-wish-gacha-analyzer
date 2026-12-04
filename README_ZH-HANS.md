@@ -19,7 +19,7 @@ Android 版不拦截连接，改为读取系统 log，从中找出原神打开�
 帖子：
 - 巴哈姆特：<https://forum.gamer.com.tw/C.php?bsn=36730&snA=11990>
 - HoYoLAB：<https://www.hoyolab.com/genshin/article/552176>
-- 原神资讯站：<https://genshininfo.reh.tw/archives/97>
+- 米游宇宙共研社：<https://miyouverse.reh.tw/archives/97>
 
 ## 多国语言
 

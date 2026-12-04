@@ -78,7 +78,7 @@ git diff <prev-tag>..HEAD --stat | tail -30                           # 大致�
 - 圖片懶載入，不打開詳情就不下載（你的硬碟感謝你）
 - 兩輪 Crowdin 翻譯更新：泰 / 越 / 葡（巴） / 烏 / 韓 / 日 / 西 / 法 等
 - GitHub Actions Dependabot 上線自動追依賴
-- 新增一篇社群介紹文 → 原神資訊站 Genshin Impact Info (https://genshininfo.reh.tw/archives/97)
+- 新增一篇社群介紹文 → 米遊宇宙共研社 MiYouverse Lab (https://miyouverse.reh.tw/archives/97)
 
 ## What's New
 
@@ -92,7 +92,7 @@ On top of that, we also did:
 - Lazy-loaded gallery: nothing downloads until you open the details (your disk thanks you)
 - Two rounds of Crowdin translation updates: Thai / Vietnamese / pt-BR / Ukrainian / Korean / Japanese / Spanish / French, and more
 - GitHub Actions Dependabot is now tracking dependencies automatically
-- New community write-up → 原神資訊站 Genshin Impact Info (https://genshininfo.reh.tw/archives/97)
+- New community write-up → 米遊宇宙共研社 MiYouverse Lab (https://miyouverse.reh.tw/archives/97)
 ```
 
 **注意這份範例做對的事**：
@@ -103,7 +103,7 @@ On top of that, we also did:
 - 沒有 `## 主打 / ## 體驗 / ## 底層` 之類分節
 - 沒有預設塞「完整 diff」連結或防毒 disclaimer——讓使用者自己決定
 - 兩個 H2 直接相鄰，**沒有** `---` 分隔線
-- 第三方站名「原神資訊站 Genshin Impact Info」用「原文 英譯」雙語並列，中英版本字串相同（不要在英文版只留 "Genshin Info Site"）
+- 第三方站名「米遊宇宙共研社 MiYouverse Lab」用「原文 英譯」雙語並列，中英版本字串相同（不要在英文版把中文站名自行翻成 "MiYou Universe Research Society" 之類的英文）
 
 ## 重點群組範例
 
@@ -123,7 +123,7 @@ On top of that, we also did:
 | 只輸出單一語言 | 永遠中英雙語，繁中在上、英文在下，兩個 H2 直接相鄰（不加 `---`） |
 | 在中英之間加 `---` 水平線 | 兩個 H2 直接相鄰即可 |
 | 中英文段落數 / bullet 條數不一致 | 一一對應，emoji 位置也對齊 |
-| 英文版把中文站名翻成英譯（如「原神資訊站」→ "Genshin Info Site"）只留英譯 | 第三方站名 / 來源用「原文 英譯」雙語並列，中英版本字串相同（如「原神資訊站 Genshin Impact Info」） |
+| 英文版把中文站名自行翻成英文（如「米遊宇宙共研社」→ "MiYou Universe Research Society"），只留自創的英譯 | 第三方站名 / 來源用「原文 英譯」雙語並列，中英版本字串相同（如「米遊宇宙共研社 MiYouverse Lab」） |
 | 整篇都是 bullet | 主打用散文，次要才 bullet |
 | `### HoYoWiki 整合` / `## 主打功能` 分節 | 散文段落自帶轉場，不切標題 |
 | 「本次更新包含⋯」「主要新增功能：」開場 | hook 開場（問句、痛點、callback） |

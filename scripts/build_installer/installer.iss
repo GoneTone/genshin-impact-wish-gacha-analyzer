@@ -10,8 +10,8 @@
 #define MyAppId       "{50C50DF7-CB14-4D51-9618-0E5116DDA065}"
 #define MyAppName     "Genshin Impact Wish Gacha Analyzer"
 #define MyAppExeName  "genshin_impact_wish_gacha_analyzer.exe"
-#define MyAppPublisher "原神資訊站 Genshin Impact Info"
-#define MyAppURL      "https://genshininfo.reh.tw/"
+#define MyAppPublisher "米遊宇宙共研社 MiYouverse Lab"
+#define MyAppURL      "https://miyouverse.reh.tw/"
 
 ; MyAppVersion 透過 ISCC /DMyAppVersion=... 從外面傳入
 #ifndef MyAppVersion
