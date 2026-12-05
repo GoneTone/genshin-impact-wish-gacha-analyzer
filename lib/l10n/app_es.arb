@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "La depuración inalámbrica solo funciona con Wi‑Fi. Conéctate a una red Wi‑Fi y vuelve; la app continuará automáticamente. También puedes introducir la URL manualmente.",
+  "logUnavailableNoWifi": "La depuración inalámbrica solo funciona con Wi‑Fi. Cuando te conectes a una red Wi‑Fi, la app continuará automáticamente. También puedes introducir manualmente la URL del historial de Gachapón.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Dispositivos Samsung: si el interruptor de \"Depuración inalámbrica\" está en gris y no responde, ve a \"Ajustes\" → \"Seguridad y privacidad\" → \"Bloqueador automático\" y desactívalo.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "La depuración inalámbrica solo funciona con Wi‑Fi. Conéctate primero a una red Wi‑Fi y luego toca \"Abrir Depuración inalámbrica\".",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Esperando a que introduzcas el código de vinculación en la notificación...\nIntrodúcelo mientras la pantalla de vinculación de Depuración inalámbrica siga abierta.",
   "@setupWaitingCode": {

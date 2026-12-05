@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Draadlose ontfouting werk slegs op Wi‑Fi. Koppel aan Wi‑Fi en kom terug; die app gaan outomaties voort. Jy kan ook die URL handmatig invoer.",
+  "logUnavailableNoWifi": "Draadlose ontfouting werk net op Wi‑Fi. Sodra jy aan Wi‑Fi koppel, gaan die app outomaties voort. Jy kan ook die wensgeskiedenis-URL self invoer.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Samsung-toestelle: As die “Draadlose ontfouting”-skakelaar grys is en nie reageer nie, gaan na “Instellings” → “Sekuriteit en privaatheid” → “Outoblokkeerder” en skakel dit af.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Draadlose ontfouting werk net op Wi‑Fi. Koppel eers aan Wi‑Fi en tik dan op “Maak Draadlose ontfouting oop”.",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Wag dat jy die saambindkode in die kennisgewing invoer...\nVoer dit in terwyl die saambindskerm van Draadlose ontfouting nog oop is.",
   "@setupWaitingCode": {

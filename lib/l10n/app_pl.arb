@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Debugowanie bezprzewodowe działa tylko przez Wi-Fi. Połącz się z Wi-Fi i wróć; aplikacja będzie kontynuować automatycznie. Możesz też wpisać adres URL ręcznie.",
+  "logUnavailableNoWifi": "Debugowanie bezprzewodowe działa tylko przez Wi‑Fi. Gdy połączysz się z Wi‑Fi, aplikacja będzie kontynuować automatycznie. Możesz też ręcznie wprowadzić adres URL Wish History.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Urządzenia Samsung: jeśli przełącznik „Debugowanie bezprzewodowe” jest szary i nie reaguje, przejdź do „Ustawienia” → „Bezpieczeństwo i prywatność” → „Automatyczna blokada” i wyłącz tę funkcję.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Debugowanie bezprzewodowe działa tylko przez Wi‑Fi. Najpierw połącz się z Wi‑Fi, a potem kliknij „Otwórz Debugowanie bezprzewodowe”.",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Oczekiwanie na wpisanie kodu parowania w powiadomieniu...\nWpisz go, dopóki ekran parowania w Debugowaniu bezprzewodowym jest otwarty.",
   "@setupWaitingCode": {

@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "A depuração sem fios só funciona com Wi‑Fi. Ligue-se a uma rede Wi‑Fi e volte; a aplicação continua automaticamente. Também pode introduzir o URL manualmente.",
+  "logUnavailableNoWifi": "A depuração sem fios só funciona com Wi‑Fi. Assim que se ligar a uma rede Wi‑Fi, a aplicação continua automaticamente. Também pode introduzir manualmente o URL do Histórico de Orações.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Dispositivos Samsung: se o interruptor \"Depuração sem fios\" estiver cinzento e não responder, aceda a \"Definições\" → \"Segurança e privacidade\" → \"Bloqueador Automático\" e desative-o.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "A depuração sem fios só funciona com Wi‑Fi. Ligue-se primeiro a uma rede Wi‑Fi e depois toque em \"Abrir Depuração sem fios\".",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "A aguardar que introduza o código de sincronização na notificação...\nIntroduza-o enquanto o ecrã de sincronização da Depuração sem fios estiver aberto.",
   "@setupWaitingCode": {

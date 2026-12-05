@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Remedierea erorilor wireless funcționează doar prin Wi-Fi. Conectați-vă la Wi-Fi și reveniți; aplicația continuă automat. Puteți și să introduceți URL-ul manual.",
+  "logUnavailableNoWifi": "Remedierea erorilor wireless funcționează doar prin Wi‑Fi. După ce vă conectați la Wi‑Fi, aplicația continuă automat. Puteți introduce și manual URL-ul Wish History.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Dispozitive Samsung: dacă comutatorul „Remedierea erorilor wireless” este gri și nu răspunde, accesați „Setări” → „Securitate și confidențialitate” → „Auto Blocker” și dezactivați-l.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Remedierea erorilor wireless funcționează doar prin Wi‑Fi. Conectați-vă mai întâi la Wi‑Fi, apoi atingeți „Deschide Remedierea erorilor wireless”.",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Se așteaptă introducerea codului de asociere în notificare...\nIntroduceți-l cât timp ecranul de asociere din Remedierea erorilor wireless este deschis.",
   "@setupWaitingCode": {

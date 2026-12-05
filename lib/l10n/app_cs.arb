@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Bezdrátové ladění funguje jen přes Wi-Fi. Připojte se k Wi-Fi a vraťte se; aplikace bude automaticky pokračovat. URL můžete také zadat ručně.",
+  "logUnavailableNoWifi": "Bezdrátové ladění funguje jen přes Wi‑Fi. Po připojení k Wi‑Fi bude aplikace automaticky pokračovat. URL Wish History můžete také zadat ručně.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Zařízení Samsung: Pokud je přepínač „Bezdrátové ladění“ šedý a nereaguje, přejděte do „Nastavení“ → „Zabezpečení a soukromí“ → „Automatické blokování“ a vypněte ho.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Bezdrátové ladění funguje jen přes Wi‑Fi. Nejprve se připojte k Wi‑Fi a potom klepněte na „Otevřít Bezdrátové ladění“.",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Čekání na zadání párovacího kódu v oznámení...\nZadejte ho, dokud je otevřená obrazovka párování v Bezdrátovém ladění.",
   "@setupWaitingCode": {

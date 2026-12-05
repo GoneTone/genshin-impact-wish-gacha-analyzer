@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Wireless debugging only works on Wi‑Fi. Connect to Wi‑Fi and come back; the app continues automatically. You can also enter the URL manually.",
+  "logUnavailableNoWifi": "Wireless debugging only works on Wi‑Fi. The app continues automatically once you connect to Wi‑Fi. You can also enter the Wish History URL manually.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Samsung devices: If the \"Wireless debugging\" switch is greyed out and doesn't respond, go to \"Settings\" → \"Security and privacy\" → \"Auto Blocker\" and turn it off.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Wireless debugging only works on Wi‑Fi. Connect to Wi‑Fi first, then tap \"Open Wireless debugging\".",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Waiting for you to enter the pairing code in the notification...\nEnter it while the pairing screen in Wireless debugging is still open.",
   "@setupWaitingCode": {

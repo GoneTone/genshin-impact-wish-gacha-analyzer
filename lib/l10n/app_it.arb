@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Il debug wireless funziona solo con il Wi‑Fi. Connettiti a una rete Wi‑Fi e torna qui: l'app proseguirà automaticamente. Puoi anche inserire l'URL manualmente.",
+  "logUnavailableNoWifi": "Il debug wireless funziona solo con il Wi‑Fi. Appena ti connetti a una rete Wi‑Fi, l'app proseguirà automaticamente. Puoi anche inserire manualmente l'URL della Cronologia desideri.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Dispositivi Samsung: se l'interruttore «Debug wireless» è grigio e non risponde, vai in «Impostazioni» → «Sicurezza e privacy» → «Blocco automatico» e disattivalo.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Il debug wireless funziona solo con il Wi‑Fi. Connettiti prima a una rete Wi‑Fi, poi tocca «Apri Debug wireless».",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "In attesa che inserisci il codice di accoppiamento nella notifica...\nInseriscilo mentre la schermata di accoppiamento di Debug wireless è ancora aperta.",
   "@setupWaitingCode": {

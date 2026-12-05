@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Ο ασύρματος εντοπισμός σφαλμάτων λειτουργεί μόνο μέσω Wi‑Fi. Συνδεθείτε σε Wi‑Fi και επιστρέψτε. Η εφαρμογή θα συνεχίσει αυτόματα. Μπορείτε επίσης να εισαγάγετε τη διεύθυνση URL χειροκίνητα.",
+  "logUnavailableNoWifi": "Ο ασύρματος εντοπισμός σφαλμάτων λειτουργεί μόνο μέσω Wi‑Fi. Μόλις συνδεθείτε σε Wi‑Fi, η εφαρμογή θα συνεχίσει αυτόματα. Μπορείτε επίσης να εισαγάγετε χειροκίνητα τη διεύθυνση URL ιστορικού ευχών.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Συσκευές Samsung: Αν ο διακόπτης «Ασύρματος εντοπισμός σφαλμάτων» είναι γκρι και δεν αντιδρά, μεταβείτε στις «Ρυθμίσεις» → «Ασφάλεια και απόρρητο» → «Εργαλείο αυτόματου αποκλεισμού» και απενεργοποιήστε το.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Ο ασύρματος εντοπισμός σφαλμάτων λειτουργεί μόνο μέσω Wi‑Fi. Συνδεθείτε πρώτα σε Wi‑Fi και, στη συνέχεια, πατήστε «Άνοιγμα ασύρματου εντοπισμού σφαλμάτων».",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Αναμονή για εισαγωγή του κωδικού σύζευξης στην ειδοποίηση...\nΕισαγάγετέ τον ενώ η οθόνη σύζευξης του ασύρματου εντοπισμού σφαλμάτων είναι ακόμα ανοιχτή.",
   "@setupWaitingCode": {

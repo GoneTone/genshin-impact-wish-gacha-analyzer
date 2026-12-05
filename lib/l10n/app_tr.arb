@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Kablosuz hata ayıklama yalnızca Wi‑Fi'de çalışır. Wi‑Fi'ye bağlanıp geri dönün; uygulama otomatik olarak devam eder. URL'yi elle de girebilirsiniz.",
+  "logUnavailableNoWifi": "Kablosuz hata ayıklama yalnızca Wi‑Fi'de çalışır. Wi‑Fi'ye bağlandığınızda uygulama otomatik olarak devam eder. Dilek Geçmişi URL'sini elle de girebilirsiniz.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Samsung cihazlar: \"Kablosuz hata ayıklama\" anahtarı griyse ve tepki vermiyorsa \"Ayarlar\" → \"Güvenlik ve gizlilik\" → \"Otomatik Engelleyici\" bölümüne gidip kapatın.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Kablosuz hata ayıklama yalnızca Wi‑Fi'de çalışır. Önce Wi‑Fi'ye bağlanın, ardından \"Kablosuz hata ayıklamayı aç\" seçeneğine dokunun.",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Eşleme kodunu bildirime girmeniz bekleniyor...\nKablosuz hata ayıklamadaki eşleme ekranı hâlâ açıkken girin.",
   "@setupWaitingCode": {

@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Langaton virheenkorjaus toimii vain Wi‑Fi-verkossa. Yhdistä Wi‑Fi-verkkoon ja palaa, niin sovellus jatkaa automaattisesti. Voit myös syöttää URL-osoitteen manuaalisesti.",
+  "logUnavailableNoWifi": "Langaton virheenkorjaus toimii vain Wi‑Fi-verkossa. Kun yhdistät Wi‑Fi-verkkoon, sovellus jatkaa automaattisesti. Voit myös syöttää toivomushistorian URL-osoitteen manuaalisesti.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Samsung-laitteet: Jos ”Langaton virheenkorjaus” -kytkin on harmaa eikä reagoi, siirry kohtaan ”Asetukset” → ”Tietoturva ja tietosuoja” → ”Automaattinen esto” ja poista se käytöstä.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Langaton virheenkorjaus toimii vain Wi‑Fi-verkossa. Yhdistä ensin Wi‑Fi-verkkoon ja napauta sitten ”Avaa Langaton virheenkorjaus”.",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Odotetaan, että syötät laiteparikoodin ilmoitukseen...\nSyötä se, kun langattoman virheenkorjauksen laiteparinäkymä on vielä auki.",
   "@setupWaitingCode": {

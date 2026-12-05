@@ -176,6 +176,56 @@ void main() {
     expect(ctl.calls, contains('openWireless'));
   });
 
+  testWidgets('no wifi explains why and disables the pair button', (
+    tester,
+  ) async {
+    final l = await pump(
+      tester,
+      const AdbPairingState(PairingPhase.ready, noWifi: true),
+      vendor: WirelessBlockerVendor.samsung,
+    );
+    expect(find.text(l.setupNoWifi), findsOneWidget);
+    expect(find.text(l.setupSamsungAutoBlockerHint), findsNothing);
+    final button = find.widgetWithText(
+      FilledButton,
+      l.actionOpenWirelessDebugging,
+    );
+    expect(tester.widget<FilledButton>(button).onPressed, isNull);
+    await tester.tap(button);
+    expect(ctl.calls, isNot(contains('openWireless')));
+
+    ctl.state = const AdbPairingState(PairingPhase.ready);
+    await tester.pump();
+    expect(find.text(l.setupNoWifi), findsNothing);
+    expect(find.text(l.setupSamsungAutoBlockerHint), findsOneWidget);
+    expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
+  });
+
+  for (final (name, size) in [
+    ('portrait', const Size(412, 915)),
+    ('landscape', const Size(915, 412)),
+  ]) {
+    testWidgets('no wifi hint and disabled button fit a $name phone', (
+      tester,
+    ) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final l = await pump(
+        tester,
+        const AdbPairingState(PairingPhase.ready, noWifi: true),
+      );
+      expect(tester.takeException(), isNull);
+      final button = find.widgetWithText(
+        FilledButton,
+        l.actionOpenWirelessDebugging,
+      );
+      await tester.scrollUntilVisible(button, 100);
+      expect(find.text(l.setupNoWifi), findsOneWidget);
+      expect(tester.getRect(button).right, lessThanOrEqualTo(size.width));
+    });
+  }
+
   testWidgets('waiting step explains the notification input', (tester) async {
     final l = await pump(
       tester,

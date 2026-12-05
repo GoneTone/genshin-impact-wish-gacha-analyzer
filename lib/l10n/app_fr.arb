@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Le débogage sans fil ne fonctionne qu'en Wi‑Fi. Connectez-vous à un réseau Wi‑Fi et revenez ; l'application reprendra automatiquement. Vous pouvez aussi saisir l'URL manuellement.",
+  "logUnavailableNoWifi": "Le débogage sans fil ne fonctionne qu'en Wi‑Fi. Dès que vous êtes connecté à un réseau Wi‑Fi, l'application reprend automatiquement. Vous pouvez aussi saisir manuellement l'URL de l'historique des vœux.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Appareils Samsung : si l'interrupteur « Débogage sans fil » est grisé et ne répond pas, allez dans « Paramètres » → « Sécurité et confidentialité » → « Bloqueur automatique » et désactivez-le.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Le débogage sans fil ne fonctionne qu'en Wi‑Fi. Connectez-vous d'abord à un réseau Wi‑Fi, puis appuyez sur « Ouvrir Débogage sans fil ».",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "En attente de la saisie du code d'association dans la notification...\nSaisissez-le pendant que l'écran d'association du débogage sans fil est encore ouvert.",
   "@setupWaitingCode": {

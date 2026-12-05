@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "ワイヤレス デバッグは Wi‑Fi 接続時のみ使えます。Wi‑Fi に接続してアプリに戻ると、自動で続行します。URL を手動で入力することもできます。",
+  "logUnavailableNoWifi": "ワイヤレス デバッグは Wi‑Fi 接続時のみ使えます。Wi‑Fi に接続すると自動で続行します。祈願履歴の URL を手動で入力することもできます。",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Samsung 端末：「ワイヤレス デバッグ」のスイッチがグレーで反応しない場合は、「設定」→「セキュリティおよびプライバシー」→「自動ブロッカー」をオフにしてください。",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "ワイヤレス デバッグは Wi‑Fi 接続時のみ使えます。先に Wi‑Fi に接続してから、「ワイヤレス デバッグを開く」をタップしてください。",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "通知からペア設定コードを入力してください...\nワイヤレス デバッグのペア設定画面を開いたまま入力してください。",
   "@setupWaitingCode": {

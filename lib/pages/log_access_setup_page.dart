@@ -142,7 +142,8 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
     final pairing = phase == PairingPhase.pairing;
     final waiting = phase == PairingPhase.waitingCode;
     final warning = TextStyle(color: Theme.of(context).gacha.stateWarning);
-    final samsungHint = ref.watch(showSamsungAutoBlockerHintProvider)
+    final samsungHint =
+        ref.watch(showSamsungAutoBlockerHintProvider) && !s.noWifi
         ? [
             Text(l.setupSamsungAutoBlockerHint, style: warning),
             const SizedBox(height: AppSpacing.s),
@@ -219,8 +220,12 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
                   Text(l.setupStepPairBody),
                   const SizedBox(height: AppSpacing.s),
                   ...samsungHint,
+                  if (s.noWifi) ...[
+                    Text(l.setupNoWifi, style: warning),
+                    const SizedBox(height: AppSpacing.s),
+                  ],
                   FilledButton(
-                    onPressed: ctl.openWirelessDebugging,
+                    onPressed: s.noWifi ? null : ctl.openWirelessDebugging,
                     child: Text(l.actionOpenWirelessDebugging),
                   ),
                 ],

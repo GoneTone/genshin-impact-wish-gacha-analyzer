@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Draadloze foutopsporing werkt alleen via wifi. Maak verbinding met wifi en kom terug; de app gaat automatisch verder. Je kunt de URL ook handmatig invoeren.",
+  "logUnavailableNoWifi": "Draadloze foutopsporing werkt alleen via wifi. Zodra je verbinding hebt met wifi, gaat de app automatisch verder. Je kunt de wensgeschiedenis-URL ook handmatig invoeren.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Samsung-apparaten: Als de schakelaar \"Draadloze foutopsporing\" grijs is en niet reageert, ga dan naar \"Instellingen\" → \"Beveiliging en privacy\" → \"Automatisch blokkeren\" en zet dit uit.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Draadloze foutopsporing werkt alleen via wifi. Maak eerst verbinding met wifi en tik dan op \"Draadloze foutopsporing openen\".",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Wachten tot je de koppelingscode in de melding invoert...\nVoer de code in terwijl het koppelingsscherm van Draadloze foutopsporing nog open is.",
   "@setupWaitingCode": {
