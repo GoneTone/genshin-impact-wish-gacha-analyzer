@@ -108,4 +108,4 @@ git commit -m "fix(l10n): clarify grant-failed hint and align skip label with th
 ### 收尾（不在執行範圍，由使用者決定時機）
 
 - 兩個 repo 各開一個 PR（標題英文，描述繁中）。
-- PR 併入後等 Crowdin 的 l10n PR，確認譯文沒被蓋回，再用 `-b master` 補傳譯文。
+- PR 併入後看下一個 Crowdin l10n PR，如果把譯文蓋回舊的，才用 `-b master` 補傳；沒被蓋就不用處理。
