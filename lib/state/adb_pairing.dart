@@ -329,10 +329,11 @@ Future<bool> unpairWirelessDebugging({
       await client.exec(revokeWriteSecureSettingsCommand);
       revoked = true;
       if (!wasOn) {
-        try {
-          await client.exec(disableAdbWifiCommand);
-        } on AdbShellException {
-          // 關閉無線偵錯會切斷這條連線，指令本身可能來不及回應。
+        // 關閉無線偵錯會切斷這條連線，實機上指令不會回應（串流懸著直到 20 秒逾時），
+        // 所以不等回應、改看設定值；指令結果不重要，下方 close() 會中斷這條連線。
+        client.exec(disableAdbWifiCommand).ignore();
+        if (!await _waitAdbWifiOff(platform)) {
+          log.warning('unpair: wireless debugging still on after disable');
         }
       }
     }
@@ -346,6 +347,15 @@ Future<bool> unpairWirelessDebugging({
   await keyStore.delete();
   log.info('unpaired revoked=$revoked');
   return revoked;
+}
+
+/// 每 200 毫秒檢查一次無線偵錯設定，最多約 5 秒；回傳是否已關閉。
+Future<bool> _waitAdbWifiOff(LogAccessPlatform platform) async {
+  for (var i = 0; i < 25; i++) {
+    if (!await platform.isAdbWifiEnabled()) return true;
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+  }
+  return false;
 }
 
 /// 解除配對（含清除記住的讀取方式）；Widget 測試可 override。
