@@ -48,13 +48,27 @@ Future<T> guardAdbZone<T>(Future<T> Function() body) {
         if (!result.isCompleted) result.completeError(e, st);
       }
     },
-    (e, st) => _log.info('adb socket error', e, st),
+    // SocketException 的字串帶連線對象的位址，連 Wi‑Fi IP 時會是玩家的 LAN IP；
+    // 全域的 sanitizeLogMessage 不遮 IPv4（會誤遮版本號），所以這裡自己遮掉再寫入。
+    (e, st) => _log.info(
+      'adb socket error type=${e.runtimeType} detail="${maskHost('$e')}"',
+      null,
+      st,
+    ),
     zoneSpecification: ZoneSpecification(
-      print: (self, parent, zone, line) => _log.info('adb library: $line'),
+      print: (self, parent, zone, line) =>
+          _log.info('adb library: ${maskHost(line)}'),
     ),
   );
   return result.future;
 }
+
+/// 遮掉 socket 錯誤訊息裡的連線對象位址（`address = ...`、`host: ...`），避免 LAN IP 進 log。
+@visibleForTesting
+String maskHost(String text) => text.replaceAllMapped(
+  RegExp(r'(address = |host: )[^,\s)]+'),
+  (m) => '${m[1]}***',
+);
 
 /// TCP 試連的結果。
 enum TcpProbe {
@@ -68,8 +82,11 @@ enum TcpProbe {
   ok,
 }
 
+/// TCP 試連的結果與作業系統錯誤碼（`refused` 時用來分辨沒人聽 111 與被系統擋 1／13 等）。
+typedef TcpProbeResult = ({TcpProbe result, int? errno});
+
 /// 試連 [host]:[port]，連上就立刻關閉；用來分辨 adb 連線失敗是卡在 TCP 還是握手。
-Future<TcpProbe> probeTcp(
+Future<TcpProbeResult> probeTcp(
   String host,
   int port, {
   Duration timeout = _probeTimeout,
@@ -77,14 +94,13 @@ Future<TcpProbe> probeTcp(
   try {
     final socket = await Socket.connect(host, port, timeout: timeout);
     socket.destroy();
-    return TcpProbe.ok;
+    return (result: TcpProbe.ok, errno: null);
   } on SocketException catch (e) {
     // Socket.connect 的逾時也是丟 SocketException，只能靠訊息分辨。
-    return e.message.contains('timed out')
-        ? TcpProbe.timeout
-        : TcpProbe.refused;
-  } on TimeoutException {
-    return TcpProbe.timeout;
+    if (e.message.contains('timed out')) {
+      return (result: TcpProbe.timeout, errno: null);
+    }
+    return (result: TcpProbe.refused, errno: e.osError?.errorCode);
   }
 }
 
@@ -117,7 +133,7 @@ Future<List<String>> wifiIpv4Addresses() async {
 Future<AdbSession?> connectViaHosts(
   int port, {
   required Future<List<String>> Function() wifiHosts,
-  required Future<TcpProbe> Function(String host, int port) probe,
+  required Future<TcpProbeResult> Function(String host, int port) probe,
   required Future<AdbSession?> Function(String host, int port) handshake,
 }) async {
   List<String> wifi;
@@ -127,11 +143,15 @@ Future<AdbSession?> connectViaHosts(
     _log.info('list wifi addresses failed', e, st);
     wifi = const [];
   }
+  _log.info('adb connect candidates port=$port wifi=${wifi.length}');
   for (final host in [_loopback, ...wifi]) {
     final via = host == _loopback ? 'loopback' : 'wifi';
     final tcp = await probe(host, port);
-    _log.info('adb tcp probe via=$via port=$port result=${tcp.name}');
-    if (tcp != TcpProbe.ok) continue;
+    final errno = tcp.errno == null ? '' : ' errno=${tcp.errno}';
+    _log.info(
+      'adb tcp probe via=$via port=$port result=${tcp.result.name}$errno',
+    );
+    if (tcp.result != TcpProbe.ok) continue;
     AdbSession? session;
     try {
       session = await handshake(host, port);

@@ -65,7 +65,7 @@ void main() {
     });
     await Future<void>.delayed(Duration.zero);
     expect(value, 7);
-    expect(records.map((r) => r.message), ['adb socket error']);
+    expect(records.single.message, startsWith('adb socket error'));
     await sub.cancel();
   });
 
@@ -93,6 +93,48 @@ void main() {
     );
   });
 
+  test('guarded zone masks the host in stray socket errors', () async {
+    final records = <LogRecord>[];
+    final sub = Logger('capture.adb').onRecord.listen(records.add);
+    addTearDown(sub.cancel);
+    await guardAdbZone(() async {
+      unawaited(
+        Future<void>.error(
+          SocketException(
+            'Broken pipe',
+            address: InternetAddress('192.168.8.200'),
+            port: 5555,
+          ),
+        ),
+      );
+      return 0;
+    });
+    await Future<void>.delayed(Duration.zero);
+    expect(records, isNotEmpty);
+    for (final r in records) {
+      expect('${r.message} ${r.error}', isNot(contains('192.168.')));
+    }
+  });
+
+  test('guarded zone masks the host in flutter_adb prints', () async {
+    final records = <LogRecord>[];
+    final sub = Logger('capture.adb').onRecord.listen(records.add);
+    addTearDown(sub.cancel);
+    await guardAdbZone(() async {
+      // ignore: avoid_print
+      print(
+        'Failed to connect to ADB: SocketException: Connection failed '
+        '(OS Error: Connection refused, errno = 111), '
+        'address = 192.168.8.200, port = 5555',
+      );
+      return 0;
+    });
+    final message = records.single.message;
+    expect(message, contains('address = ***'));
+    expect(message, contains('errno = 111'));
+    expect(message, isNot(contains('192.168.')));
+  });
+
   group('connectViaHosts', () {
     late List<LogRecord> records;
     late StreamSubscription<LogRecord> sub;
@@ -111,7 +153,7 @@ void main() {
     Future<AdbSession?> connect({
       List<String> wifi = const ['192.168.8.200'],
       bool wifiThrows = false,
-      Map<String, TcpProbe> probes = const {},
+      Map<String, TcpProbeResult> probes = const {},
       Map<String, Object?> handshakes = const {},
     }) => connectViaHosts(
       5555,
@@ -121,7 +163,7 @@ void main() {
       },
       probe: (host, port) async {
         probed.add(host);
-        return probes[host] ?? TcpProbe.ok;
+        return probes[host] ?? (result: TcpProbe.ok, errno: null);
       },
       handshake: (host, port) async {
         handshaken.add(host);
@@ -145,14 +187,15 @@ void main() {
     test('refused loopback falls back to wifi', () async {
       final session = _FakeSession();
       final result = await connect(
-        probes: {'127.0.0.1': TcpProbe.refused},
+        probes: {'127.0.0.1': (result: TcpProbe.refused, errno: 111)},
         handshakes: {'192.168.8.200': session},
       );
       expect(result, same(session));
       expect(handshaken, ['192.168.8.200']);
       final messages = records.map((r) => r.message).toList();
       expect(messages, [
-        'adb tcp probe via=loopback port=5555 result=refused',
+        'adb connect candidates port=5555 wifi=1',
+        'adb tcp probe via=loopback port=5555 result=refused errno=111',
         'adb tcp probe via=wifi port=5555 result=ok',
         'adb connected via=wifi port=5555',
       ]);
@@ -204,8 +247,8 @@ void main() {
     test('returns null when every host fails', () async {
       final result = await connect(
         probes: {
-          '127.0.0.1': TcpProbe.timeout,
-          '192.168.8.200': TcpProbe.refused,
+          '127.0.0.1': (result: TcpProbe.timeout, errno: null),
+          '192.168.8.200': (result: TcpProbe.refused, errno: 13),
         },
       );
       expect(result, isNull);
@@ -228,7 +271,7 @@ void main() {
       final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(server.close);
       server.listen((socket) => socket.destroy());
-      expect(await probeTcp('127.0.0.1', server.port), TcpProbe.ok);
+      expect((await probeTcp('127.0.0.1', server.port)).result, TcpProbe.ok);
     });
 
     test('reports refused when nothing listens', () async {
@@ -237,7 +280,11 @@ void main() {
       await server.close();
       // Windows 對沒人聽的本機連接埠會重送約 2 秒才回拒絕，逾時放寬到 5 秒。
       expect(
-        await probeTcp('127.0.0.1', port, timeout: const Duration(seconds: 5)),
+        (await probeTcp(
+          '127.0.0.1',
+          port,
+          timeout: const Duration(seconds: 5),
+        )).result,
         TcpProbe.refused,
       );
     });
