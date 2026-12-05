@@ -49,6 +49,12 @@ class _Platform extends LogAccessPlatform {
   /// 無線偵錯開關目前的狀態。
   bool adbWifiOn = false;
 
+  /// 是否連著 Wi‑Fi。
+  bool wifi = false;
+
+  @override
+  Future<bool> isWifiConnected() async => wifi;
+
   @override
   Future<bool> isAdbWifiEnabled() async => adbWifiOn;
 
@@ -293,6 +299,24 @@ void main() {
     await tester.tap(find.text(l.actionRetry));
     await tester.pump();
     expect(repo.retries, 2, reason: 'the button asks again');
+  });
+
+  testWidgets('no wifi retries as soon as wifi connects without a resume', (
+    tester,
+  ) async {
+    // 從通知欄開 Wi‑Fi 時，收起通知欄（回到前景）那一刻通常還沒連上，要在畫面上持續偵測。
+    await pump(
+      tester,
+      const WaitingForCapture(
+        logAccessUnavailable: LogAccessUnavailable.noWifi,
+      ),
+    );
+    await tester.pump(const Duration(seconds: 3));
+    expect(repo.retries, 0);
+
+    platform.wifi = true;
+    await tester.pump(const Duration(seconds: 1));
+    expect(repo.retries, 1);
   });
 
   testWidgets('resuming the app retries when unavailable', (tester) async {
