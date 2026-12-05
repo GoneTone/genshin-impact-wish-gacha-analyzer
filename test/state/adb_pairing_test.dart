@@ -348,6 +348,55 @@ void main() {
     expect(phase(), PairingPhase.done);
   });
 
+  test('pairing code success but cannot connect → connectFailed', () async {
+    ops.reachable = false;
+    final records = <LogRecord>[];
+    final sub = Logger('capture.pairing').onRecord.listen(records.add);
+    addTearDown(sub.cancel);
+    await ctl().startSetup();
+    await ctl().openWirelessDebugging();
+    await platform.handler!(1, '111111');
+    expect(phase(), PairingPhase.connectFailed);
+    expect(
+      records.map((r) => r.message),
+      contains(startsWith('grant: could not connect ports=')),
+    );
+  });
+
+  test('refresh keeps connectFailed', () async {
+    ops.reachable = false;
+    await ctl().startSetup();
+    await ctl().openWirelessDebugging();
+    await platform.handler!(1, '111111');
+    await ctl().refresh();
+    expect(phase(), PairingPhase.connectFailed);
+  });
+
+  test('retry from connectFailed that connects → done', () async {
+    ops.reachable = false;
+    await ctl().startSetup();
+    await ctl().openWirelessDebugging();
+    await platform.handler!(1, '111111');
+    ops.reachable = true;
+    await ctl().retryGrant();
+    expect(phase(), PairingPhase.done);
+  });
+
+  test(
+    'retry from connectFailed that connects but cannot grant → grantFailed',
+    () async {
+      ops
+        ..reachable = false
+        ..grantWorks = false;
+      await ctl().startSetup();
+      await ctl().openWirelessDebugging();
+      await platform.handler!(1, '111111');
+      ops.reachable = true;
+      await ctl().retryGrant();
+      expect(phase(), PairingPhase.grantFailed);
+    },
+  );
+
   test('skipGrant ends setup in manual toggle mode', () async {
     ops.grantWorks = false;
     await ctl().startSetup();

@@ -106,6 +106,7 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
               padding: EdgeInsets.all(pagePaddingOf(context)),
               children: switch (s.phase) {
                 PairingPhase.disclosure => _disclosure(l),
+                PairingPhase.connectFailed => _grantFailed(l),
                 PairingPhase.grantFailed => _grantFailed(l),
                 PairingPhase.done || PairingPhase.doneManual => _done(l, s),
                 _ => _steps(l, s),
