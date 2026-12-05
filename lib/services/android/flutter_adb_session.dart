@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
@@ -14,8 +15,11 @@ import 'package:genshin_impact_wish_gacha_analyzer/services/android/adb_shell_cl
 /// 本檔的 logger。
 final _log = Logger('capture.adb');
 
-/// 無線偵錯一律連本機。
-const _host = '127.0.0.1';
+/// 本機 loopback 位址：配對一律用它，連線時也先試它。
+const _loopback = '127.0.0.1';
+
+/// TCP 試連的逾時。
+const _probeTimeout = Duration(seconds: 1);
 
 /// 單一指令最長等待時間。
 const _commandTimeout = Duration(seconds: 20);
@@ -31,17 +35,117 @@ const _closeTimeout = Duration(seconds: 2);
 /// `flutter_adb` 寫 socket 時只 `add` 不等結果，連線斷掉後（例如玩家關掉無線偵錯）寫入失敗的
 /// `Broken pipe` 會落到建立 socket 的 zone 變成未處理錯誤；在這裡建立連線，那些錯誤就只記 log。
 /// 結果用外面建立的 [Completer] 交回，因為 error zone 裡建立的 future 出錯時傳不到 zone 外。
+///
+/// `flutter_adb` 連線失敗時只用 `print` 印出原因，這裡一併攔下寫進 log。
 @visibleForTesting
 Future<T> guardAdbZone<T>(Future<T> Function() body) {
   final result = Completer<T>();
-  runZonedGuarded(() async {
-    try {
-      result.complete(await body());
-    } catch (e, st) {
-      if (!result.isCompleted) result.completeError(e, st);
-    }
-  }, (e, st) => _log.info('adb socket error', e, st));
+  runZonedGuarded(
+    () async {
+      try {
+        result.complete(await body());
+      } catch (e, st) {
+        if (!result.isCompleted) result.completeError(e, st);
+      }
+    },
+    (e, st) => _log.info('adb socket error', e, st),
+    zoneSpecification: ZoneSpecification(
+      print: (self, parent, zone, line) => _log.info('adb library: $line'),
+    ),
+  );
   return result.future;
+}
+
+/// TCP 試連的結果。
+enum TcpProbe {
+  /// 連線被拒或其他 socket 錯誤。
+  refused,
+
+  /// 逾時沒有回應。
+  timeout,
+
+  /// 連得上。
+  ok,
+}
+
+/// 試連 [host]:[port]，連上就立刻關閉；用來分辨 adb 連線失敗是卡在 TCP 還是握手。
+Future<TcpProbe> probeTcp(
+  String host,
+  int port, {
+  Duration timeout = _probeTimeout,
+}) async {
+  try {
+    final socket = await Socket.connect(host, port, timeout: timeout);
+    socket.destroy();
+    return TcpProbe.ok;
+  } on SocketException catch (e) {
+    // Socket.connect 的逾時也是丟 SocketException，只能靠訊息分辨。
+    return e.message.contains('timed out')
+        ? TcpProbe.timeout
+        : TcpProbe.refused;
+  } on TimeoutException {
+    return TcpProbe.timeout;
+  }
+}
+
+/// 從 [interfaces] 取出 Wi‑Fi（名稱 `wlan` 開頭）介面上非 link-local 的 IPv4 位址，保持原順序。
+List<String> pickWifiIpv4(Iterable<NetworkInterface> interfaces) => [
+  for (final interface in interfaces)
+    if (interface.name.startsWith('wlan'))
+      for (final address in interface.addresses)
+        if (address.type == InternetAddressType.IPv4 && !address.isLinkLocal)
+          address.address,
+];
+
+/// 列出裝置的 Wi‑Fi IPv4 位址；列舉失敗時回空清單（只試 loopback）。
+Future<List<String>> wifiIpv4Addresses() async {
+  try {
+    return pickWifiIpv4(
+      await NetworkInterface.list(type: InternetAddressType.IPv4),
+    );
+  } catch (e, st) {
+    _log.info('list network interfaces failed', e, st);
+    return const [];
+  }
+}
+
+/// 依序用 loopback 與 [wifiHosts] 的位址連 [port]：先 [probe] 試連，通了才 [handshake]。
+///
+/// 試連或握手失敗（含例外、逾時）都換下一個位址；第一個連上的 session 直接回傳，全失敗回 null。
+/// 部分裝置（例如 Honor MagicOS）的系統疑似擋掉 App 從 loopback 連 adb，但 Wi‑Fi IP 可以。
+@visibleForTesting
+Future<AdbSession?> connectViaHosts(
+  int port, {
+  required Future<List<String>> Function() wifiHosts,
+  required Future<TcpProbe> Function(String host, int port) probe,
+  required Future<AdbSession?> Function(String host, int port) handshake,
+}) async {
+  List<String> wifi;
+  try {
+    wifi = await wifiHosts();
+  } catch (e, st) {
+    _log.info('list wifi addresses failed', e, st);
+    wifi = const [];
+  }
+  for (final host in [_loopback, ...wifi]) {
+    final via = host == _loopback ? 'loopback' : 'wifi';
+    final tcp = await probe(host, port);
+    _log.info('adb tcp probe via=$via port=$port result=${tcp.name}');
+    if (tcp != TcpProbe.ok) continue;
+    AdbSession? session;
+    try {
+      session = await handshake(host, port);
+    } catch (e, st) {
+      _log.info('adb handshake error via=$via port=$port', e, st);
+    }
+    if (session == null) {
+      _log.info('adb handshake failed via=$via port=$port');
+      continue;
+    }
+    _log.info('adb connected via=$via port=$port');
+    return session;
+  }
+  return null;
 }
 
 /// 以 `flutter_adb` 實作的 [AdbSession]。
@@ -95,20 +199,31 @@ Future<void> _disconnect(AdbConnection connection) async {
   }
 }
 
-/// 用 [crypto] 連到本機 [port] 的無線偵錯；連不上時回 null。
+/// 用 [crypto] 連到本機 [port] 的無線偵錯（先 loopback、再 Wi‑Fi IP）；連不上時回 null。
 Future<AdbSession?> connectFlutterAdb(AdbCrypto crypto, int port) =>
-    guardAdbZone(() async {
-      final connection = AdbConnection(_host, port, crypto);
-      try {
-        if (await connection.connect().timeout(_connectTimeout)) {
-          return FlutterAdbSession(connection);
-        }
-      } catch (e, st) {
-        _log.info('adb connect error port=$port', e, st);
-      }
-      await _disconnect(connection);
-      return null;
-    });
+    guardAdbZone(
+      () => connectViaHosts(
+        port,
+        wifiHosts: wifiIpv4Addresses,
+        probe: probeTcp,
+        handshake: (host, port) => _handshake(crypto, host, port),
+      ),
+    );
+
+/// 用 `flutter_adb` 連 [host]:[port] 並完成 TLS／認證握手；握手失敗回 null，逾時照常丟出。
+Future<AdbSession?> _handshake(AdbCrypto crypto, String host, int port) async {
+  final connection = AdbConnection(host, port, crypto);
+  try {
+    if (await connection.connect().timeout(_connectTimeout)) {
+      return FlutterAdbSession(connection);
+    }
+  } catch (_) {
+    await _disconnect(connection);
+    rethrow;
+  }
+  await _disconnect(connection);
+  return null;
+}
 
 /// 用配對碼和本機 [port] 的配對服務配對；任何失敗都回 false。
 Future<bool> pairWithCode({
@@ -117,7 +232,7 @@ Future<bool> pairWithCode({
   required String code,
 }) async {
   try {
-    return await AdbPairing.pair(_host, port, code, crypto);
+    return await AdbPairing.pair(_loopback, port, code, crypto);
   } catch (e) {
     _log.warning('adb pairing error=${e.runtimeType}');
     return false;
