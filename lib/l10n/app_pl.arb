@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Otwórz Opcje programistyczne\n2. Znajdź przełącznik związany z zabezpieczeniami debugowania USB lub monitorowaniem uprawnień i włącz go, na przykład:\n• Xiaomi: „Debugowanie USB (ustawienia zabezpieczeń)”\n• OPPO / realme: „Wyłącz monitorowanie uprawnień”\n3. Upewnij się, że debugowanie bezprzewodowe jest włączone, wróć i dotknij „Spróbuj ponownie”",
+  "setupGrantHowBody": "1. Otwórz Opcje programistyczne\n2. Włącz przełącznik odpowiedni dla marki urządzenia:\n• Xiaomi: „Debugowanie USB (ustawienia zabezpieczeń)”\n• OPPO / realme: „Wyłącz monitorowanie uprawnień”\nUwaga: włącz przełącznik wymieniony powyżej, a nie „Debugowanie USB”.\n3. Upewnij się, że debugowanie bezprzewodowe jest włączone, a potem wróć i dotknij Spróbuj ponownie\n\nNie możesz znaleźć przełącznika? Dotknij poniżej Pomiń i włączaj debugowanie bezprzewodowe samodzielnie przy każdej aktualizacji.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },
@@ -1512,7 +1512,7 @@
   "@setupRetry": {
     "description": "Button to retry granting the permission"
   },
-  "setupSkipGrant": "Pomiń (przy każdej aktualizacji włączaj debugowanie bezprzewodowe samodzielnie)",
+  "setupSkipGrant": "Pomiń (włączaj debugowanie bezprzewodowe samodzielnie przy każdej aktualizacji)",
   "@setupSkipGrant": {
     "description": "Link to skip the grant and use manual toggle mode"
   },

@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Abre las Opciones para desarrolladores\n2. Busca el interruptor relacionado con la seguridad de la depuración USB o la supervisión de permisos y actívalo, por ejemplo:\n• Xiaomi: \"Depuración USB (ajustes de seguridad)\"\n• OPPO / realme: \"Desactivar supervisión de permisos\"\n3. Asegúrate de que la depuración inalámbrica esté activada, vuelve y toca Reintentar",
+  "setupGrantHowBody": "1. Abre las Opciones para desarrolladores\n2. Activa el interruptor correspondiente a la marca de tu dispositivo:\n• Xiaomi: \"Depuración USB (ajustes de seguridad)\"\n• OPPO / realme: \"Desactivar supervisión de permisos\"\nNota: debes activar el interruptor indicado arriba, no \"Depuración USB\".\n3. Asegúrate de que la depuración inalámbrica esté activada, vuelve y toca Reintentar\n\n¿No encuentras el interruptor? Toca Omitir abajo y activa tú la depuración inalámbrica en cada actualización.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },

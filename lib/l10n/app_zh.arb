@@ -1140,7 +1140,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. 到「開發人員選項」\n2. 找到與 USB 偵錯安全性或權限監控有關的開關並打開，例如：\n・小米：「USB 偵錯（安全性設定）」\n・OPPO／realme：「停用權限監控」\n3. 確認無線偵錯是開著的，再回到本 App 按「重試」",
+  "setupGrantHowBody": "1. 到「開發人員選項」\n2. 依裝置品牌打開對應的開關：\n・小米：「USB 偵錯（安全性設定）」\n・OPPO／realme：「停用權限監控」\n注意：要開的不是「USB 偵錯」，是上面列出的開關。\n3. 確認無線偵錯是開著的，再回到本 App 按「重試」\n\n找不到上面的開關？請按下方的「略過」，之後每次更新時手動開啟無線偵錯即可。",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },

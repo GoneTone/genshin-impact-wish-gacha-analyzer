@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Avaa kehittäjäasetukset\n2. Etsi USB-virheenkorjauksen suojaukseen tai käyttöoikeuksien valvontaan liittyvä kytkin ja ota se käyttöön, esimerkiksi:\n• Xiaomi: ”USB-virheenkorjaus (suojausasetukset)”\n• OPPO / realme: ”Poista käyttöoikeuksien valvonta käytöstä”\n3. Varmista, että langaton virheenkorjaus on käytössä, palaa ja napauta Yritä uudelleen",
+  "setupGrantHowBody": "1. Avaa kehittäjäasetukset\n2. Ota käyttöön laitteesi merkin mukainen kytkin:\n• Xiaomi: ”USB-virheenkorjaus (suojausasetukset)”\n• OPPO / realme: ”Poista käyttöoikeuksien valvonta käytöstä”\nHuom.: ota käyttöön yllä mainittu kytkin, ei ”USB-virheenkorjaus”.\n3. Varmista, että langaton virheenkorjaus on käytössä, palaa ja napauta Yritä uudelleen\n\nEtkö löydä kytkintä? Napauta alla Ohita ja ota langaton virheenkorjaus itse käyttöön jokaisella päivityksellä.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },

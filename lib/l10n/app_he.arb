@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. פתחו את האפשרויות למפתחים\n2. מצאו את המתג הקשור לאבטחת ניפוי באגים ב-USB או לניטור הרשאות והפעילו אותו, לדוגמה:\n• Xiaomi: \"ניפוי באגים ב-USB (הגדרות אבטחה)\"\n• OPPO / realme: \"השבתת ניטור הרשאות\"\n3. ודאו שניפוי באגים אלחוטי מופעל, ואז חזרו והקישו על \"ניסיון חוזר\"",
+  "setupGrantHowBody": "1. פתחו את האפשרויות למפתחים\n2. הפעילו את המתג המתאים ליצרן המכשיר:\n• Xiaomi: \"ניפוי באגים ב-USB (הגדרות אבטחה)\"\n• OPPO / realme: \"השבתת ניטור הרשאות\"\nשימו לב: יש להפעיל את המתג שמופיע למעלה, ולא את \"ניפוי באגים ב-USB\".\n3. ודאו שניפוי באגים אלחוטי מופעל, ואז חזרו והקישו על \"ניסיון חוזר\"\n\nלא מוצאים את המתג? הקישו למטה על \"דילוג\" והפעילו ניפוי באגים אלחוטי בעצמכם בכל עדכון.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },

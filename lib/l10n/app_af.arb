@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Maak Ontwikkelaaropsies oop\n2. Soek die skakelaar wat met USB-ontfoutingsekuriteit of toestemmingmonitering verband hou en skakel dit aan, byvoorbeeld:\n• Xiaomi: “USB-ontfouting (Sekuriteitinstellings)”\n• OPPO / realme: “Skakel toestemmingmonitering af”\n3. Maak seker draadlose ontfouting is aan, kom dan terug en tik op Probeer weer",
+  "setupGrantHowBody": "1. Maak Ontwikkelaaropsies oop\n2. Skakel die skakelaar vir jou toestelhandelsmerk aan:\n• Xiaomi: “USB-ontfouting (Sekuriteitinstellings)”\n• OPPO / realme: “Deaktiveer toestemmingsmonitering”\nLet wel: skakel die skakelaar hierbo aan, nie “USB-ontfouting” nie.\n3. Maak seker draadlose ontfouting is aan, kom dan terug en tik op Probeer weer\n\nKan jy nie die skakelaar hierbo vind nie? Tik onder op Slaan oor en skakel draadlose ontfouting self aan by elke bywerking.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },
@@ -1512,7 +1512,7 @@
   "@setupRetry": {
     "description": "Button to retry granting the permission"
   },
-  "setupSkipGrant": "Slaan oor (skakel draadlose ontfouting by elke opdatering self aan)",
+  "setupSkipGrant": "Slaan oor (skakel draadlose ontfouting self aan by elke bywerking)",
   "@setupSkipGrant": {
     "description": "Link to skip the grant and use manual toggle mode"
   },

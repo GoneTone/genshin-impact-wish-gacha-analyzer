@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Otevřete Možnosti pro vývojáře\n2. Najděte přepínač související s bezpečností ladění přes USB nebo s monitorováním oprávnění a zapněte ho, například:\n• Xiaomi: „Ladění USB (Nastavení zabezpečení)“\n• OPPO / realme: „Vypnout monitorování oprávnění“\n3. Ujistěte se, že je bezdrátové ladění zapnuté, vraťte se a klepněte na „Zkusit znovu“",
+  "setupGrantHowBody": "1. Otevřete Možnosti pro vývojáře\n2. Zapněte přepínač podle značky zařízení:\n• Xiaomi: „Ladění USB (Nastavení zabezpečení)“\n• OPPO / realme: „Zakázat monitorování oprávnění“\nPoznámka: zapnout je potřeba přepínač uvedený výše, ne „Ladění USB“.\n3. Ujistěte se, že je bezdrátové ladění zapnuté, pak se vraťte a klepněte na Zkusit znovu\n\nNemůžete přepínač najít? Klepněte níže na Přeskočit a bezdrátové ladění zapínejte ručně při každé aktualizaci.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },
@@ -1512,7 +1512,7 @@
   "@setupRetry": {
     "description": "Button to retry granting the permission"
   },
-  "setupSkipGrant": "Přeskočit (bezdrátové ladění si při každé aktualizaci zapnete sami)",
+  "setupSkipGrant": "Přeskočit (bezdrátové ladění zapínat ručně při každé aktualizaci)",
   "@setupSkipGrant": {
     "description": "Link to skip the grant and use manual toggle mode"
   },

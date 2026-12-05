@@ -1496,7 +1496,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. 到「开发者选项」\n2. 找到与 USB 调试安全性或权限监控有关的开关并打开，例如：\n・小米：「USB 调试（安全设置）」\n・OPPO／realme：「禁止权限监控」\n3. 确认无线调试是开着的，再回到本 App 点「重试」",
+  "setupGrantHowBody": "1. 到「开发者选项」\n2. 按设备品牌打开对应的开关：\n・小米：「USB 调试（安全设置）」\n・OPPO／realme：「禁止权限监控」\n注意：要开的不是「USB 调试」，是上面列出的开关。\n3. 确认无线调试是开着的，再回到本 App 点「重试」\n\n找不到上面的开关？请点下方的「跳过」，之后每次更新时手动开启无线调试即可。",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },

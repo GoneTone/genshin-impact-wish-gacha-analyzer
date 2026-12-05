@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. 개발자 옵션을 엽니다\n2. USB 디버깅 보안 또는 권한 모니터링 관련 스위치를 찾아 켭니다. 예:\n• Xiaomi: “USB 디버깅(보안 설정)”\n• OPPO / realme: “권한 모니터링 사용 중지”\n3. 무선 디버깅이 켜져 있는지 확인한 후 돌아와서 다시 시도를 누릅니다",
+  "setupGrantHowBody": "1. 개발자 옵션을 엽니다\n2. 기기 브랜드에 맞는 스위치를 켭니다:\n• Xiaomi: “USB 디버깅(보안 설정)”\n• OPPO / realme: “권한 모니터링 사용 중지”\n참고: 켜야 하는 것은 “USB 디버깅”이 아니라 위에 나온 스위치입니다.\n3. 무선 디버깅이 켜져 있는지 확인한 후 돌아와서 다시 시도를 누릅니다\n\n위의 스위치를 찾을 수 없나요? 아래의 건너뛰기를 누르고, 업데이트할 때마다 무선 디버깅을 직접 켜세요.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },

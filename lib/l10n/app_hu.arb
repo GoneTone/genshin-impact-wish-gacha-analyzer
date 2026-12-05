@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Nyissa meg a Fejlesztői beállításokat\n2. Keresse meg az USB-hibakeresés biztonságához vagy az engedélyfigyeléshez kapcsolódó kapcsolót, és kapcsolja be, például:\n• Xiaomi: „USB-hibakeresés (Biztonsági beállítások)”\n• OPPO / realme: „Engedélyfigyelés kikapcsolása”\n3. Győződjön meg róla, hogy a vezeték nélküli hibakeresés be van kapcsolva, majd térjen vissza, és koppintson az Újra gombra",
+  "setupGrantHowBody": "1. Nyissa meg a Fejlesztői beállításokat\n2. Kapcsolja be az eszköze márkájához tartozó kapcsolót:\n• Xiaomi: „USB-hibakeresés (Biztonsági beállítások)”\n• OPPO / realme: „Engedélyfigyelés kikapcsolása”\nMegjegyzés: a fent felsorolt kapcsolót kell bekapcsolni, nem az „USB-hibakeresés” kapcsolót.\n3. Győződjön meg róla, hogy a vezeték nélküli hibakeresés be van kapcsolva, majd térjen vissza, és koppintson az Újra gombra\n\nNem találja a kapcsolót? Koppintson lent a Kihagyás gombra, és a vezeték nélküli hibakeresést minden frissítéskor kapcsolja be saját maga.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },

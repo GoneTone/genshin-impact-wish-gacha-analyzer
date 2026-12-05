@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Abra as Opções do desenvolvedor\n2. Encontre a chave relacionada à segurança da depuração USB ou ao monitoramento de permissões e ative-a, por exemplo:\n• Xiaomi: \"Depuração USB (configurações de segurança)\"\n• OPPO / realme: \"Desativar monitoramento de permissões\"\n3. Confira se a depuração por Wi‑Fi está ativada, volte e toque em Tentar de novo",
+  "setupGrantHowBody": "1. Abra as Opções do desenvolvedor\n2. Ative a chave correspondente à marca do seu dispositivo:\n• Xiaomi: \"Depuração USB (configurações de segurança)\"\n• OPPO / realme: \"Desativar monitoramento de permissões\"\nAtenção: ative a chave listada acima, não \"Depuração USB\".\n3. Confira se a depuração por Wi‑Fi está ativada, volte e toque em Tentar de novo\n\nNão encontrou a chave? Toque em Pular abaixo e ative a depuração por Wi‑Fi manualmente a cada atualização.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },

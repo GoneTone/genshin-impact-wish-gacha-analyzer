@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Öffne die Entwickleroptionen\n2. Suche den Schalter für USB-Debugging-Sicherheit oder Berechtigungsüberwachung und aktiviere ihn, zum Beispiel:\n• Xiaomi: „USB-Debugging (Sicherheitseinstellungen)“\n• OPPO / realme: „Berechtigungsüberwachung deaktivieren“\n3. Stelle sicher, dass Debugging über WLAN aktiviert ist, kehre dann zurück und tippe auf „Erneut versuchen“",
+  "setupGrantHowBody": "1. Öffne die Entwickleroptionen\n2. Aktiviere den Schalter für deine Gerätemarke:\n• Xiaomi: „USB-Debugging (Sicherheitseinstellungen)“\n• OPPO / realme: „Berechtigungsüberwachung deaktivieren“\nHinweis: Aktiviere den oben genannten Schalter, nicht „USB-Debugging“.\n3. Stelle sicher, dass Debugging über WLAN aktiviert ist, kehre dann zurück und tippe auf „Erneut versuchen“\n\nDu findest den Schalter nicht? Tippe unten auf „Überspringen“ und aktiviere Debugging über WLAN bei jeder Aktualisierung selbst.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },

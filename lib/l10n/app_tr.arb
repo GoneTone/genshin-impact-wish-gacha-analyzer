@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Geliştirici seçeneklerini açın\n2. USB hata ayıklama güvenliği veya izin izlemeyle ilgili anahtarı bulup açın, örneğin:\n• Xiaomi: \"USB hata ayıklama (Güvenlik ayarları)\"\n• OPPO / realme: \"İzin izlemeyi devre dışı bırak\"\n3. Kablosuz hata ayıklamanın açık olduğundan emin olun, ardından geri dönüp \"Yeniden dene\"ye dokunun",
+  "setupGrantHowBody": "1. Geliştirici seçeneklerini açın\n2. Cihazınızın markasına uygun anahtarı açın:\n• Xiaomi: \"USB hata ayıklama (Güvenlik ayarları)\"\n• OPPO / realme: \"İzin izlemeyi devre dışı bırak\"\nNot: Açmanız gereken, \"USB hata ayıklama\" değil, yukarıda listelenen anahtardır.\n3. Kablosuz hata ayıklamanın açık olduğundan emin olun, ardından geri dönüp \"Yeniden dene\"ye dokunun\n\nAnahtarı bulamıyor musunuz? Aşağıdaki \"Atla\"ya dokunun ve her güncellemede kablosuz hata ayıklamayı kendiniz açın.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },

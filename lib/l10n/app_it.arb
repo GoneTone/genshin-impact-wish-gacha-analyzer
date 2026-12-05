@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Apri le Opzioni sviluppatore\n2. Trova l'interruttore relativo alla sicurezza del debug USB o al monitoraggio delle autorizzazioni e attivalo, ad esempio:\n• Xiaomi: «Debug USB (Impostazioni di sicurezza)»\n• OPPO / realme: «Disattiva monitoraggio autorizzazioni»\n3. Assicurati che il debug wireless sia attivo, poi torna qui e tocca Riprova",
+  "setupGrantHowBody": "1. Apri le Opzioni sviluppatore\n2. Attiva l'interruttore relativo alla marca del tuo dispositivo:\n• Xiaomi: «Debug USB (Impostazioni di sicurezza)»\n• OPPO / realme: «Disattiva monitoraggio autorizzazioni»\nNota: devi attivare l'interruttore indicato sopra, non «Debug USB».\n3. Assicurati che il debug wireless sia attivo, poi torna qui e tocca Riprova\n\nNon trovi l'interruttore? Tocca Salta qui sotto e attiva tu il debug wireless a ogni aggiornamento.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },

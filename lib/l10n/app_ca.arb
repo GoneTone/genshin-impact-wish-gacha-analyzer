@@ -1500,7 +1500,7 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Obre les opcions per a desenvolupadors\n2. Cerca l'interruptor relacionat amb la seguretat de la depuració per USB o la supervisió de permisos i activa'l, per exemple:\n• Xiaomi: «Depuració per USB (Configuració de seguretat)»\n• OPPO / realme: «Desactiva la supervisió de permisos»\n3. Comprova que la depuració sense fil estigui activada, torna i toca Torna-ho a provar",
+  "setupGrantHowBody": "1. Obre les opcions per a desenvolupadors\n2. Activa l'interruptor corresponent a la marca del dispositiu:\n• Xiaomi: «Depuració per USB (Configuració de seguretat)»\n• OPPO / realme: «Desactiva la supervisió de permisos»\nNota: has d'activar l'interruptor de la llista, no «Depuració per USB».\n3. Comprova que la depuració sense fil estigui activada, torna i toca Torna-ho a provar\n\nNo trobes l'interruptor? Toca Omet a sota i activa tu mateix la depuració sense fil a cada actualització.",
   "@setupGrantHowBody": {
     "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
   },
