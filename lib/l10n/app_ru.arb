@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Отладка по Wi‑Fi работает только при подключении к Wi‑Fi. Подключитесь к Wi‑Fi и вернитесь — приложение продолжит автоматически. Также можно ввести URL вручную.",
+  "logUnavailableNoWifi": "Отладка по Wi‑Fi работает только при подключении к Wi‑Fi. Как только вы подключитесь к Wi‑Fi, приложение продолжит автоматически. Также можно ввести URL Журнала Молитв вручную.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Устройства Samsung: если переключатель «Отладка по Wi‑Fi» серый и не реагирует, откройте «Настройки» → «Безопасность и конфиденциальность» → «Автоблокировка» и выключите её.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Отладка по Wi‑Fi работает только при подключении к Wi‑Fi. Сначала подключитесь к Wi‑Fi, затем нажмите «Открыть отладку по Wi‑Fi».",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Ожидание ввода кода сопряжения в уведомлении...\nВведите его, пока экран сопряжения в «Отладке по Wi‑Fi» ещё открыт.",
   "@setupWaitingCode": {

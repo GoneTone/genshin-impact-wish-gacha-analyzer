@@ -16,6 +16,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/state/adb_pairing.dart';
 class _Platform extends LogAccessPlatform {
   bool dev = true;
   bool notifications = true;
+  bool wifi = true;
   bool grantNotifications = true;
   bool serviceRunning = false;
   bool wss = false;
@@ -27,6 +28,8 @@ class _Platform extends LogAccessPlatform {
   Future<bool> isDevelopmentSettingsEnabled() async => dev;
   @override
   Future<bool> areNotificationsEnabled() async => notifications;
+  @override
+  Future<bool> isWifiConnected() async => wifi;
   @override
   Future<bool> requestNotificationPermission() async =>
       notifications = grantNotifications;
@@ -197,6 +200,37 @@ void main() {
     await ctl().requestNotifications();
     expect(phase(), PairingPhase.needNotifications);
     expect(c.read(adbPairingProvider).notificationsDenied, isTrue);
+  });
+
+  test('no wifi blocks the pair step until wifi connects', () async {
+    platform.wifi = false;
+    await ctl().startSetup();
+    expect(phase(), PairingPhase.ready);
+    expect(c.read(adbPairingProvider).noWifi, isTrue);
+    platform.wifi = true;
+    await ctl().refresh();
+    expect(phase(), PairingPhase.ready);
+    expect(c.read(adbPairingProvider).noWifi, isFalse);
+  });
+
+  test('losing wifi while waiting for the code stops the service', () async {
+    await ctl().startSetup();
+    await ctl().openWirelessDebugging();
+    expect(platform.serviceRunning, isTrue);
+    platform.wifi = false;
+    await ctl().refresh();
+    expect(platform.serviceRunning, isFalse);
+    expect(phase(), PairingPhase.ready);
+    expect(c.read(adbPairingProvider).noWifi, isTrue);
+  });
+
+  test('dev options and notifications are checked before wifi', () async {
+    platform
+      ..wifi = false
+      ..notifications = false;
+    await ctl().startSetup();
+    expect(phase(), PairingPhase.needNotifications);
+    expect(c.read(adbPairingProvider).noWifi, isFalse);
   });
 
   test('service is not started until openWirelessDebugging', () async {

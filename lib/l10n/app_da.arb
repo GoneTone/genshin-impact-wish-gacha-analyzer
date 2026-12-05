@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Trådløs fejlretning virker kun via Wi‑Fi. Opret forbindelse til Wi‑Fi, og kom tilbage; appen fortsætter automatisk. Du kan også angive URL'en manuelt.",
+  "logUnavailableNoWifi": "Trådløs fejlretning virker kun via Wi‑Fi. Når du har forbindelse til Wi‑Fi, fortsætter appen automatisk. Du kan også angive URL'en til Wish History manuelt.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Samsung-enheder: Hvis kontakten \"Trådløs fejlretning\" er grå og ikke reagerer, skal du gå til \"Indstillinger\" → \"Sikkerhed og fortrolighed\" → \"Automatisk blokering\" og slå den fra.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Trådløs fejlretning virker kun via Wi‑Fi. Opret først forbindelse til Wi‑Fi, og tryk derefter på \"Åbn Trådløs fejlretning\".",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Venter på, at du indtaster parringskoden i notifikationen...\nIndtast den, mens parringsskærmen i Trådløs fejlretning stadig er åben.",
   "@setupWaitingCode": {

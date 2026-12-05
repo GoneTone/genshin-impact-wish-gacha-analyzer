@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "A vezeték nélküli hibakeresés csak Wi‑Fi-n működik. Csatlakozzon Wi‑Fi-hálózathoz, majd térjen vissza; az alkalmazás automatikusan folytatja. Az URL-t kézzel is megadhatja.",
+  "logUnavailableNoWifi": "A vezeték nélküli hibakeresés csak Wi‑Fi-n működik. Amint Wi‑Fi-hálózathoz csatlakozik, az alkalmazás automatikusan folytatja. A kívánságelőzmények URL-jét kézzel is megadhatja.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Samsung-eszközök: Ha a „Vezeték nélküli hibakeresés” kapcsoló szürke és nem reagál, nyissa meg a „Beállítások” → „Biztonság és adatvédelem” → „Autoblokkoló” menüt, és kapcsolja ki.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "A vezeték nélküli hibakeresés csak Wi‑Fi-n működik. Először csatlakozzon Wi‑Fi-hálózathoz, majd koppintson a „Vezeték nélküli hibakeresés megnyitása” gombra.",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Várakozás a párosítókód megadására az értesítésben...\nAdja meg, amíg a Vezeték nélküli hibakeresés párosítási képernyője még nyitva van.",
   "@setupWaitingCode": {

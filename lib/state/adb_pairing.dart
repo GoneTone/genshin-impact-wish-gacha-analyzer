@@ -46,6 +46,7 @@ class AdbPairingState {
     this.phase, {
     this.notificationsDenied = false,
     this.devOptionsUndetected = false,
+    this.noWifi = false,
   });
 
   /// 目前階段。
@@ -57,15 +58,20 @@ class AdbPairingState {
   /// 玩家回到 App 後仍偵測不到開發人員選項（畫面改提示總開關可能被關掉）。
   final bool devOptionsUndetected;
 
+  /// 配對步驟時沒連 Wi‑Fi（系統不讓無線偵錯開啟，畫面改提示並禁用按鈕）。
+  final bool noWifi;
+
   /// 複製並替換指定欄位。
   AdbPairingState copyWith({
     PairingPhase? phase,
     bool? notificationsDenied,
     bool? devOptionsUndetected,
+    bool? noWifi,
   }) => AdbPairingState(
     phase ?? this.phase,
     notificationsDenied: notificationsDenied ?? this.notificationsDenied,
     devOptionsUndetected: devOptionsUndetected ?? this.devOptionsUndetected,
+    noWifi: noWifi ?? this.noWifi,
   );
 }
 
@@ -151,6 +157,21 @@ class AdbPairingController extends Notifier<AdbPairingState> {
     if (!await _platform.areNotificationsEnabled()) {
       _go(PairingPhase.needNotifications);
       return;
+    }
+    if (!await _platform.isWifiConnected()) {
+      _log.info('pairing blocked: no wifi phase=${phase.name}');
+      // 等配對碼途中斷線：系統會關掉無線偵錯，配對服務也找不到對象，退回去等玩家重新開始。
+      if (phase == PairingPhase.waitingCode) {
+        await _platform.stopPairingService();
+      }
+      if (ref.mounted) {
+        state = state.copyWith(phase: PairingPhase.ready, noWifi: true);
+      }
+      return;
+    }
+    if (state.noWifi && ref.mounted) {
+      _log.info('pairing unblocked: wifi connected');
+      state = state.copyWith(noWifi: false);
     }
     if (phase == PairingPhase.waitingCode) {
       if (!await _platform.isPairingServiceRunning()) {

@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "لا يعمل تصحيح الأخطاء اللاسلكي إلا عبر Wi‑Fi. اتصل بشبكة Wi‑Fi ثم عُد، وسيتابع التطبيق تلقائيًا. يمكنك أيضًا إدخال الرابط يدويًا.",
+  "logUnavailableNoWifi": "لا يعمل تصحيح الأخطاء اللاسلكي إلا عبر Wi‑Fi. بعد الاتصال بشبكة Wi‑Fi سيتابع التطبيق تلقائيًا. يمكنك أيضًا إدخال رابط Wish History يدويًا.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "أجهزة Samsung: إذا كان مفتاح «تصحيح الأخطاء اللاسلكي» رماديًا ولا يستجيب، فانتقل إلى «الضبط» ← «الحماية والخصوصية» ← «أداة الحظر التلقائي» وأوقفها.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "لا يعمل تصحيح الأخطاء اللاسلكي إلا عبر Wi‑Fi. اتصل بشبكة Wi‑Fi أولًا، ثم اضغط على «فتح تصحيح الأخطاء اللاسلكي».",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "في انتظار إدخالك رمز الإقران في الإشعار...\nأدخله بينما لا تزال شاشة الإقران في تصحيح الأخطاء اللاسلكي مفتوحة.",
   "@setupWaitingCode": {

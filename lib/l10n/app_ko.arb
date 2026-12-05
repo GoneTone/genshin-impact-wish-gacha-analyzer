@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "무선 디버깅은 Wi‑Fi에서만 작동합니다. Wi‑Fi에 연결한 후 돌아오면 자동으로 계속됩니다. URL을 직접 입력할 수도 있습니다.",
+  "logUnavailableNoWifi": "무선 디버깅은 Wi‑Fi에서만 작동합니다. Wi‑Fi에 연결하면 자동으로 계속됩니다. 기원 히스토리 URL을 직접 입력할 수도 있습니다.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "삼성 기기: “무선 디버깅” 스위치가 회색이고 눌러도 반응이 없다면 “설정” → “보안 및 개인정보 보호” → “보안 위험 자동 차단”으로 이동해 끄세요.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "무선 디버깅은 Wi‑Fi에서만 작동합니다. 먼저 Wi‑Fi에 연결한 후 “무선 디버깅 열기”를 탭하세요.",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "알림에 페어링 코드를 입력하기를 기다리는 중...\n무선 디버깅의 페어링 화면이 열려 있는 동안 입력하세요.",
   "@setupWaitingCode": {

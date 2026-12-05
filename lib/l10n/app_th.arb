@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ใช้ได้เฉพาะบน Wi‑Fi เชื่อมต่อ Wi‑Fi แล้วกลับมา แอปจะดำเนินการต่อโดยอัตโนมัติ หรือจะป้อน URL ด้วยตนเองก็ได้",
+  "logUnavailableNoWifi": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ใช้ได้เฉพาะบน Wi‑Fi เมื่อเชื่อมต่อ Wi‑Fi แล้ว แอปจะดำเนินการต่อโดยอัตโนมัติ หรือจะป้อน URL ประวัติการอธิษฐานด้วยตนเองก็ได้",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "อุปกรณ์ Samsung: หากสวิตช์ “การแก้ไขข้อบกพร่องผ่าน Wi‑Fi” เป็นสีเทาและกดแล้วไม่ตอบสนอง ให้ไปที่ “การตั้งค่า” → “ความปลอดภัยและความเป็นส่วนตัว” → “ตัวบล็อกอัตโนมัติ” แล้วปิด",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ใช้ได้เฉพาะบน Wi‑Fi เชื่อมต่อ Wi‑Fi ก่อน แล้วแตะ “เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi”",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "กำลังรอให้คุณป้อนรหัสจับคู่ในการแจ้งเตือน...\nป้อนรหัสขณะที่หน้าจับคู่ในการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ยังเปิดอยู่",
   "@setupWaitingCode": {

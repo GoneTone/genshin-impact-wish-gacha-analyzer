@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "A depuração por Wi‑Fi só funciona conectada a uma rede Wi‑Fi. Conecte-se ao Wi‑Fi e volte; o app continua automaticamente. Você também pode inserir o URL manualmente.",
+  "logUnavailableNoWifi": "A depuração por Wi‑Fi só funciona conectada a uma rede Wi‑Fi. Assim que você se conectar ao Wi‑Fi, o app continua automaticamente. Você também pode inserir manualmente o URL do Histórico de Orações.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Dispositivos Samsung: se a chave \"Depuração por Wi‑Fi\" estiver cinza e não responder, acesse \"Configurações\" → \"Segurança e privacidade\" → \"Bloqueador automático\" e desative-o.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "A depuração por Wi‑Fi só funciona conectada a uma rede Wi‑Fi. Conecte-se ao Wi‑Fi primeiro e depois toque em \"Abrir Depuração por Wi‑Fi\".",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Aguardando você digitar o código de pareamento na notificação...\nDigite enquanto a tela de pareamento da Depuração por Wi‑Fi ainda estiver aberta.",
   "@setupWaitingCode": {

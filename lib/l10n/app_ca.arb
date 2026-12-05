@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "La depuració sense fil només funciona amb Wi‑Fi. Connecta't a una xarxa Wi‑Fi i torna; l'aplicació continuarà automàticament. També pots introduir l'URL manualment.",
+  "logUnavailableNoWifi": "La depuració sense fil només funciona amb Wi‑Fi. Quan et connectis a una xarxa Wi‑Fi, l'aplicació continuarà automàticament. També pots introduir manualment l'URL de Wish History.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Dispositius Samsung: si l'interruptor de «Depuració sense fil» és gris i no respon, ves a «Ajustos» → «Seguretat i privadesa» → «Bloquejador automàtic» i desactiva'l.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "La depuració sense fil només funciona amb Wi‑Fi. Connecta't primer a una xarxa Wi‑Fi i després toca «Obre Depuració sense fil».",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "S'està esperant que introdueixis el codi de vinculació a la notificació...\nIntrodueix-lo mentre la pantalla de vinculació de Depuració sense fil encara estigui oberta.",
   "@setupWaitingCode": {

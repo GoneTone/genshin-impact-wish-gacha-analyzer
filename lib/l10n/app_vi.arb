@@ -1312,7 +1312,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "Gỡ lỗi qua Wi‑Fi chỉ hoạt động khi kết nối Wi‑Fi. Hãy kết nối Wi‑Fi rồi quay lại, ứng dụng sẽ tự động tiếp tục. Bạn cũng có thể nhập URL thủ công.",
+  "logUnavailableNoWifi": "Gỡ lỗi qua Wi‑Fi chỉ hoạt động khi kết nối Wi‑Fi. Khi bạn kết nối Wi‑Fi, ứng dụng sẽ tự động tiếp tục. Bạn cũng có thể nhập URL Lịch Sử Cầu Nguyện thủ công.",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
@@ -1471,6 +1471,10 @@
   "setupSamsungAutoBlockerHint": "Thiết bị Samsung: nếu công tắc “Gỡ lỗi qua Wi‑Fi” bị xám và nhấn không phản hồi, hãy vào “Cài đặt” → “Bảo mật và riêng tư” → “Tự động chặn” và tắt tính năng này.",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Gỡ lỗi qua Wi‑Fi chỉ hoạt động khi kết nối Wi‑Fi. Hãy kết nối Wi‑Fi trước, rồi nhấn “Mở Gỡ lỗi qua Wi‑Fi”.",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "Đang chờ bạn nhập mã ghép nối trong thông báo...\nHãy nhập khi màn hình ghép nối trong Gỡ lỗi qua Wi‑Fi vẫn đang mở.",
   "@setupWaitingCode": {

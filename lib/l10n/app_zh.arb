@@ -980,7 +980,7 @@
   "@progressLogUnavailableTitle": {"description": "Android waiting dialog title when the URL cannot be read automatically"},
   "logUnavailableNotPaired": "尚未設定讀取遊戲 log 的方式。設定一次之後，每次更新都會自動讀取。",
   "@logUnavailableNotPaired": {"description": "Reason shown when wireless debugging has not been paired yet"},
-  "logUnavailableNoWifi": "無線偵錯只能在連上 Wi‑Fi 時使用。連上 Wi‑Fi 後回到本 App 就會自動繼續，也可以改用手動輸入網址。",
+  "logUnavailableNoWifi": "無線偵錯只能在連上 Wi‑Fi 時使用。連上 Wi‑Fi 後就會自動繼續，也可以改用手動輸入記錄網址。",
   "@logUnavailableNoWifi": {"description": "Reason shown when the device is not on Wi-Fi"},
   "logRootDeniedHint": "偵測到 root，但本 App 沒有取得 root 授權。如果要用 root 讀取，請到 root 工具（例如 Magisk 的「超級使用者」）允許本 App，回到本 App 就會自動重試。",
   "@logRootDeniedHint": {"description": "Hint shown when the device is rooted but root access was not granted"},
@@ -1111,6 +1111,10 @@
   "setupSamsungAutoBlockerHint": "三星裝置：如果「無線偵錯」的開關是灰色、按了沒反應，請到「設定」→「安全性與隱私權」→「自動封鎖程式」把它關閉。",
   "@setupSamsungAutoBlockerHint": {
     "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "無線偵錯只能在連上 Wi‑Fi 時使用。請先連上 Wi‑Fi，再按「前往無線偵錯」。",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
   },
   "setupWaitingCode": "等待你在通知輸入配對碼...\n配對碼要在「無線偵錯」的配對畫面開著時輸入。",
   "@setupWaitingCode": {
