@@ -1324,7 +1324,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "Δεν ήταν δυνατή η σύνδεση στον ασύρματο εντοπισμό σφαλμάτων. Η σύζευξη ίσως έχει λήξει. Κάντε ξανά σύζευξη.",
+  "logUnavailableAdbFailed": "Δεν ήταν δυνατή η σύνδεση στον ασύρματο εντοπισμό σφαλμάτων. Η σύζευξη ίσως έχει λήξει. Κάντε ξανά σύζευξη. Αν εξακολουθεί να μη λειτουργεί, η συσκευή ίσως δεν υποστηρίζει την αυτόματη ανάγνωση. Εισαγάγετε τη διεύθυνση URL χειροκίνητα.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },

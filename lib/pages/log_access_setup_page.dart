@@ -264,7 +264,13 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
       ),
       const SizedBox(height: AppSpacing.l),
       FilledButton(onPressed: ctl.retryGrant, child: Text(l.setupRetry)),
-      TextButton(onPressed: _useManual, child: Text(l.setupUseManual)),
+      TextButton(
+        onPressed: () {
+          unawaited(ctl.abandonPairing());
+          _useManual();
+        },
+        child: Text(l.setupUseManual),
+      ),
     ];
   }
 

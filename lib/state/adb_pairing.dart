@@ -245,7 +245,19 @@ class AdbPairingController extends Notifier<AdbPairingState> {
   /// 連不上或授權失敗後，玩家處理完再試一次。
   Future<void> retryGrant() async {
     _go(PairingPhase.pairing);
-    await _grant();
+    await _grant(retry: true);
+  }
+
+  /// 連不上後玩家改用手動輸入：刪掉配對金鑰，之後更新就不會每次打開無線偵錯空等再失敗。
+  ///
+  /// 裝置「已配對的裝置」清單裡的舊紀錄留著，連不上也收不回。刪除失敗只記 log。
+  Future<void> abandonPairing() async {
+    try {
+      await _ops.keyStore.delete();
+      _log.info('connect failed, switched to manual entry: adb key removed');
+    } catch (e, st) {
+      _log.warning('adb key removal failed', e, st);
+    }
   }
 
   /// 玩家略過授權：之後每次更新手動開啟無線偵錯。
@@ -255,7 +267,9 @@ class AdbPairingController extends Notifier<AdbPairingState> {
   }
 
   /// 連上無線偵錯並授權自己 `WRITE_SECURE_SETTINGS`，依結果進入完成、連不上或授權失敗。
-  Future<void> _grant() async {
+  ///
+  /// [retry] 時玩家可能剛把無線偵錯關掉再打開，NSD 會先回報舊連接埠，所以連不上時等新的連接埠再試。
+  Future<void> _grant({bool retry = false}) async {
     final platform = _platform;
     if (await platform.hasWriteSecureSettings()) {
       _go(PairingPhase.done);
@@ -264,13 +278,14 @@ class AdbPairingController extends Notifier<AdbPairingState> {
     final client = AdbShellClient(connect: _ops.connect);
     var connected = false;
     try {
-      final ports = await _resolver.discoverConnectPorts();
-      connected = await client.connectAny(ports);
+      connected = retry
+          ? await _resolver.connectWithRetry(client)
+          : await client.connectAny(await _resolver.discoverConnectPorts());
       if (connected) {
         final out = await client.exec(grantWriteSecureSettingsCommand);
         _log.info('grant command output="${pmOutputForLog(out)}"');
       } else {
-        _log.warning('grant: could not connect ports=${ports.length}');
+        _log.warning('grant: could not connect retry=$retry');
       }
     } on AdbShellException catch (e) {
       _log.warning('grant command failed: ${e.message}');

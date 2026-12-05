@@ -1324,7 +1324,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "Couldn't connect to wireless debugging. The pairing may have expired; please pair again.",
+  "logUnavailableAdbFailed": "Couldn't connect to wireless debugging. The pairing may have expired; please pair again. If it still doesn't work, this device may not support automatic reading. Enter the URL manually instead.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },

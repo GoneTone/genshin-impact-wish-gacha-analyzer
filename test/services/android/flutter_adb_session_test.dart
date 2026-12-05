@@ -153,6 +153,7 @@ void main() {
     Future<AdbSession?> connect({
       List<String> wifi = const ['192.168.8.200'],
       bool wifiThrows = false,
+      bool Function()? isAborted,
       Map<String, TcpProbeResult> probes = const {},
       Map<String, Object?> handshakes = const {},
     }) => connectViaHosts(
@@ -171,6 +172,7 @@ void main() {
         if (result is Exception) throw result;
         return result as AdbSession?;
       },
+      isAborted: isAborted ?? () => false,
     );
 
     test('tries loopback first and stops when it connects', () async {
@@ -223,6 +225,24 @@ void main() {
       );
       expect(result, same(session));
       expect(handshaken, ['127.0.0.1', '192.168.8.200']);
+      final failures = records
+          .map((r) => r.message)
+          .where((m) => m.contains('via=loopback') && m.contains('handshake'));
+      expect(failures, ['adb handshake error via=loopback port=5555']);
+    });
+
+    test('stops before the next host once aborted', () async {
+      var aborted = false;
+      final result = await connect(
+        probes: {'127.0.0.1': (result: TcpProbe.refused, errno: 111)},
+        isAborted: () {
+          final now = aborted;
+          aborted = true;
+          return now;
+        },
+      );
+      expect(result, isNull);
+      expect(probed, ['127.0.0.1']);
     });
 
     test('tries every wifi address in order', () async {
@@ -266,7 +286,35 @@ void main() {
     expect(picked, ['192.168.8.200', '192.168.43.1']);
   });
 
+  group('handshakeWith', () {
+    test('disconnects and returns null when the handshake fails', () async {
+      final connection = _HandshakeConnection(() async => false);
+      expect(await handshakeWith(connection), isNull);
+      expect(connection.disconnected, isTrue);
+    });
+
+    test('disconnects and rethrows when the handshake throws', () async {
+      final connection = _HandshakeConnection(
+        () async => throw const SocketException('Connection reset'),
+      );
+      await expectLater(
+        handshakeWith(connection),
+        throwsA(isA<SocketException>()),
+      );
+      expect(connection.disconnected, isTrue);
+    });
+  });
+
   group('probeTcp', () {
+    test('reports timeout when connecting times out', () async {
+      final result = await IOOverrides.runZoned(
+        () => probeTcp('127.0.0.1', 5555),
+        socketConnect: (host, port, {sourceAddress, sourcePort = 0, timeout}) =>
+            throw const SocketException('Connection timed out'),
+      );
+      expect(result, (result: TcpProbe.timeout, errno: null));
+    });
+
     test('reports ok when something listens', () async {
       final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(server.close);
@@ -289,6 +337,27 @@ void main() {
       );
     });
   });
+}
+
+/// 握手結果由 [_connect] 決定、記錄有沒有中斷的連線替身。
+class _HandshakeConnection implements AdbConnection {
+  /// 建立替身。
+  _HandshakeConnection(this._connect);
+
+  /// 握手的結果。
+  final Future<bool> Function() _connect;
+
+  /// 是否呼叫過中斷連線。
+  bool disconnected = false;
+
+  @override
+  Future<bool> connect() => _connect();
+
+  @override
+  Future<bool> disconnect() async => disconnected = true;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// 不做任何事的連線替身。

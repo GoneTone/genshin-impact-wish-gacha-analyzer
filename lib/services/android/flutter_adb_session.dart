@@ -113,21 +113,14 @@ List<String> pickWifiIpv4(Iterable<NetworkInterface> interfaces) => [
           address.address,
 ];
 
-/// 列出裝置的 Wi‑Fi IPv4 位址；列舉失敗時回空清單（只試 loopback）。
-Future<List<String>> wifiIpv4Addresses() async {
-  try {
-    return pickWifiIpv4(
-      await NetworkInterface.list(type: InternetAddressType.IPv4),
-    );
-  } catch (e, st) {
-    _log.info('list network interfaces failed', e, st);
-    return const [];
-  }
-}
+/// 列出裝置的 Wi‑Fi IPv4 位址；列舉失敗的例外交給 [connectViaHosts] 處理（只試 loopback）。
+Future<List<String>> wifiIpv4Addresses() async =>
+    pickWifiIpv4(await NetworkInterface.list(type: InternetAddressType.IPv4));
 
 /// 依序用 loopback 與 [wifiHosts] 的位址連 [port]：先 [probe] 試連，通了才 [handshake]。
 ///
 /// 試連或握手失敗（含例外、逾時）都換下一個位址；第一個連上的 session 直接回傳，全失敗回 null。
+/// [isAborted] 為 true 後不再試下一個位址。
 /// 部分裝置（例如 Honor MagicOS）的系統疑似擋掉 App 從 loopback 連 adb，但 Wi‑Fi IP 可以。
 @visibleForTesting
 Future<AdbSession?> connectViaHosts(
@@ -135,6 +128,7 @@ Future<AdbSession?> connectViaHosts(
   required Future<List<String>> Function() wifiHosts,
   required Future<TcpProbeResult> Function(String host, int port) probe,
   required Future<AdbSession?> Function(String host, int port) handshake,
+  bool Function() isAborted = _never,
 }) async {
   List<String> wifi;
   try {
@@ -146,6 +140,10 @@ Future<AdbSession?> connectViaHosts(
   _log.info('adb connect candidates port=$port wifi=${wifi.length}');
   for (final host in [_loopback, ...wifi]) {
     final via = host == _loopback ? 'loopback' : 'wifi';
+    if (isAborted()) {
+      _log.info('adb connect aborted before via=$via port=$port');
+      return null;
+    }
     final tcp = await probe(host, port);
     final errno = tcp.errno == null ? '' : ' errno=${tcp.errno}';
     _log.info(
@@ -157,6 +155,7 @@ Future<AdbSession?> connectViaHosts(
       session = await handshake(host, port);
     } catch (e, st) {
       _log.info('adb handshake error via=$via port=$port', e, st);
+      continue;
     }
     if (session == null) {
       _log.info('adb handshake failed via=$via port=$port');
@@ -167,6 +166,9 @@ Future<AdbSession?> connectViaHosts(
   }
   return null;
 }
+
+/// [connectViaHosts] 預設的取消檢查：永不取消。
+bool _never() => false;
 
 /// 以 `flutter_adb` 實作的 [AdbSession]。
 class FlutterAdbSession implements AdbSession {
@@ -220,21 +222,30 @@ Future<void> _disconnect(AdbConnection connection) async {
 }
 
 /// 用 [crypto] 連到本機 [port] 的無線偵錯（先 loopback、再 Wi‑Fi IP）；連不上時回 null。
-Future<AdbSession?> connectFlutterAdb(AdbCrypto crypto, int port) =>
-    guardAdbZone(
-      () => connectViaHosts(
-        port,
-        wifiHosts: wifiIpv4Addresses,
-        probe: probeTcp,
-        handshake: (host, port) => _handshake(crypto, host, port),
-      ),
-    );
+///
+/// [isAborted] 為 true 後不再試下一個位址。
+Future<AdbSession?> connectFlutterAdb(
+  AdbCrypto crypto,
+  int port, {
+  bool Function() isAborted = _never,
+}) => guardAdbZone(
+  () => connectViaHosts(
+    port,
+    wifiHosts: wifiIpv4Addresses,
+    probe: probeTcp,
+    handshake: (host, port) => handshakeWith(AdbConnection(host, port, crypto)),
+    isAborted: isAborted,
+  ),
+);
 
-/// 用 `flutter_adb` 連 [host]:[port] 並完成 TLS／認證握手；握手失敗回 null，逾時照常丟出。
-Future<AdbSession?> _handshake(AdbCrypto crypto, String host, int port) async {
-  final connection = AdbConnection(host, port, crypto);
+/// 讓 [connection] 完成 TLS／認證握手；握手失敗回 null，逾時照常丟出，兩者都會先中斷連線。
+@visibleForTesting
+Future<AdbSession?> handshakeWith(
+  AdbConnection connection, {
+  Duration timeout = _connectTimeout,
+}) async {
   try {
-    if (await connection.connect().timeout(_connectTimeout)) {
+    if (await connection.connect().timeout(timeout)) {
       return FlutterAdbSession(connection);
     }
   } catch (_) {

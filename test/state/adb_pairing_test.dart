@@ -63,7 +63,11 @@ class _Platform extends LogAccessPlatform {
   }
 
   @override
-  Future<List<int>> discoverAdbConnectPorts() async => [5555];
+  Future<List<int>> discoverAdbConnectPorts() async =>
+      portRounds.isEmpty ? [5555] : portRounds.removeAt(0);
+
+  /// 依序回報的連接埠清單；用完後一律回報 5555。
+  final portRounds = <List<int>>[];
   @override
   void setPairingCodeHandler(
     Future<({bool ok, String message})> Function(int port, String code)? h,
@@ -72,13 +76,16 @@ class _Platform extends LogAccessPlatform {
 
 /// 配對與連線結果可設定的替身；執行 pm grant 時依 [grantWorks] 打開權限。
 class _Ops extends AdbPairingOps {
-  _Ops(this.platform) : super(AdbKeyStore());
+  _Ops(this.platform) : super(_Keys());
 
   final _Platform platform;
   bool pairOk = true;
   bool grantWorks = true;
   bool reachable = true;
   bool pairThrows = false;
+
+  /// 只有這個連接埠連得上；null 時不限。
+  int? onlyPort;
 
   /// `pm grant` 回傳的輸出。
   String grantOutput = '';
@@ -94,7 +101,9 @@ class _Ops extends AdbPairingOps {
 
   @override
   Future<AdbSession?> connect(int port) async =>
-      reachable ? _Session(this) : null;
+      reachable && (onlyPort == null || port == onlyPort)
+      ? _Session(this)
+      : null;
 }
 
 /// 回應 id 與 pm grant 的連線替身。
@@ -148,8 +157,9 @@ void main() {
             platform: platform,
             root: RootShell(),
             keyStore: AdbKeyStore(),
-            makeConnector: () async => ops.connect,
+            makeConnector: (_) async => ops.connect,
             discoverRetryDelay: Duration.zero,
+            connectRetryDelay: Duration.zero,
           ),
         ),
       ],
@@ -359,8 +369,30 @@ void main() {
     expect(phase(), PairingPhase.connectFailed);
     expect(
       records.map((r) => r.message),
-      contains(startsWith('grant: could not connect ports=')),
+      contains('grant: could not connect retry=false'),
     );
+  });
+
+  test('retry waits for the fresh port after a toggle', () async {
+    // 玩家關掉再打開無線偵錯後馬上重試：NSD 先回報舊的 5555，下一輪才是新的 6666。
+    ops.reachable = false;
+    await ctl().startSetup();
+    await ctl().openWirelessDebugging();
+    await platform.handler!(1, '111111');
+    ops
+      ..reachable = true
+      ..onlyPort = 6666;
+    platform.portRounds.addAll([
+      [5555],
+      [6666],
+    ]);
+    await ctl().retryGrant();
+    expect(phase(), PairingPhase.done);
+  });
+
+  test('abandonPairing removes the pairing key', () async {
+    await ctl().abandonPairing();
+    expect(await ops.keyStore.hasKey(), isFalse);
   });
 
   test('refresh keeps connectFailed', () async {

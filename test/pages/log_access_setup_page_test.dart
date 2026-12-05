@@ -33,6 +33,8 @@ class _Ctl extends AdbPairingController {
   @override
   Future<void> retryGrant() async => calls.add('retryGrant');
   @override
+  Future<void> abandonPairing() async => calls.add('abandonPairing');
+  @override
   void skipGrant() => state = state.copyWith(phase: PairingPhase.doneManual);
 
   /// 測試直接切換階段。
@@ -295,6 +297,7 @@ void main() {
       await tester.tap(find.text(l.setupRetry));
       expect(ctl.calls, contains('retryGrant'));
       await tester.tap(find.text(l.setupUseManual));
+      expect(ctl.calls, contains('abandonPairing'));
       await tester.pumpAndSettle();
       expect(find.byType(LogAccessSetupPage), findsNothing);
       expect(find.text(l.manualUrlTitle), findsOneWidget);

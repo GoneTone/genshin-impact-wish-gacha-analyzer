@@ -143,7 +143,7 @@ void main() {
     platform: platform,
     root: root,
     keyStore: keys,
-    makeConnector: () async => (port) async {
+    makeConnector: (_) async => (port) async {
       attemptedPorts.add(port);
       return connectable && !refusedPorts.contains(port) ? session : null;
     },

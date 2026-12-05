@@ -988,7 +988,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "連不上無線偵錯。可能是配對已失效，請重新配對。",
+  "logUnavailableAdbFailed": "連不上無線偵錯。可能是配對已失效，請重新配對。如果還是不行，這台裝置可能無法自動讀取，請改用手動輸入網址。",
   "@logUnavailableAdbFailed": {"description": "Reason shown when connecting to wireless debugging failed"},
   "logUnavailableWirelessOff": "你的裝置不允許本 App 自動開啟無線偵錯。請在無線偵錯頁打開開關，再回到本 App，就會自動繼續。",
   "@logUnavailableWirelessOff": {"description": "Reason shown when the app cannot turn on wireless debugging itself"},
