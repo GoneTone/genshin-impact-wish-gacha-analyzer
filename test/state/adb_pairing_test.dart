@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
@@ -212,6 +213,27 @@ void main() {
     expect(phase(), PairingPhase.ready);
     expect(c.read(adbPairingProvider).noWifi, isFalse);
   });
+
+  test(
+    'wifi connecting while the page stays open unblocks without a resume',
+    () {
+      // 從通知欄開 Wi‑Fi 時，收起通知欄（回到前景）那一刻通常還沒連上，要在頁面上持續偵測。
+      fakeAsync((async) {
+        platform.wifi = false;
+        ctl().startSetup();
+        async.flushMicrotasks();
+        expect(c.read(adbPairingProvider).noWifi, isTrue);
+
+        async.elapse(const Duration(seconds: 3));
+        expect(c.read(adbPairingProvider).noWifi, isTrue);
+
+        platform.wifi = true;
+        async.elapse(const Duration(seconds: 1));
+        expect(c.read(adbPairingProvider).noWifi, isFalse);
+        expect(phase(), PairingPhase.ready);
+      });
+    },
+  );
 
   test('losing wifi while waiting for the code stops the service', () async {
     await ctl().startSetup();

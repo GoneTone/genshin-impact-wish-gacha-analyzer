@@ -95,6 +95,11 @@ class AdbPairingController extends Notifier<AdbPairingState> {
   /// 是否已檢查過一次開發人員選項（之後再偵測不到才顯示總開關的提示）。
   bool _devOptionsChecked = false;
 
+  /// 沒連 Wi‑Fi 時定期檢查的計時器；連上後觸發 [refresh]。
+  ///
+  /// 從通知欄開 Wi‑Fi 時，收起通知欄（回到前景）那一刻通常還沒連上，只靠回到前景會漏掉。
+  Timer? _wifiPoll;
+
   /// 切換階段；玩家已離開設定頁（provider 已回收）時忽略。
   void _go(PairingPhase phase) {
     if (ref.mounted) state = state.copyWith(phase: phase);
@@ -108,6 +113,7 @@ class AdbPairingController extends Notifier<AdbPairingState> {
     _resolver = ref.read(logAccessResolverProvider);
     platform.setPairingCodeHandler(handlePairingCode);
     ref.onDispose(() {
+      _wifiPoll?.cancel();
       platform.setPairingCodeHandler(null);
       unawaited(platform.stopPairingService());
     });
@@ -166,9 +172,12 @@ class AdbPairingController extends Notifier<AdbPairingState> {
       }
       if (ref.mounted) {
         state = state.copyWith(phase: PairingPhase.ready, noWifi: true);
+        _wifiPoll ??= Timer.periodic(wifiPollInterval, (_) => _pollWifi());
       }
       return;
     }
+    _wifiPoll?.cancel();
+    _wifiPoll = null;
     if (state.noWifi && ref.mounted) {
       _log.info('pairing unblocked: wifi connected');
       state = state.copyWith(noWifi: false);
@@ -181,6 +190,11 @@ class AdbPairingController extends Notifier<AdbPairingState> {
       return;
     }
     _go(PairingPhase.ready);
+  }
+
+  /// 連上 Wi‑Fi 就重新判斷階段（[refresh] 會停掉計時器）。
+  Future<void> _pollWifi() async {
+    if (await _platform.isWifiConnected()) await refresh();
   }
 
   /// 請求通知權限；被拒絕時記下來，畫面改為引導到 App 通知設定。

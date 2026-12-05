@@ -4,6 +4,9 @@ import 'package:logging/logging.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/services/android/genshin_game_package.dart';
 
+/// 沒連 Wi‑Fi 時多久檢查一次是否已連上（設定頁與更新等待畫面共用）。
+const wifiPollInterval = Duration(seconds: 1);
+
 /// Android 讀取系統記錄所需的系統功能（Kotlin `LogAccessChannel`）的 Dart 包裝。
 ///
 /// 所有方法遇到平台錯誤或非 Android（沒有 plugin）都記 warning 並回保守值，不往外丟。
