@@ -11,6 +11,9 @@ description: Use when drafting GitHub release notes or changelog content for thi
 - **bug fix 要寫成「修正了⋯的問題」**：不要寫成「這版起不會再⋯」，讀起來像原本就故意這樣設計。
 - **另外附上 Google Play 版更新內容**：見下方「Google Play 更新內容」。
 
+**使用者校稿過的偏好（2026-12-06，鳴潮 v1.11.0／原神 v1.9.0，兩邊同步）**：
+- **GitHub 版的 bullet 區最後也放一句幽默的話**：和 Google Play 版最後一條用同一句（例如抽卡運氣），emoji 只放在這一條，中英文都要有。
+
 ## 風格摘要
 
 **雙語輸出**：繁體中文在上、英文在下，內容對齊（同樣的 hero 段落數、同樣的 bullet 數、同樣的 emoji 位置）。兩個 H2 直接相鄰，**不加 `---` 水平線**。
@@ -49,6 +52,7 @@ description: Use when drafting GitHub release notes or changelog content for thi
    - 繁中過場：「除此之外，我們還做了：」
    - 英文過場："On top of that, we also did:"
    - 每條：`主題：細節（可加調皮註解）` / `Topic: detail (with a cheeky aside if it fits)`
+   - **最後一條固定放一句幽默的話**（和 Google Play 版最後一條同一句），emoji 只放在這一條
    - **中英文 bullet 條數與順序要一一對應**
 
 ## 取得素材
@@ -156,7 +160,7 @@ GitHub 版寫完後，**另外附上** Google Play 的繁中（zh-TW）與英文
 - **每個語言上限 500 字元**：寫完存成檔案，用 `node -e "console.log([...require('fs').readFileSync('<檔案>','utf8').trimEnd()].length)"` 實際算字數，回覆時附上。英文通常比繁中長很多，要以英文版為準來刪減。
 - **純文字**：Play 不支援 Markdown，條列用 `•`，不要用 `-`、粗體、標題。
 - **只挑 Android 使用者在意的**：Windows 專屬的項目不放。大約 5 條，Android 相關的修正優先。
-- **最後一條放一句幽默的話**（例如抽卡運氣），emoji 只放在這一條。
+- **最後一條放一句幽默的話**（例如抽卡運氣），emoji 只放在這一條；和 GitHub 版 bullet 區的最後一條用同一句。
 - **空一行後附 GitHub Release 網址**：繁中寫「完整更新內容：<網址>」，英文寫 "Full release notes: <URL>"。網址格式是 `https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/releases/tag/vX.Y.Z`，版本號還沒定案時要提醒使用者跟著改。Play 上的網址點不了，所以重點條目不能省，只放網址玩家會看不出改了什麼。
 - 中英條數、順序一一對應。
 
@@ -210,4 +214,5 @@ Full release notes: https://github.com/GoneTone/wuthering-waves-convene-gacha-an
 - [ ] 每個 PR 的描述都讀過了，不是只看 commit 標題？
 - [ ] 只影響單一平台的項目有標出平台？共用的沒有亂標？
 - [ ] bug fix 寫成「修正了⋯」，而不是像原本就這樣設計？
+- [ ] GitHub 版 bullet 區最後一條是幽默的話？和 Google Play 版最後一條是同一句？
 - [ ] 有附上 Google Play 繁中與英文版？各自不超過 500 字元（實際算過）？是純文字、最後有 GitHub Release 網址？
