@@ -1502,7 +1502,7 @@
   },
   "setupGrantHowBody": "1. Отворите опције за програмере\n2. Укључите прекидач за марку вашег уређаја:\n• Xiaomi: „USB отклањање грешака (безбедносна подешавања)“\n• OPPO / realme: „Онемогући надзор дозвола“\nНапомена: треба укључити прекидач наведен изнад, а не „USB отклањање грешака“.\n3. Уверите се да је бежично отклањање грешака укључено, па се вратите и додирните „Покушај поново“\n\nНе можете да пронађете прекидач? Додирните „Прескочи“ испод и сами укључујте бежично отклањање грешака при сваком ажурирању.",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "Отвори опције за програмере",
   "@setupOpenDeveloperOptions": {

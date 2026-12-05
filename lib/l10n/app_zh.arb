@@ -1142,7 +1142,7 @@
   },
   "setupGrantHowBody": "1. 到「開發人員選項」\n2. 依裝置品牌打開對應的開關：\n・小米：「USB 偵錯（安全性設定）」\n・OPPO／realme：「停用權限監控」\n注意：要開的不是「USB 偵錯」，是上面列出的開關。\n3. 確認無線偵錯是開著的，再回到本 App 按「重試」\n\n找不到上面的開關？請按下方的「略過」，之後每次更新時手動開啟無線偵錯即可。",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "前往開發人員選項",
   "@setupOpenDeveloperOptions": {

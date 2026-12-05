@@ -1502,7 +1502,7 @@
   },
   "setupGrantHowBody": "1. Open Ontwikkelaarsopties\n2. Zet de schakelaar voor het merk van je apparaat aan:\n• Xiaomi: \"USB-foutopsporing (beveiligingsinstellingen)\"\n• OPPO / realme: \"Rechtenbewaking uitschakelen\"\nLet op: zet de schakelaar hierboven aan, niet \"USB-foutopsporing\".\n3. Zorg dat draadloze foutopsporing aan staat, kom terug en tik op Opnieuw proberen\n\nKun je de schakelaar niet vinden? Tik hieronder op Overslaan en zet draadloze foutopsporing bij elke update zelf aan.",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "Ontwikkelaarsopties openen",
   "@setupOpenDeveloperOptions": {

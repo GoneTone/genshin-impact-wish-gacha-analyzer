@@ -1502,7 +1502,7 @@
   },
   "setupGrantHowBody": "1. Abra as Opções de programador\n2. Ative o interruptor correspondente à marca do seu dispositivo:\n• Xiaomi: \"Depuração USB (definições de segurança)\"\n• OPPO / realme: \"Desativar monitorização de permissões\"\nNota: deve ativar o interruptor indicado acima, não \"Depuração USB\".\n3. Certifique-se de que a depuração sem fios está ativada, volte e toque em Tentar novamente\n\nNão encontra o interruptor? Toque em Ignorar abaixo e ative a depuração sem fios manualmente em cada atualização.",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "Abrir Opções de programador",
   "@setupOpenDeveloperOptions": {

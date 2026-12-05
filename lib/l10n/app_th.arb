@@ -1500,9 +1500,9 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. เปิดตัวเลือกสำหรับนักพัฒนาแอป\n2. เปิดสวิตช์ตามยี่ห้ออุปกรณ์ของคุณ:\n• Xiaomi: “การแก้ไขข้อบกพร่อง USB (การตั้งค่าความปลอดภัย)”\n• OPPO / realme: “ปิดใช้งานการตรวจสอบสิทธิ์”\nหมายเหตุ: สวิตช์ที่ต้องเปิดคือสวิตช์ด้านบน ไม่ใช่ “การแก้ไขข้อบกพร่อง USB”\n3. ตรวจสอบว่าการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เปิดอยู่ แล้วกลับมาแตะลองอีกครั้ง\n\nหาสวิตช์ด้านบนไม่เจอใช่ไหม แตะข้ามด้านล่าง แล้วเปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เองทุกครั้งที่อัปเดต",
+  "setupGrantHowBody": "1. เปิดตัวเลือกสำหรับนักพัฒนาแอป\n2. เปิดสวิตช์ตามยี่ห้ออุปกรณ์ของคุณ:\n• Xiaomi: “การแก้ไขข้อบกพร่อง USB (การตั้งค่าความปลอดภัย)”\n• OPPO / realme: “ปิดใช้งานการตรวจสอบสิทธิ์”\nหมายเหตุ: สวิตช์ที่ต้องเปิดคือสวิตช์ด้านบน ไม่ใช่ “การแก้ไขข้อบกพร่อง USB”\n3. ตรวจสอบว่าการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เปิดอยู่ แล้วกลับมาแตะลองอีกครั้ง\n\nหากหาสวิตช์ด้านบนไม่เจอ ให้แตะ “ข้าม” ด้านล่าง แล้วเปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เองทุกครั้งที่อัปเดต",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "เปิดตัวเลือกสำหรับนักพัฒนาแอป",
   "@setupOpenDeveloperOptions": {

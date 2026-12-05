@@ -1502,7 +1502,7 @@
   },
   "setupGrantHowBody": "1. Mở Tùy chọn cho nhà phát triển\n2. Bật công tắc tương ứng với hãng thiết bị của bạn:\n• Xiaomi: “Gỡ lỗi USB (Cài đặt bảo mật)”\n• OPPO / realme: “Tắt giám sát quyền”\nLưu ý: cần bật công tắc nêu ở trên, không phải “Gỡ lỗi USB”.\n3. Đảm bảo gỡ lỗi qua Wi‑Fi đang bật, rồi quay lại và nhấn Thử lại\n\nKhông tìm thấy công tắc? Nhấn Bỏ qua bên dưới và tự bật gỡ lỗi qua Wi‑Fi mỗi lần cập nhật.",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "Mở Tùy chọn cho nhà phát triển",
   "@setupOpenDeveloperOptions": {
