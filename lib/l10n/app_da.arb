@@ -1500,9 +1500,9 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Åbn Indstillinger for udviklere\n2. Find kontakten for sikkerhed ved USB-fejlretning eller overvågning af tilladelser, og slå den til, fx:\n• Xiaomi: \"USB-fejlretning (sikkerhedsindstillinger)\"\n• OPPO / realme: \"Deaktiver overvågning af tilladelser\"\n3. Sørg for, at trådløs fejlretning er slået til, kom tilbage, og tryk på Prøv igen",
+  "setupGrantHowBody": "1. Åbn Indstillinger for udviklere\n2. Slå kontakten for dit enhedsmærke til:\n• Xiaomi: \"USB-fejlretning (sikkerhedsindstillinger)\"\n• OPPO / realme: \"Deaktiver overvågning af tilladelser\"\nBemærk: Det er kontakten ovenfor, der skal slås til, ikke \"USB-fejlretning\".\n3. Sørg for, at trådløs fejlretning er slået til, kom tilbage, og tryk på Prøv igen\n\nKan du ikke finde kontakten? Tryk på Spring over nedenfor, og slå selv trådløs fejlretning til ved hver opdatering.",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "Åbn Indstillinger for udviklere",
   "@setupOpenDeveloperOptions": {

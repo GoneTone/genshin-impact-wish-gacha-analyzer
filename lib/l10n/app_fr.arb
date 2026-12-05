@@ -1500,9 +1500,9 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Ouvrez les Options pour les développeurs\n2. Trouvez l'option liée à la sécurité du débogage USB ou à la surveillance des autorisations et activez-la, par exemple :\n• Xiaomi : « Débogage USB (paramètres de sécurité) »\n• OPPO / realme : « Désactiver la surveillance des autorisations »\n3. Vérifiez que le débogage sans fil est activé, puis revenez et appuyez sur Réessayer",
+  "setupGrantHowBody": "1. Ouvrez les Options pour les développeurs\n2. Activez l'option correspondant à la marque de votre appareil :\n• Xiaomi : « Débogage USB (paramètres de sécurité) »\n• OPPO / realme : « Désactiver la surveillance des autorisations »\nRemarque : activez l'option indiquée ci-dessus, pas « Débogage USB ».\n3. Vérifiez que le débogage sans fil est activé, puis revenez et appuyez sur Réessayer\n\nVous ne trouvez pas l'option ? Appuyez sur Ignorer ci-dessous et activez vous-même le débogage sans fil à chaque mise à jour.",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "Ouvrir les Options pour les développeurs",
   "@setupOpenDeveloperOptions": {

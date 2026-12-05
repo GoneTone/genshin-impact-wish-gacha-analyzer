@@ -1500,9 +1500,9 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Відкрийте «Параметри розробника»\n2. Знайдіть перемикач, пов’язаний із безпекою налагодження через USB або контролем дозволів, і ввімкніть його, наприклад:\n• Xiaomi: «Налагодження USB (налаштування безпеки)»\n• OPPO / realme: «Вимкнути моніторинг дозволів»\n3. Переконайтеся, що налагодження через Wi‑Fi увімкнено, потім поверніться й натисніть «Повторити»",
+  "setupGrantHowBody": "1. Відкрийте «Параметри розробника»\n2. Увімкніть перемикач для марки вашого пристрою:\n• Xiaomi: «Налагодження USB (налаштування безпеки)»\n• OPPO / realme: «Вимкнути моніторинг дозволів»\nУвага: потрібно ввімкнути перемикач зі списку вище, а не «Налагодження USB».\n3. Переконайтеся, що налагодження через Wi‑Fi ввімкнено, потім поверніться й натисніть «Повторити»\n\nНе знайшли перемикач? Натисніть «Пропустити» нижче й вмикайте налагодження через Wi‑Fi вручну під час кожного оновлення.",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "Відкрити «Параметри розробника»",
   "@setupOpenDeveloperOptions": {

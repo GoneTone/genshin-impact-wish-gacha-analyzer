@@ -1500,9 +1500,9 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Abra as Opções do desenvolvedor\n2. Encontre a chave relacionada à segurança da depuração USB ou ao monitoramento de permissões e ative-a, por exemplo:\n• Xiaomi: \"Depuração USB (configurações de segurança)\"\n• OPPO / realme: \"Desativar monitoramento de permissões\"\n3. Confira se a depuração por Wi‑Fi está ativada, volte e toque em Tentar de novo",
+  "setupGrantHowBody": "1. Abra as Opções do desenvolvedor\n2. Ative a chave correspondente à marca do seu dispositivo:\n• Xiaomi: \"Depuração USB (configurações de segurança)\"\n• OPPO / realme: \"Desativar monitoramento de permissões\"\nAtenção: ative a chave listada acima, não \"Depuração USB\".\n3. Confira se a depuração por Wi‑Fi está ativada, volte e toque em Tentar de novo\n\nNão encontrou a chave? Toque em Pular abaixo e ative a depuração por Wi‑Fi manualmente a cada atualização.",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "Abrir Opções do desenvolvedor",
   "@setupOpenDeveloperOptions": {

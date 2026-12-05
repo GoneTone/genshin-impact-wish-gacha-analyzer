@@ -1500,9 +1500,9 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. 「開発者向けオプション」を開く\n2. USB デバッグのセキュリティや権限の監視に関するスイッチをオンにする。例：\n・Xiaomi：「USB デバッグ（セキュリティ設定）」\n・OPPO／realme：「権限の監視を無効にする」\n3. ワイヤレス デバッグがオンであることを確認し、アプリに戻って「再試行」をタップ",
+  "setupGrantHowBody": "1. 「開発者向けオプション」を開く\n2. デバイスのメーカーに応じて、次のスイッチをオンにする：\n・Xiaomi：「USB デバッグ（セキュリティ設定）」\n・OPPO／realme：「権限の監視を無効にする」\n注意：オンにするのは「USB デバッグ」ではなく、上記のスイッチです。\n3. ワイヤレス デバッグがオンであることを確認し、アプリに戻って「再試行」をタップ\n\n上記のスイッチが見つからない場合は、下の「スキップ」をタップし、更新のたびに手動でワイヤレス デバッグをオンにしてください。",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "開発者向けオプションを開く",
   "@setupOpenDeveloperOptions": {

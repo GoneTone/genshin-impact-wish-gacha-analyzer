@@ -1500,9 +1500,9 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Deschideți Opțiuni dezvoltator\n2. Găsiți comutatorul legat de securitatea depanării prin USB sau de monitorizarea permisiunilor și porniți-l, de exemplu:\n• Xiaomi: „Depanare USB (Setări de securitate)”\n• OPPO / realme: „Dezactivează monitorizarea permisiunilor”\n3. Asigurați-vă că remedierea erorilor wireless este pornită, reveniți și atingeți „Reîncearcă”",
+  "setupGrantHowBody": "1. Deschideți Opțiuni dezvoltator\n2. Activați comutatorul corespunzător mărcii dispozitivului:\n• Xiaomi: „Remedierea erorilor prin USB (Setări de securitate)”\n• OPPO / realme: „Dezactivați monitorizarea permisiunilor”\nNotă: trebuie activat comutatorul de mai sus, nu „Remedierea erorilor prin USB”.\n3. Asigurați-vă că remedierea erorilor wireless este activată, apoi reveniți și atingeți Reîncearcă\n\nNu găsiți comutatorul? Atingeți Omite mai jos și activați singur remedierea erorilor wireless la fiecare actualizare.",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "Deschide Opțiuni dezvoltator",
   "@setupOpenDeveloperOptions": {
@@ -1512,7 +1512,7 @@
   "@setupRetry": {
     "description": "Button to retry granting the permission"
   },
-  "setupSkipGrant": "Omite (porniți singur remedierea erorilor wireless la fiecare actualizare)",
+  "setupSkipGrant": "Omite (activați singur remedierea erorilor wireless la fiecare actualizare)",
   "@setupSkipGrant": {
     "description": "Link to skip the grant and use manual toggle mode"
   },

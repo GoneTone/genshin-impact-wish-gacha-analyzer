@@ -1500,9 +1500,9 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Abre las Opciones para desarrolladores\n2. Busca el interruptor relacionado con la seguridad de la depuración USB o la supervisión de permisos y actívalo, por ejemplo:\n• Xiaomi: \"Depuración USB (ajustes de seguridad)\"\n• OPPO / realme: \"Desactivar supervisión de permisos\"\n3. Asegúrate de que la depuración inalámbrica esté activada, vuelve y toca Reintentar",
+  "setupGrantHowBody": "1. Abre las Opciones para desarrolladores\n2. Activa el interruptor correspondiente a la marca de tu dispositivo:\n• Xiaomi: \"Depuración USB (ajustes de seguridad)\"\n• OPPO / realme: \"Desactivar supervisión de permisos\"\nNota: debes activar el interruptor indicado arriba, no \"Depuración USB\".\n3. Asegúrate de que la depuración inalámbrica esté activada, vuelve y toca Reintentar\n\n¿No encuentras el interruptor? Toca Omitir abajo y activa tú la depuración inalámbrica en cada actualización.",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "Abrir Opciones para desarrolladores",
   "@setupOpenDeveloperOptions": {

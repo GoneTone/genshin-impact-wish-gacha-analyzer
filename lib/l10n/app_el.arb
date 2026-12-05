@@ -1500,9 +1500,9 @@
   "@setupGrantHowTitle": {
     "description": "Card title for how to enable the extra option"
   },
-  "setupGrantHowBody": "1. Ανοίξτε τις Επιλογές για προγραμματιστές\n2. Βρείτε τον διακόπτη που σχετίζεται με την ασφάλεια του εντοπισμού σφαλμάτων USB ή την παρακολούθηση αδειών και ενεργοποιήστε τον, για παράδειγμα:\n• Xiaomi: «Εντοπισμός σφαλμάτων USB (Ρυθμίσεις ασφαλείας)»\n• OPPO / realme: «Απενεργοποίηση παρακολούθησης αδειών»\n3. Βεβαιωθείτε ότι ο ασύρματος εντοπισμός σφαλμάτων είναι ενεργός, επιστρέψτε και πατήστε Επανάληψη",
+  "setupGrantHowBody": "1. Ανοίξτε τις Επιλογές για προγραμματιστές\n2. Ενεργοποιήστε τον διακόπτη για τη μάρκα της συσκευής σας:\n• Xiaomi: «Εντοπισμός σφαλμάτων USB (Ρυθμίσεις ασφαλείας)»\n• OPPO / realme: «Απενεργοποίηση παρακολούθησης αδειών»\nΣημείωση: ενεργοποιήστε τον διακόπτη που αναφέρεται παραπάνω, όχι τον διακόπτη «Εντοπισμός σφαλμάτων USB».\n3. Βεβαιωθείτε ότι ο ασύρματος εντοπισμός σφαλμάτων είναι ενεργός, επιστρέψτε και πατήστε Επανάληψη\n\nΔεν βρίσκετε τον διακόπτη; Πατήστε Παράλειψη παρακάτω και ενεργοποιείτε μόνοι σας τον ασύρματο εντοπισμό σφαλμάτων σε κάθε ενημέρωση.",
   "@setupGrantHowBody": {
-    "description": "Generic steps to enable the vendor-specific security option, with examples. Keep the line breaks."
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
   },
   "setupOpenDeveloperOptions": "Άνοιγμα επιλογών για προγραμματιστές",
   "@setupOpenDeveloperOptions": {
