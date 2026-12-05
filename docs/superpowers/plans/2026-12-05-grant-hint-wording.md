@@ -4,7 +4,7 @@
 
 **Goal:** 改寫 `setupGrantHowBody`，讓玩家不再把「USB 偵錯」當成要開的開關，並告訴找不到開關的玩家可以按「略過」。
 
-**Architecture:** 只改 ARB 字串值，不改 key、不改 Dart。原神與鳴潮兩個 repo 各改一次。
+**Architecture:** 只改 ARB 字串值，不改 key、不改 Dart。先在鳴潮 repo 翻好 31 個語系，再把同一份值逐字套到原神，並把原神 5 個語系的 `setupSkipGrant` 對齊鳴潮。
 
 **Tech Stack:** Flutter gen-l10n（ARB）。
 
@@ -12,11 +12,11 @@
 
 ## Global Constraints
 
-- 只改 `setupGrantHowBody` 的值；`@setupGrantHowBody` 的 description 不動。
+- 只改 `setupGrantHowBody` 的值（兩個 repo）與原神 af、cs、nl、pl、ro 的 `setupSkipGrant` 值；`@` description 不動。
 - 只改目前有這個 key 的 31 個 ARB，空殼語系不動。
 - 給玩家看的文字說「裝置」，不說「手機」。
-- 繁中、簡中、英文的值在兩個 repo 逐字一致，照下方定稿。
-- 其他語系從繁中翻：品牌選單名稱（小米、OPPO／realme 兩行引號內的文字）原封沿用**該 repo** 現有譯文；「略過」對應的詞要等於該語系 `setupSkipGrant` 按鈕的開頭；「重試」對應的詞沿用現有譯文第 3 步的寫法。
+- 兩個 repo 的 `setupGrantHowBody` 31 個語系逐字一致；繁中、簡中、英文照下方定稿。
+- 其他語系從繁中翻：品牌選單名稱（小米、OPPO／realme 兩行引號內的文字）原封沿用**鳴潮** 現有譯文；「略過」對應的詞要等於該語系 `setupSkipGrant` 按鈕的開頭；「重試」對應的詞沿用鳴潮現有譯文第 3 步的寫法。
 - 每個語系維持現有的條列符號（`・` 或 `•`）與引號風格；CJK 用全形標點。
 - 不要對 `.` 跑 `dart format`，只跑 `lib/ test/`。
 
@@ -47,14 +47,14 @@
 
 ---
 
-### Task 1: 原神 repo 改字串
+### Task 1: 鳴潮 repo 改字串（譯文來源）
 
 **Files:**
-- Modify: `lib/l10n/app_*.arb`（31 個含 `setupGrantHowBody` 的檔案）
+- Modify: `E:\IdeaProjects\wuthering-waves-convene-gacha-analyzer\lib\l10n\app_*.arb`（31 個含 `setupGrantHowBody` 的檔案）
 - Test: `test/pages/log_access_setup_page_test.dart`、`test/pages/phone_layout_pages_test.dart`（既有，不改）
 
 **Interfaces:**
-- Produces: 31 個語系的新譯文，Task 2 鳴潮版的繁中、簡中、英文照抄，其他語系只參考句型。
+- Produces: 31 個語系 `setupGrantHowBody` 的新值，Task 2 逐字照抄。
 
 - [ ] **Step 1:** 先改 `app_zh.arb`，再改 `app_zh_Hans.arb`、`app_en.arb`，值照「定稿字串」。
 - [ ] **Step 2:** 其餘 28 個語系依 Global Constraints 從繁中翻譯並替換值。只換值那一行，檔案其他內容、行尾（LF）、檔尾都不動。
@@ -70,7 +70,7 @@ Expected: `0`
 Run: `fvm flutter gen-l10n && fvm dart format lib/ test/ && fvm flutter analyze && fvm flutter test`
 Expected: gen-l10n 無錯；`No issues found!`；`All tests passed!`
 
-- [ ] **Step 5: 實機看一次**
+- [ ] **Step 5: 在模擬器看一次**
 
 在 Android 模擬器用 debug 版（實機要等使用者明講可以才用）進到授權失敗頁（可用設定頁「重試授權」進入），直向、橫向各截一張圖，確認文字完整、沒有溢出。
 
@@ -81,19 +81,29 @@ git add lib/l10n
 git commit -m "fix(l10n): clarify grant-failed hint so players stop enabling USB debugging"
 ```
 
-### Task 2: 鳴潮 repo 改字串
+### Task 2: 原神 repo 套用並對齊
 
 **Files:**
-- Modify: `E:\IdeaProjects\wuthering-waves-convene-gacha-analyzer\lib\l10n\app_*.arb`（31 個）
+- Modify: `E:\IdeaProjects\genshin_impact_wish_gacha_analyzer\lib\l10n\app_*.arb`（31 個）
 
 **Interfaces:**
-- Consumes: Task 1 的繁中、簡中、英文定稿（逐字相同）。
+- Consumes: Task 1 的 31 個語系 `setupGrantHowBody` 值（逐字相同）。
 
-- [ ] **Step 1:** `app_zh.arb`、`app_zh_Hans.arb`、`app_en.arb` 照定稿替換。
-- [ ] **Step 2:** 其餘 28 個語系以 Task 1 同語系譯文為底，但品牌選單名稱、「略過」、「重試」改用**鳴潮 repo 自己**的現有譯文（af、cs、nl、pl、ro、uk 兩邊譯法不同）。
-- [ ] **Step 3:** 同 Task 1 Step 3、Step 4，在鳴潮 repo 執行。
-- [ ] **Step 4:** 同 Task 1 Step 5，在鳴潮 App 實際看一次。
-- [ ] **Step 5:** Commit，訊息同 Task 1。
+- [ ] **Step 1:** 31 個語系的 `setupGrantHowBody` 值換成鳴潮 Task 1 的值。
+- [ ] **Step 2:** af、cs、nl、pl、ro 的 `setupSkipGrant` 值換成鳴潮同語系的值。
+- [ ] **Step 3: 驗證兩邊一致**
+
+Run（在 `E:\IdeaProjects`）：
+`for k in setupGrantHowBody setupSkipGrant; do diff <(cd genshin_impact_wish_gacha_analyzer; for f in lib/l10n/*.arb; do grep "\"$k\"" $f; done) <(cd wuthering-waves-convene-gacha-analyzer; for f in lib/l10n/*.arb; do grep "\"$k\"" $f; done) && echo "$k SAME"; done`
+Expected: `setupGrantHowBody SAME` 與 `setupSkipGrant SAME`
+
+- [ ] **Step 4:** 同 Task 1 Step 4、Step 5，在原神 repo 執行。
+- [ ] **Step 5: Commit**
+
+```
+git add lib/l10n
+git commit -m "fix(l10n): clarify grant-failed hint and align skip label with the sister app"
+```
 
 ### 收尾（不在執行範圍，由使用者決定時機）
 
