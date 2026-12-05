@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Paired, but can't connect to wireless debugging",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "This app is paired with your device but can't connect to wireless debugging. Some devices' systems block apps from connecting to wireless debugging on the device itself.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Things to try",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. On the Wireless debugging page, turn it off and on again\n2. Come back to this app and tap Retry\n\nIf it still doesn't work, this device may not support automatic reading. Enter the URL manually instead.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Paired, one more step",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

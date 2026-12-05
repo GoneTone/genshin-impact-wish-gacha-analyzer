@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Párosítva, de nem sikerül csatlakozni a vezeték nélküli hibakereséshez",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Az alkalmazás párosítva van az eszközzel, de nem tud csatlakozni a vezeték nélküli hibakereséshez. Egyes eszközökön a rendszer nem engedi, hogy az alkalmazások magáról az eszközről csatlakozzanak a vezeték nélküli hibakereséshez.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Amit kipróbálhat",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. A Vezeték nélküli hibakeresés oldalon kapcsolja ki, majd újra be\n2. Térjen vissza az alkalmazásba, és koppintson az Újra gombra\n\nHa továbbra sem működik, előfordulhat, hogy az eszköz nem támogatja az automatikus beolvasást. Adja meg inkább kézzel az URL-t.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Párosítva, még egy lépés",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

@@ -287,6 +287,7 @@ void main() {
     for (final phase in [
       PairingPhase.disclosure,
       PairingPhase.ready,
+      PairingPhase.connectFailed,
       PairingPhase.grantFailed,
     ]) {
       testWidgets('log access setup page fits a phone ($name, ${phase.name})', (

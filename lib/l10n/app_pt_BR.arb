@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Pareado, mas não foi possível conectar à depuração por Wi‑Fi",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Este app está pareado com o seu dispositivo, mas não consegue se conectar à depuração por Wi‑Fi. Em alguns dispositivos, o sistema impede que apps se conectem à depuração por Wi‑Fi no próprio dispositivo.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "O que você pode tentar",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Na página Depuração por Wi‑Fi, desative e ative novamente\n2. Volte ao app e toque em Tentar de novo\n\nSe ainda não funcionar, este dispositivo pode não ser compatível com a leitura automática. Insira o URL manualmente.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Pareado, falta só mais um passo",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

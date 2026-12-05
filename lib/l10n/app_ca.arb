@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Vinculat, però no es pot connectar a la depuració sense fil",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Aquesta aplicació està vinculada amb el dispositiu, però no es pot connectar a la depuració sense fil. En alguns dispositius, el sistema impedeix que les aplicacions es connectin a la depuració sense fil des del mateix dispositiu.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Què pots provar",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. A la pàgina Depuració sense fil, desactiva-la i torna-la a activar\n2. Torna a l'aplicació i toca Torna-ho a provar\n\nSi continua sense funcionar, és possible que aquest dispositiu no admeti la lectura automàtica. Introdueix l'URL manualment.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Vinculat; falta un pas",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Saamgebind, maar kan nie aan draadlose ontfouting koppel nie",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Hierdie app is met jou toestel saamgebind, maar kan nie aan draadlose ontfouting koppel nie. Op sommige toestelle keer die stelsel dat apps op die toestel self aan draadlose ontfouting koppel.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Probeer dit",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Skakel Draadlose ontfouting op die bladsy af en weer aan\n2. Kom terug na die app en tik op Probeer weer\n\nAs dit steeds nie werk nie, ondersteun hierdie toestel dalk nie outomatiese lees nie. Voer die URL eerder handmatig in.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Saamgebind, nog een stap",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

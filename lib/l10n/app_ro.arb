@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Asociat, dar nu se poate conecta la remedierea erorilor wireless",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Aplicația este asociată cu dispozitivul, dar nu se poate conecta la remedierea erorilor wireless. Pe unele dispozitive, sistemul împiedică aplicațiile să se conecteze la remedierea erorilor wireless de pe dispozitivul însuși.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Ce puteți încerca",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Pe pagina Remedierea erorilor wireless, dezactivați-o și activați-o din nou\n2. Reveniți în aplicație și atingeți Reîncearcă\n\nDacă tot nu funcționează, este posibil ca acest dispozitiv să nu accepte citirea automată. Introduceți manual URL-ul.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Asociat, mai e un pas",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

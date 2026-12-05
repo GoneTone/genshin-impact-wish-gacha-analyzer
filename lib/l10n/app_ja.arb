@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "ペア設定は成功、でもワイヤレス デバッグに接続できません",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "アプリはデバイスとペア設定済みですが、ワイヤレス デバッグに接続できません。一部のデバイスでは、システムがデバイス内のアプリからワイヤレス デバッグへの接続を制限しています。",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "試せること",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. 「ワイヤレス デバッグ」画面でスイッチをオフにしてから再びオンにする\n2. アプリに戻って「再試行」をタップ\n\nそれでも接続できない場合、このデバイスは自動読み取りに対応していない可能性があります。代わりに URL を手動で入力してください。",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "ペア設定は成功、あと 1 ステップ",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

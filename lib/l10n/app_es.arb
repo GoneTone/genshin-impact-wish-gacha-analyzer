@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Vinculado, pero no se puede conectar a la depuración inalámbrica",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Esta app está vinculada con tu dispositivo, pero no puede conectarse a la depuración inalámbrica. En algunos dispositivos, el sistema impide que las apps se conecten a la depuración inalámbrica desde el propio dispositivo.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Qué puedes probar",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. En la página Depuración inalámbrica, desactívala y vuelve a activarla\n2. Vuelve a la app y toca Reintentar\n\nSi sigue sin funcionar, es posible que este dispositivo no admita la lectura automática. Introduce la URL manualmente.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Vinculado, falta un paso",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

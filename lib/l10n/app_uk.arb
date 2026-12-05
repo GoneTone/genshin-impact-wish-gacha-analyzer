@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Підключено, але не вдається з’єднатися з налагодженням через Wi‑Fi",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Застосунок підключено до пристрою, але він не може з’єднатися з налагодженням через Wi‑Fi. На деяких пристроях система не дозволяє застосункам з’єднуватися з налагодженням через Wi‑Fi на самому пристрої.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Що можна спробувати",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. На сторінці «Налагодження через Wi‑Fi» вимкніть і знову ввімкніть його\n2. Поверніться в застосунок і натисніть «Повторити»\n\nЯкщо це не допомогло, можливо, пристрій не підтримує автоматичне зчитування. Введіть URL вручну.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Підключено, залишився один крок",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

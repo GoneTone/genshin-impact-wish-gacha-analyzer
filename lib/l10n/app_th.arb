@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "จับคู่แล้ว แต่เชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "แอปนี้จับคู่กับอุปกรณ์แล้ว แต่เชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้ อุปกรณ์บางรุ่นมีระบบที่จำกัดไม่ให้แอปเชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi จากในอุปกรณ์เอง",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "สิ่งที่ลองทำได้",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. ในหน้าการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ให้ปิดสวิตช์แล้วเปิดใหม่\n2. กลับมาที่แอปแล้วแตะ “ลองอีกครั้ง”\n\nหากยังใช้ไม่ได้ อุปกรณ์นี้อาจไม่รองรับการอ่านอัตโนมัติ ให้ป้อน URL ด้วยตนเองแทน",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "จับคู่แล้ว เหลืออีกหนึ่งขั้นตอน",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

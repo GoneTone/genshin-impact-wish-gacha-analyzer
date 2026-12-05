@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Gekoppeld, maar geen verbinding met draadloze foutopsporing",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Deze app is gekoppeld aan je apparaat, maar kan geen verbinding maken met draadloze foutopsporing. Op sommige apparaten verhindert het systeem dat apps op het apparaat zelf verbinding maken met draadloze foutopsporing.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Dit kun je proberen",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Zet draadloze foutopsporing op de bijbehorende pagina uit en weer aan\n2. Ga terug naar de app en tik op Opnieuw proberen\n\nWerkt het nog steeds niet? Dan ondersteunt dit apparaat automatisch uitlezen mogelijk niet. Voer de URL in plaats daarvan handmatig in.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Gekoppeld, nog één stap",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

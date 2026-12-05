@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Parkopplad, men det går inte att ansluta till trådlös felsökning",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Appen är parkopplad med enheten men kan inte ansluta till trådlös felsökning. På vissa enheter hindrar systemet appar från att ansluta till trådlös felsökning på själva enheten.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Det här kan du prova",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Stäng av och slå på trådlös felsökning igen på sidan Trådlös felsökning\n2. Gå tillbaka till appen och tryck på Försök igen\n\nOm det fortfarande inte fungerar kanske enheten inte stöder automatisk läsning. Ange URL:en manuellt i stället.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Parkopplad, ett steg till",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

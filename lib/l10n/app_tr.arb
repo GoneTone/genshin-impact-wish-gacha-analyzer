@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Eşlendi ama kablosuz hata ayıklamaya bağlanılamıyor",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Uygulama cihazınızla eşlendi ancak kablosuz hata ayıklamaya bağlanamıyor. Bazı cihazlarda sistem, uygulamaların cihazın kendisinden kablosuz hata ayıklamaya bağlanmasını engelliyor.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Deneyebilecekleriniz",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Kablosuz hata ayıklama sayfasında anahtarı kapatıp yeniden açın\n2. Uygulamaya dönüp \"Yeniden dene\"ye dokunun\n\nHâlâ çalışmıyorsa bu cihaz otomatik okumayı desteklemiyor olabilir. Bunun yerine URL'yi elle girin.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Eşlendi, bir adım kaldı",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

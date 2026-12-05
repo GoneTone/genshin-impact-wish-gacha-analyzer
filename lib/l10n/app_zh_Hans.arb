@@ -1484,6 +1484,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "配对成功，但连不上无线调试",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "本 App 已经和设备配对，但连不上无线调试。部分设备的系统会限制 App 在设备上连接到无线调试。",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "可以试试",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. 到「无线调试」页把开关关掉再打开\n2. 回到本 App 点「重试」\n\n如果还是不行，这台设备可能无法自动读取，请改用手动输入网址。",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "配对成功，但还差一步",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

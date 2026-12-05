@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Associé, mais impossible de se connecter au débogage sans fil",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Cette application est associée à votre appareil, mais ne parvient pas à se connecter au débogage sans fil. Sur certains appareils, le système empêche les applications de se connecter au débogage sans fil de l'appareil lui-même.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "À essayer",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Sur la page Débogage sans fil, désactivez puis réactivez l'option\n2. Revenez dans l'application et appuyez sur Réessayer\n\nSi cela ne fonctionne toujours pas, cet appareil ne prend peut-être pas en charge la lecture automatique. Saisissez plutôt l'URL manuellement.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Associé, encore une étape",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

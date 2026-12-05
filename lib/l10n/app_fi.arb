@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Laitepari muodostettu, mutta langattomaan virheenkorjaukseen ei saada yhteyttä",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Sovellus on muodostanut laiteparin laitteesi kanssa, mutta ei saa yhteyttä langattomaan virheenkorjaukseen. Joissakin laitteissa järjestelmä estää sovelluksia muodostamasta yhteyttä langattomaan virheenkorjaukseen itse laitteessa.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Kokeile näitä",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Poista langaton virheenkorjaus käytöstä ja ota se uudelleen käyttöön Langaton virheenkorjaus -sivulla\n2. Palaa sovellukseen ja napauta Yritä uudelleen\n\nJos se ei vieläkään toimi, laite ei ehkä tue automaattista lukemista. Syötä URL-osoite manuaalisesti.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Laitepari muodostettu – vielä yksi vaihe",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

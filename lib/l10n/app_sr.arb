@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "Упарено, али повезивање са бежичним отклањањем грешака није успело",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Апликација је упарена са уређајем, али не може да се повеже са бежичним отклањањем грешака. На неким уређајима систем не дозвољава апликацијама да се повежу са бежичним отклањањем грешака на самом уређају.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Шта можете да пробате",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. На страници бежичног отклањања грешака искључите га и поново укључите\n2. Вратите се у апликацију и додирните „Покушај поново“\n\nАко и даље не ради, овај уређај можда не подржава аутоматско читање. Унесите URL ручно.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "Упарено, још један корак",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"

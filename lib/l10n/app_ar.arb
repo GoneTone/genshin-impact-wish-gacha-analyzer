@@ -1488,6 +1488,22 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
+  "setupConnectFailedTitle": "تم الإقران، لكن تعذّر الاتصال بتصحيح الأخطاء اللاسلكي",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "تم إقران هذا التطبيق بجهازك، لكنه لا يستطيع الاتصال بتصحيح الأخطاء اللاسلكي. في بعض الأجهزة يمنع النظام التطبيقات من الاتصال بتصحيح الأخطاء اللاسلكي على الجهاز نفسه.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "جرّب ما يلي",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. في صفحة «تصحيح الأخطاء اللاسلكي»، أوقف المفتاح ثم شغّله مجددًا\n2. عُد إلى التطبيق واضغط «إعادة المحاولة»\n\nإذا استمرت المشكلة، فقد لا يدعم هذا الجهاز القراءة التلقائية. أدخل الرابط يدويًا بدلًا من ذلك.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
   "setupGrantFailedTitle": "تم الإقران، تبقّت خطوة واحدة",
   "@setupGrantFailedTitle": {
     "description": "Card title when pairing worked but the permission grant failed"
