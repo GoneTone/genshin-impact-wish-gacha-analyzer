@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -84,6 +85,9 @@ class _Ops extends AdbPairingOps {
   bool reachable = true;
   bool pairThrows = false;
 
+  /// 模擬實機：關閉無線偵錯的指令不回應，串流懸著直到連線關閉。
+  bool disableHangs = false;
+
   /// 只有這個連接埠連得上；null 時不限。
   int? onlyPort;
 
@@ -122,11 +126,18 @@ class _Session implements AdbSession {
 
   final _Ops ops;
 
+  /// [close] 時完成，用來結束懸著的指令。
+  final _closed = Completer<void>();
+
   @override
   Future<Uint8List> shell(String command) async {
     ops.commands.add(command);
     if (command == grantWriteSecureSettingsCommand && ops.grantWorks) {
       ops.platform.wss = true;
+    }
+    if (command == disableAdbWifiCommand) {
+      ops.platform.adbWifiOn = false;
+      if (ops.disableHangs) await _closed.future;
     }
     final out = switch (command) {
       'id' => 'uid=2000',
@@ -137,7 +148,9 @@ class _Session implements AdbSession {
   }
 
   @override
-  Future<void> close() async {}
+  Future<void> close() async {
+    if (!_closed.isCompleted) _closed.complete();
+  }
 }
 
 void main() {
@@ -473,6 +486,19 @@ void main() {
         expect(await unpair(), isTrue);
         expect(ops.commands, contains(revokeWriteSecureSettingsCommand));
         expect(ops.commands.last, disableAdbWifiCommand);
+        expect(keys.has, isFalse);
+      },
+    );
+
+    test(
+      'does not wait for the disable command to answer once wireless is off',
+      () async {
+        platform
+          ..wss = true
+          ..adbWifiOn = false;
+        ops.disableHangs = true;
+        expect(await unpair().timeout(const Duration(seconds: 3)), isTrue);
+        expect(platform.adbWifiOn, isFalse);
         expect(keys.has, isFalse);
       },
     );
