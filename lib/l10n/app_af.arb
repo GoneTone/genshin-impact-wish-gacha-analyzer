@@ -188,7 +188,7 @@
   "progressConvertingHint": "Skakel datataal om, wag asseblief...",
   "progressWaiting": "Wag vir onderskepping...",
   "progressFetching": "Haal tans op...",
-  "progressDone": "Opdatering voltooi",
+  "progressDone": "Bywerking voltooi",
   "progressFailed": "Misluk",
   "progressOpenGameHint": "Maak Genshin → Wishes → History oop",
   "progressFallbackHint": "(Die vorige wensgeskiedenis-URL het verval en moet weer verkry word)",
@@ -474,7 +474,7 @@
   },
   "cloudSyncNeverSynced": "Nog nie gesinkroniseer nie",
   "cloudSyncErrorNetwork": "Sinkronisering het misluk: netwerkprobleem. Sal outomaties weer probeer.",
-  "cloudSyncErrorBusy": "Sinkronisering uitgestel: ’n opdatering of invoer is aan die gang. Sal outomaties weer probeer.",
+  "cloudSyncErrorBusy": "Sinkronisering uitgestel: ’n bywerking of invoer is aan die gang. Sal outomaties weer probeer.",
   "cloudSyncErrorSchemaTooNew": "Sinkronisering oorgeslaan: die wolkdata is deur ’n nuwer app-weergawe geskep. Dateer asseblief eers die app op.",
   "cloudSyncErrorAuthFailed": "Magtiging het misluk. Probeer asseblief weer.",
   "cloudSyncErrorScopeMissing": "Die magtiging het nie Google Drive-toegang ingesluit nie. Koppel asseblief weer en merk die Drive-data-blokkie op die Google-toestemmingsbladsy.",
@@ -734,7 +734,7 @@
   "@confirmRefreshItemDataBody": {
     "description": "Body of the AlertDialog confirming the item metadata refresh; clarifies it is non-destructive."
   },
-  "confirmRefreshItemDataConfirm": "Begin opdatering",
+  "confirmRefreshItemDataConfirm": "Begin bywerking",
   "@confirmRefreshItemDataConfirm": {
     "description": "Confirm button label in the refresh-item-data AlertDialog."
   },
@@ -1089,10 +1089,10 @@
   "updateInAppUnavailable": "Kan nie nou in die app bywerk nie. Werk asseblief deur Google Play by.",
   "updateButtonSkip": "Slaan hierdie weergawe oor",
   "updateButtonLater": "Later",
-  "updateCheckButton": "Kyk vir opdaterings",
+  "updateCheckButton": "Kyk vir bywerkings",
   "updateChecking": "Kyk tans...",
   "updateAlreadyLatest": "Jy het die nuutste weergawe",
-  "updateCheckFailed": "Opdateringskontrole het misluk: {reason}",
+  "updateCheckFailed": "Bywerkingskontrole het misluk: {reason}",
   "@updateCheckFailed": {
     "placeholders": {
       "reason": {
@@ -1308,7 +1308,7 @@
   "@progressLogUnavailableTitle": {
     "description": "Android waiting dialog title when the URL cannot be read automatically"
   },
-  "logUnavailableNotPaired": "Die lees van die speletjielogboek is nog nie opgestel nie. Ná ’n eenmalige opstelling word dit by elke opdatering outomaties gelees.",
+  "logUnavailableNotPaired": "Die lees van die speletjielogboek is nog nie opgestel nie. Ná ’n eenmalige opstelling word dit by elke bywerking outomaties gelees.",
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
@@ -1528,7 +1528,7 @@
   "@setupDoneManualBody": {
     "description": "Body when setup finished in manual toggle mode"
   },
-  "setupDoneReturning": "Keer terug en begin die opdatering...",
+  "setupDoneReturning": "Keer terug en begin die bywerking...",
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
