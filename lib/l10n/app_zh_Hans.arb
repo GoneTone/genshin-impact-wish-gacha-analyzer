@@ -1308,7 +1308,7 @@
   "@logUnavailableNotPaired": {
     "description": "Reason shown when wireless debugging has not been paired yet"
   },
-  "logUnavailableNoWifi": "无线调试只能在连上 Wi‑Fi 时使用。连上 Wi‑Fi 后就会自动继续，也可以改用手动输入记录网址。",
+  "logUnavailableNoWifi": "无线调试只能在连上 Wi‑Fi 时使用。连上 Wi‑Fi 后就会自动继续，也可以改用手动输入祈愿记录网址。",
   "@logUnavailableNoWifi": {
     "description": "Reason shown when the device is not on Wi-Fi"
   },
