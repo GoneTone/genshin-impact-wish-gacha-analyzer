@@ -106,6 +106,7 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
               padding: EdgeInsets.all(pagePaddingOf(context)),
               children: switch (s.phase) {
                 PairingPhase.disclosure => _disclosure(l),
+                PairingPhase.connectFailed => _connectFailed(l),
                 PairingPhase.grantFailed => _grantFailed(l),
                 PairingPhase.done || PairingPhase.doneManual => _done(l, s),
                 _ => _steps(l, s),
@@ -230,6 +231,45 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
                   ),
                 ],
               ],
+      ),
+    ];
+  }
+
+  /// 配對成功但連不上無線偵錯：教玩家重開無線偵錯再試，不行就改用手動輸入。
+  ///
+  /// 不放「略過」：改成手動開關後每次更新一樣要連得上，略過沒有幫助。
+  List<Widget> _connectFailed(AppLocalizations l) {
+    final ctl = ref.read(adbPairingProvider.notifier);
+    return [
+      SectionCard(
+        title: l.setupConnectFailedTitle,
+        child: Text(l.setupConnectFailedBody),
+      ),
+      const SizedBox(height: AppSpacing.m),
+      SectionCard(
+        title: l.setupConnectFailedHowTitle,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.setupConnectFailedHowBody),
+            const SizedBox(height: AppSpacing.s),
+            OutlinedButton(
+              onPressed: ref
+                  .read(logAccessPlatformProvider)
+                  .openWirelessDebugging,
+              child: Text(l.actionOpenWirelessDebugging),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: AppSpacing.l),
+      FilledButton(onPressed: ctl.retryGrant, child: Text(l.setupRetry)),
+      TextButton(
+        onPressed: () {
+          unawaited(ctl.abandonPairing());
+          _useManual();
+        },
+        child: Text(l.setupUseManual),
       ),
     ];
   }

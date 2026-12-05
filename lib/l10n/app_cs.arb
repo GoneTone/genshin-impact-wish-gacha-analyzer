@@ -1324,7 +1324,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "Nepodařilo se připojit k bezdrátovému ladění. Párování mohlo vypršet; spárujte znovu.",
+  "logUnavailableAdbFailed": "Nepodařilo se připojit k bezdrátovému ladění. Párování mohlo vypršet; spárujte znovu. Pokud to stále nefunguje, toto zařízení možná nepodporuje automatické načítání. Zadejte URL ručně.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },
@@ -1487,6 +1487,22 @@
   "setupPairing": "Párování...",
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
+  },
+  "setupConnectFailedTitle": "Spárováno, ale nelze se připojit k bezdrátovému ladění",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Tato aplikace je se zařízením spárovaná, ale nemůže se připojit k bezdrátovému ladění. Na některých zařízeních systém aplikacím brání připojit se k bezdrátovému ladění přímo v zařízení.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Co můžete zkusit",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Na stránce Bezdrátové ladění ho vypněte a znovu zapněte\n2. Vraťte se do aplikace a klepněte na Zkusit znovu\n\nPokud to stále nefunguje, toto zařízení možná nepodporuje automatické načítání. Zadejte URL ručně.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "Spárováno, ještě jeden krok",
   "@setupGrantFailedTitle": {

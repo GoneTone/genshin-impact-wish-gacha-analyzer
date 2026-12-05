@@ -120,9 +120,12 @@ const revokeWriteSecureSettingsCommand =
 /// 透過 shell 關閉無線偵錯（解除配對收回權限後，App 自己已經不能關，交給 shell 做；會中斷目前連線）。
 const disableAdbWifiCommand = 'settings put global adb_wifi_enabled 0';
 
+/// [LogAccessResolver.connectWithRetry] 預設的取消檢查：永不取消。
+bool _never() => false;
+
 /// 依 root → 無線偵錯（Android 11 以上）的順序決定怎麼讀系統記錄。
 class LogAccessResolver {
-  /// 建立 resolver；[makeConnector] 讀出配對金鑰並回傳連線函式。
+  /// 建立 resolver；[makeConnector] 讀出配對金鑰並回傳連線函式（傳入的檢查為 true 後不再試下一個位址）。
   LogAccessResolver({
     required this.platform,
     required this.root,
@@ -145,7 +148,7 @@ class LogAccessResolver {
   final AdbKeyStore keyStore;
 
   /// 讀出金鑰後產生無線偵錯連線函式。
-  final Future<AdbConnector> Function() makeConnector;
+  final Future<AdbConnector> Function(bool Function() isAborted) makeConnector;
 
   /// NSD 找不到連接埠時最多嘗試幾次（剛打開無線偵錯時服務要一點時間才會出現）。
   final int discoverAttempts;
@@ -290,6 +293,37 @@ class LogAccessResolver {
     return const [];
   }
 
+  /// 找連接埠並讓 [client] 連上；連不上時保持無線偵錯開著，等 NSD 回報新的連接埠再試。
+  ///
+  /// [isAborted] 為 true 後不再重試。
+  Future<bool> connectWithRetry(
+    AdbShellClient client, {
+    bool Function() isAborted = _never,
+  }) async {
+    final tried = {...await discoverConnectPorts()};
+    var connected = await client.connectAny(tried.toList());
+    // 剛關又開時 adbd 換了連接埠但 NSD 還回報舊的；再切一次開關只會讓 NSD 一直落後一輪，所以保持開著等它跟上。
+    // 完全找不到連接埠不是這種情況，重試只會讓「連不上」更晚出現。
+    for (
+      var attempt = 1;
+      !connected &&
+          tried.isNotEmpty &&
+          !isAborted() &&
+          attempt <= connectRetryAttempts;
+      attempt++
+    ) {
+      await Future<void>.delayed(connectRetryDelay);
+      if (isAborted()) break;
+      final ports = await discoverConnectPorts();
+      _log.info('adb connect retry attempt=$attempt ports=$ports tried=$tried');
+      final fresh = ports.where((p) => !tried.contains(p)).toList();
+      if (fresh.isEmpty) continue;
+      tried.addAll(fresh);
+      connected = await client.connectAny(fresh);
+    }
+    return connected;
+  }
+
   /// 無線偵錯：檢查配對與 Wi‑Fi、必要時打開無線偵錯、連線、補授權；Android 10 以下沒有此功能。
   ///
   /// 連不上時保持開著重新找連接埠再試；[isAborted] 為 true 後不再重試。
@@ -320,7 +354,7 @@ class LogAccessResolver {
       }
     }
     final client = AdbShellClient(
-      connect: await makeConnector(),
+      connect: await makeConnector(isAborted),
       rediscover: () async {
         if (!await platform.isAdbWifiEnabled()) {
           await platform.setAdbWifiEnabled(true);
@@ -328,27 +362,7 @@ class LogAccessResolver {
         return discoverConnectPorts();
       },
     );
-    final tried = {...await discoverConnectPorts()};
-    var connected = await client.connectAny(tried.toList());
-    // 剛關又開時 adbd 換了連接埠但 NSD 還回報舊的；再切一次開關只會讓 NSD 一直落後一輪，所以保持開著等它跟上。
-    // 完全找不到連接埠不是這種情況，重試只會讓「連不上」更晚出現。
-    for (
-      var attempt = 1;
-      !connected &&
-          tried.isNotEmpty &&
-          !isAborted() &&
-          attempt <= connectRetryAttempts;
-      attempt++
-    ) {
-      await Future<void>.delayed(connectRetryDelay);
-      if (isAborted()) break;
-      final ports = await discoverConnectPorts();
-      _log.info('adb connect retry attempt=$attempt ports=$ports tried=$tried');
-      final fresh = ports.where((p) => !tried.contains(p)).toList();
-      if (fresh.isEmpty) continue;
-      tried.addAll(fresh);
-      connected = await client.connectAny(fresh);
-    }
+    final connected = await connectWithRetry(client, isAborted: isAborted);
     if (!connected) {
       await client.close();
       final turnOff = !wasOn || forceDisableAfterUse;
@@ -399,10 +413,11 @@ final logAccessResolverProvider = Provider<LogAccessResolver>((ref) {
     platform: ref.watch(logAccessPlatformProvider),
     root: RootShell(),
     keyStore: keyStore,
-    makeConnector: () async {
+    makeConnector: (isAborted) async {
       final crypto = await keyStore.load();
-      return (port) async =>
-          crypto == null ? null : connectFlutterAdb(crypto, port);
+      return (port) async => crypto == null
+          ? null
+          : connectFlutterAdb(crypto, port, isAborted: isAborted);
     },
   );
 });

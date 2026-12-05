@@ -1324,7 +1324,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "무선 디버깅에 연결하지 못했습니다. 페어링이 만료되었을 수 있으니 다시 페어링해 주세요.",
+  "logUnavailableAdbFailed": "무선 디버깅에 연결하지 못했습니다. 페어링이 만료되었을 수 있으니 다시 페어링해 주세요. 그래도 안 되면 이 기기는 자동 읽기를 지원하지 않을 수 있습니다. 대신 URL을 직접 입력하세요.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },
@@ -1487,6 +1487,22 @@
   "setupPairing": "페어링 중...",
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
+  },
+  "setupConnectFailedTitle": "페어링되었지만 무선 디버깅에 연결할 수 없습니다",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "앱이 기기와 페어링되었지만 무선 디버깅에 연결할 수 없습니다. 일부 기기는 시스템이 기기 내 앱의 무선 디버깅 연결을 제한합니다.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "시도해 볼 방법",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. 무선 디버깅 화면에서 스위치를 껐다가 다시 켭니다\n2. 앱으로 돌아와 다시 시도를 누릅니다\n\n그래도 안 되면 이 기기는 자동 읽기를 지원하지 않을 수 있습니다. 대신 URL을 직접 입력하세요.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "페어링 완료, 한 단계 남았습니다",
   "@setupGrantFailedTitle": {

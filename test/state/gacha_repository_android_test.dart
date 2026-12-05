@@ -41,7 +41,7 @@ class _FakeResolver extends LogAccessResolver {
         platform: LogAccessPlatform(),
         root: RootShell(),
         keyStore: AdbKeyStore(),
-        makeConnector: () => throw UnimplementedError(),
+        makeConnector: (_) => throw UnimplementedError(),
       );
 
   /// 每次 resolve 的結果，依呼叫順序取用；用完後重複最後一個。

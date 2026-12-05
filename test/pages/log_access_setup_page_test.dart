@@ -33,6 +33,8 @@ class _Ctl extends AdbPairingController {
   @override
   Future<void> retryGrant() async => calls.add('retryGrant');
   @override
+  Future<void> abandonPairing() async => calls.add('abandonPairing');
+  @override
   void skipGrant() => state = state.copyWith(phase: PairingPhase.doneManual);
 
   /// 測試直接切換階段。
@@ -60,6 +62,8 @@ class _Platform extends LogAccessPlatform {
   Future<void> openAppNotificationSettings() async => calls.add('notif');
   @override
   Future<void> openDeveloperOptions() async => calls.add('dev');
+  @override
+  Future<void> openWirelessDebugging() async => calls.add('wireless');
 }
 
 void main() {
@@ -277,6 +281,28 @@ void main() {
     await tester.tap(find.text(l.setupOpenDeveloperOptions));
     expect(platform.calls, ['dev']);
   });
+
+  testWidgets(
+    'connect failed offers wireless debugging, retry and manual entry',
+    (tester) async {
+      final l = await pump(
+        tester,
+        const AdbPairingState(PairingPhase.connectFailed),
+      );
+      expect(find.text(l.setupConnectFailedTitle), findsOneWidget);
+      expect(find.text(l.setupConnectFailedHowBody), findsOneWidget);
+      expect(find.text(l.setupSkipGrant), findsNothing);
+      await tester.tap(find.text(l.actionOpenWirelessDebugging));
+      expect(platform.calls, ['wireless']);
+      await tester.tap(find.text(l.setupRetry));
+      expect(ctl.calls, contains('retryGrant'));
+      await tester.tap(find.text(l.setupUseManual));
+      expect(ctl.calls, contains('abandonPairing'));
+      await tester.pumpAndSettle();
+      expect(find.byType(LogAccessSetupPage), findsNothing);
+      expect(find.text(l.manualUrlTitle), findsOneWidget);
+    },
+  );
 
   testWidgets('done pops and starts an update after pairing', (tester) async {
     final l = await pump(tester, const AdbPairingState(PairingPhase.ready));

@@ -1324,7 +1324,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "Não foi possível ligar à depuração sem fios. O emparelhamento pode ter expirado; emparelhe novamente.",
+  "logUnavailableAdbFailed": "Não foi possível ligar à depuração sem fios. O emparelhamento pode ter expirado; emparelhe novamente. Se continuar a não funcionar, este dispositivo pode não suportar a leitura automática. Introduza o URL manualmente.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },
@@ -1487,6 +1487,22 @@
   "setupPairing": "A emparelhar...",
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
+  },
+  "setupConnectFailedTitle": "Emparelhado, mas não é possível ligar à depuração sem fios",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Esta aplicação está emparelhada com o seu dispositivo, mas não consegue ligar-se à depuração sem fios. Em alguns dispositivos, o sistema impede que as aplicações se liguem à depuração sem fios a partir do próprio dispositivo.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "O que pode experimentar",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Na página Depuração sem fios, desative e volte a ativar\n2. Volte à aplicação e toque em Tentar novamente\n\nSe continuar a não funcionar, este dispositivo pode não suportar a leitura automática. Introduza o URL manualmente.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "Emparelhado, falta um passo",
   "@setupGrantFailedTitle": {

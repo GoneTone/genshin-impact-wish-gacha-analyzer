@@ -1324,7 +1324,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "Δεν ήταν δυνατή η σύνδεση στον ασύρματο εντοπισμό σφαλμάτων. Η σύζευξη ίσως έχει λήξει. Κάντε ξανά σύζευξη.",
+  "logUnavailableAdbFailed": "Δεν ήταν δυνατή η σύνδεση στον ασύρματο εντοπισμό σφαλμάτων. Η σύζευξη ίσως έχει λήξει. Κάντε ξανά σύζευξη. Αν εξακολουθεί να μη λειτουργεί, η συσκευή ίσως δεν υποστηρίζει την αυτόματη ανάγνωση. Εισαγάγετε τη διεύθυνση URL χειροκίνητα.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },
@@ -1487,6 +1487,22 @@
   "setupPairing": "Σύζευξη...",
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
+  },
+  "setupConnectFailedTitle": "Η σύζευξη έγινε, αλλά δεν είναι δυνατή η σύνδεση στον ασύρματο εντοπισμό σφαλμάτων",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Η εφαρμογή έχει συζευχθεί με τη συσκευή σας, αλλά δεν μπορεί να συνδεθεί στον ασύρματο εντοπισμό σφαλμάτων. Σε ορισμένες συσκευές το σύστημα δεν επιτρέπει στις εφαρμογές να συνδέονται στον ασύρματο εντοπισμό σφαλμάτων από την ίδια τη συσκευή.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Τι μπορείτε να δοκιμάσετε",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Στη σελίδα ασύρματου εντοπισμού σφαλμάτων, απενεργοποιήστε τον και ενεργοποιήστε τον ξανά\n2. Επιστρέψτε στην εφαρμογή και πατήστε Επανάληψη\n\nΑν εξακολουθεί να μη λειτουργεί, η συσκευή ίσως δεν υποστηρίζει την αυτόματη ανάγνωση. Εισαγάγετε τη διεύθυνση URL χειροκίνητα.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "Η σύζευξη έγινε, απομένει ένα βήμα",
   "@setupGrantFailedTitle": {

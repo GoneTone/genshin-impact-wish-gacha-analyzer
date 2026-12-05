@@ -1324,7 +1324,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "Kunne ikke koble til trådløs feilsøking. Sammenkoblingen kan ha utløpt. Koble sammen på nytt.",
+  "logUnavailableAdbFailed": "Kunne ikke koble til trådløs feilsøking. Sammenkoblingen kan ha utløpt. Koble sammen på nytt. Hvis det fortsatt ikke fungerer, støtter enheten kanskje ikke automatisk lesing. Skriv inn URL-en manuelt i stedet.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },
@@ -1487,6 +1487,22 @@
   "setupPairing": "Kobler sammen...",
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
+  },
+  "setupConnectFailedTitle": "Sammenkoblet, men kan ikke koble til trådløs feilsøking",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "Appen er sammenkoblet med enheten, men kan ikke koble til trådløs feilsøking. På noen enheter hindrer systemet apper i å koble til trådløs feilsøking fra selve enheten.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Dette kan du prøve",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. Slå trådløs feilsøking av og på igjen på siden Trådløs feilsøking\n2. Gå tilbake til appen og trykk på Prøv igjen\n\nHvis det fortsatt ikke fungerer, støtter enheten kanskje ikke automatisk lesing. Skriv inn URL-en manuelt i stedet.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "Sammenkoblet – ett steg til",
   "@setupGrantFailedTitle": {
