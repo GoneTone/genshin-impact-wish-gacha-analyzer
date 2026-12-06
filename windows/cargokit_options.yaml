@@ -1,0 +1,6 @@
+# 機器上有 rustup 時 cargokit 預設一律從原始碼編譯；這裡讓 Windows 建置改下載
+# super_native_extensions 官方簽章過的預編譯檔，縮短建置時間。本專案自己的 Rust crate
+# 沒有預編譯檔設定，仍照常從原始碼編譯。
+# 刻意只放在 windows/（cargokit 從平台目錄往上找此檔）：irondash_engine_context 的
+# 官方 Android 預編譯檔是 4KB 分頁對齊，不符合 Google Play 的 16KB 要求，Android 必須維持從原始碼編譯。
+use_precompiled_binaries: true
