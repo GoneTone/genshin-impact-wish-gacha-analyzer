@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/platform_import.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/app_dialog.dart';
 
 /// 顯示平台選擇對話框；單選導覽式：點一列即回傳該 [PlatformImporter]，取消回 null。
@@ -21,6 +22,8 @@ class _PlatformPickerDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
     return AppDialog(
       size: AppDialogSize.sm,
       title: Text(l.platformPickerTitle),
@@ -37,6 +40,26 @@ class _PlatformPickerDialog extends StatelessWidget {
               },
               onTap: () => Navigator.of(context).pop(importer),
             ),
+          const Divider(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              children: [
+                Icon(Icons.help_outline, size: 18, color: muted),
+                Text(
+                  l.platformPickerRequestHint,
+                  style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+                ),
+                TextButton.icon(
+                  onPressed: openNewIssuePage,
+                  icon: const Icon(Icons.open_in_new, size: 16),
+                  label: Text(l.platformPickerRequestLink),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
       actions: [

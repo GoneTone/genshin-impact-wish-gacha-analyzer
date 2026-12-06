@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "Importa des d'altres plataformes",
   "platformPickerTitle": "Tria la plataforma d'origen",
+  "platformPickerRequestHint": "No trobes la plataforma que vols?",
+  "platformPickerRequestLink": "Crea una Issue per fer-nos-ho saber",
   "importReasonNotPlatformFile": "Aquest fitxer no és una exportació vàlida de {platform}",
   "@importReasonNotPlatformFile": {
     "placeholders": {

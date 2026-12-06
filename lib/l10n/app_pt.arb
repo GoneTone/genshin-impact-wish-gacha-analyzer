@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "Importar de outras plataformas",
   "platformPickerTitle": "Selecione a plataforma de origem",
+  "platformPickerRequestHint": "Não encontra a plataforma que pretende?",
+  "platformPickerRequestLink": "Crie um Issue para nos informar",
   "importReasonNotPlatformFile": "Este ficheiro não é uma exportação válida de {platform}",
   "@importReasonNotPlatformFile": {
     "placeholders": {

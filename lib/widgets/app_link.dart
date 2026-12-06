@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
+
 /// 連結預設色（primary）。
 ///
 /// 與 [linkHoverColor] 一起構成全應用程式統一的連結色系；想在不同連結元件
@@ -80,4 +82,15 @@ Future<void> openExternalUrl(Uri uri) async {
     return;
   }
   await launchUrl(uri, mode: LaunchMode.externalApplication);
+}
+
+/// 以系統瀏覽器開啟 GitHub 建立新 Issue 的頁面。
+///
+/// 刻意不走 [openExternalUrl] 的 `canLaunchUrl` 預檢：Android manifest 沒宣告
+/// https `VIEW` 查詢，預檢可能回 false 而什麼都不開。
+Future<void> openNewIssuePage() async {
+  final uri = Uri.parse(AppRepo.newIssueUrl);
+  if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+    Logger('ui.link').warning('openNewIssuePage: launchUrl returned false');
+  }
 }

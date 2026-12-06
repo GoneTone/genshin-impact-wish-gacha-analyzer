@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "Tuo muilta alustoilta",
   "platformPickerTitle": "Valitse lähdealusta",
+  "platformPickerRequestHint": "Etkö löydä haluamaasi alustaa?",
+  "platformPickerRequestLink": "Luo Issue ja kerro meille",
   "importReasonNotPlatformFile": "Tämä tiedosto ei ole kelvollinen {platform} -vientitiedosto",
   "@importReasonNotPlatformFile": {
     "placeholders": {

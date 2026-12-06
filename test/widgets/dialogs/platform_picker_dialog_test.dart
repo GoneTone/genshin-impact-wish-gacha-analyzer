@@ -11,11 +11,17 @@ import 'package:genshin_impact_wish_gacha_analyzer/services/platform_import.dart
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/platform_picker_dialog.dart';
 
+import '../../helpers/fake_url_launcher.dart';
+
 // 用 file-level 變數捕捉 dialog 結果（同 accounts_picker_dialog_test.dart 模式）。
 PlatformImporter? _result;
 bool _completed = false;
 
-Future<void> _open(WidgetTester tester) async {
+/// 開啟平台選擇 dialog；[locale] 預設繁體中文。
+Future<void> _open(
+  WidgetTester tester, {
+  Locale locale = const Locale('zh', 'Hant'),
+}) async {
   _result = null;
   _completed = false;
   await tester.pumpWidget(
@@ -23,7 +29,7 @@ Future<void> _open(WidgetTester tester) async {
       child: MaterialApp(
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('zh', 'Hant'),
+        locale: locale,
         theme: buildDarkTheme(),
         home: Scaffold(
           body: Builder(
@@ -43,6 +49,13 @@ Future<void> _open(WidgetTester tester) async {
   );
   await tester.tap(find.text('open'));
   await tester.pumpAndSettle();
+}
+
+/// 把測試視窗設為 [size]（邏輯像素），測試結束還原。
+void _setSurface(WidgetTester tester, Size size) {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
 }
 
 void main() {
@@ -104,6 +117,40 @@ void main() {
       await _open(tester);
       expect(tester.takeException(), isNull);
       expect(find.text('paimon.moe・Excel'), findsOneWidget);
+    });
+  }
+
+  testWidgets('request hint opens new issue page and keeps dialog open', (
+    tester,
+  ) async {
+    final launcher = installFakeUrlLauncher();
+    await _open(tester);
+    expect(find.text('沒有您想要的平台嗎？'), findsOneWidget);
+
+    await tester.tap(find.text('建立 Issue 告訴我們'));
+    await tester.pumpAndSettle();
+
+    expect(launcher.launched, [
+      'https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/issues/new/choose',
+    ]);
+    expect(find.text('選擇匯入來源平台'), findsOneWidget);
+    expect(_completed, isFalse);
+  });
+
+  for (final (name, size, locale) in [
+    ('phone portrait', const Size(360, 800), const Locale('zh', 'Hant')),
+    ('phone portrait de', const Size(360, 800), const Locale('de')),
+    ('phone landscape', const Size(800, 360), const Locale('zh', 'Hant')),
+    ('desktop', const Size(1280, 800), const Locale('zh', 'Hant')),
+  ]) {
+    testWidgets('request hint fits without overflow: $name', (tester) async {
+      _setSurface(tester, size);
+      await _open(tester, locale: locale);
+      final link = find.byIcon(Icons.open_in_new);
+      await tester.ensureVisible(link);
+      await tester.pumpAndSettle();
+      expect(link, findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   }
 }

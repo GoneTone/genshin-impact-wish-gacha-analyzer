@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "Імпорт з інших платформ",
   "platformPickerTitle": "Виберіть платформу-джерело",
+  "platformPickerRequestHint": "Немає потрібної платформи?",
+  "platformPickerRequestLink": "Створіть Issue та повідомте нам",
   "importReasonNotPlatformFile": "Цей файл не є коректним експортом {platform}",
   "@importReasonNotPlatformFile": {
     "placeholders": {

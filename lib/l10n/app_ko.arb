@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "다른 플랫폼에서 가져오기",
   "platformPickerTitle": "가져올 플랫폼 선택",
+  "platformPickerRequestHint": "원하는 플랫폼이 없나요?",
+  "platformPickerRequestLink": "Issue를 만들어 알려 주세요",
   "importReasonNotPlatformFile": "올바른 {platform} 내보내기 파일이 아닙니다",
   "@importReasonNotPlatformFile": {
     "placeholders": {
