@@ -2,7 +2,7 @@
 
 # 原神祈願分析ツール Genshin Impact Wish Gacha Analyzer
 
-[繁體中文](README.md) | [简体中文](README_ZH-HANS.md) | [English](README_EN.md) | 日本語
+[English](README.md) | [繁體中文](README_ZH-HANT.md) | [简体中文](README_ZH-HANS.md) | 日本語
 
 [![Crowdin](https://badges.crowdin.net/genshin-impact-wish-gacha-analyzer/localized.svg)](https://crowdin.com/project/genshin-impact-wish-gacha-analyzer)
 
