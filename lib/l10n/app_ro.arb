@@ -900,8 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "Importă de pe alte platforme",
   "platformPickerTitle": "Selectați platforma sursă",
-  "platformPickerRequestHint": "Nu găsești platforma dorită?",
-  "platformPickerRequestLink": "Creează un Issue ca să ne anunți",
+  "platformPickerRequestHint": "Nu găsiți platforma dorită?",
+  "platformPickerRequestLink": "Creați un Issue pentru a ne anunța",
   "importReasonNotPlatformFile": "Acest fișier nu este un export {platform} valid",
   "@importReasonNotPlatformFile": {
     "placeholders": {
