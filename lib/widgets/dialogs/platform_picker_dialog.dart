@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/platform_import.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
@@ -68,7 +69,8 @@ class _PlatformPickerDialog extends StatelessWidget {
                   style: theme.textTheme.bodyMedium?.copyWith(color: muted),
                 ),
                 TextButton.icon(
-                  onPressed: openNewIssuePage,
+                  onPressed: () =>
+                      openExternalUrl(Uri.parse(AppRepo.newIssueUrl)),
                   icon: const Icon(Icons.open_in_new, size: 16),
                   label: Text(l.platformPickerRequestLink),
                 ),

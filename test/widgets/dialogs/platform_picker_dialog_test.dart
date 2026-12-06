@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:logging/logging.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
@@ -135,6 +136,29 @@ void main() {
     ]);
     expect(find.text('選擇匯入來源平台'), findsOneWidget);
     expect(_completed, isFalse);
+  });
+
+  testWidgets('request link logs a warning when no browser can open it', (
+    tester,
+  ) async {
+    final launcher = installFakeUrlLauncher()..launchResult = false;
+    final records = <LogRecord>[];
+    final sub = Logger.root.onRecord.listen(records.add);
+    addTearDown(sub.cancel);
+    await _open(tester);
+
+    await tester.tap(find.byIcon(Icons.open_in_new));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(launcher.launched, hasLength(1));
+    expect(
+      records.where(
+        (r) => r.loggerName == 'ui.link' && r.level == Level.WARNING,
+      ),
+      hasLength(1),
+    );
+    expect(find.text('選擇匯入來源平台'), findsOneWidget);
   });
 
   testWidgets('hint icon stays on the first line with long hint text', (
