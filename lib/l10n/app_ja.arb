@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "他のプラットフォームからインポート",
   "platformPickerTitle": "インポート元のプラットフォームを選択",
+  "platformPickerRequestHint": "ご希望のプラットフォームがありませんか？",
+  "platformPickerRequestLink": "Issue を作成してお知らせください",
   "importReasonNotPlatformFile": "このファイルは有効な {platform} のエクスポートではありません",
   "@importReasonNotPlatformFile": {
     "placeholders": {

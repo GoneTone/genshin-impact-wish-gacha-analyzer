@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "Diğer platformlardan içe aktar",
   "platformPickerTitle": "Kaynak platform seçin",
+  "platformPickerRequestHint": "İstediğiniz platform listede yok mu?",
+  "platformPickerRequestLink": "Bize bildirmek için bir Issue oluşturun",
   "importReasonNotPlatformFile": "Bu dosya geçerli bir {platform} dışa aktarma dosyası değil",
   "@importReasonNotPlatformFile": {
     "placeholders": {

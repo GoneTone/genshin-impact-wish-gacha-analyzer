@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "Importálás más platformokról",
   "platformPickerTitle": "Válassza ki a forrásplatformot",
+  "platformPickerRequestHint": "Nem találja a kívánt platformot?",
+  "platformPickerRequestLink": "Hozzon létre egy Issue-t, és jelezze nekünk",
   "importReasonNotPlatformFile": "Ez a fájl nem érvényes {platform} exportfájl",
   "@importReasonNotPlatformFile": {
     "placeholders": {

@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "ייבוא מפלטפורמות אחרות",
   "platformPickerTitle": "בחירת פלטפורמת מקור",
+  "platformPickerRequestHint": "לא מוצאים את הפלטפורמה שרציתם?",
+  "platformPickerRequestLink": "פתחו Issue וספרו לנו",
   "importReasonNotPlatformFile": "הקובץ הזה אינו קובץ ייצוא תקין של {platform}",
   "@importReasonNotPlatformFile": {
     "placeholders": {

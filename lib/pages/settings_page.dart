@@ -7,12 +7,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:logging/logging.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/app_info.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/log_service.dart';
-import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/data/team_info.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/models/accounts_bundle.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/accounts_export.dart';
@@ -1438,7 +1437,7 @@ class _LogsSection extends ConsumerWidget {
           runSpacing: AppSpacing.s,
           children: [
             OutlinedButton.icon(
-              onPressed: () => _reportIssue(),
+              onPressed: () => openExternalUrl(Uri.parse(AppRepo.newIssueUrl)),
               icon: const Icon(Icons.bug_report_outlined, size: 18),
               label: Text(l.settingsLogsReport),
             ),
@@ -1575,14 +1574,6 @@ class _LogsSection extends ConsumerWidget {
   Future<void> _openFolder(BuildContext ctx, WidgetRef ref) async {
     final log = ref.read(logServiceProvider);
     await openFolder(log.logsDir.path);
-  }
-
-  /// 以外部瀏覽器開啟 GitHub issue 回報頁面。
-  Future<void> _reportIssue() async {
-    final uri = Uri.parse('${AppRepo.githubUrl}/issues/new/choose');
-    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-      Logger('ui.link').warning('reportIssue: launchUrl returned false');
-    }
   }
 
   /// 清除所有日誌，需使用者輸入 "CLEAR" 確認。

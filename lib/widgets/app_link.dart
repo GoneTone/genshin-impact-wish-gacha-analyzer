@@ -73,11 +73,15 @@ Future<void> openExternalUrlString(String? url) async {
   await openExternalUrl(uri);
 }
 
-/// 以系統瀏覽器開啟 [uri]；無法啟動時記錄 warning 並靜默返回。
+/// 以系統瀏覽器開啟 [uri]；無法啟動或開啟失敗時記錄 warning 並靜默返回。
 Future<void> openExternalUrl(Uri uri) async {
   if (!await canLaunchUrl(uri)) {
     Logger('ui.link').warning('openExternalUrl: cannot launch $uri');
     return;
   }
-  await launchUrl(uri, mode: LaunchMode.externalApplication);
+  if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+    Logger(
+      'ui.link',
+    ).warning('openExternalUrl: launchUrl returned false for $uri');
+  }
 }

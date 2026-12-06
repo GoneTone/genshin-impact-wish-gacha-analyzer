@@ -13,6 +13,9 @@ class AppRepo {
   /// 專案 GitHub 頁面 URL。
   static const String githubUrl = 'https://github.com/$owner/$repo';
 
+  /// GitHub 建立新 Issue 的頁面 URL（範本選擇頁，無範本時直接進空白 Issue）。
+  static const String newIssueUrl = '$githubUrl/issues/new/choose';
+
   /// GitHub REST API base URL。
   static const String apiBase = 'https://api.github.com/repos/$owner/$repo';
 }

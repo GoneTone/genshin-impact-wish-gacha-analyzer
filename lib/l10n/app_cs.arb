@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "Importovat z jiných platforem",
   "platformPickerTitle": "Vyberte zdrojovou platformu",
+  "platformPickerRequestHint": "Nenašli jste požadovanou platformu?",
+  "platformPickerRequestLink": "Dejte nám vědět vytvořením Issue",
   "importReasonNotPlatformFile": "Tento soubor není platným exportem z {platform}",
   "@importReasonNotPlatformFile": {
     "placeholders": {

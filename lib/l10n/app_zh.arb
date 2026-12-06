@@ -660,6 +660,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "從其他平台匯入",
   "platformPickerTitle": "選擇匯入來源平台",
+  "platformPickerRequestHint": "沒有您想要的平台嗎？",
+  "platformPickerRequestLink": "建立 Issue 告訴我們",
   "importReasonNotPlatformFile": "此檔案不是有效的 {platform} 匯出檔",
   "@importReasonNotPlatformFile": {
     "placeholders": { "platform": { "type": "String" } }

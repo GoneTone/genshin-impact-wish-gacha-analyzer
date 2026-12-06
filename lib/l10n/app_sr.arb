@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "Увези са других платформи",
   "platformPickerTitle": "Изаберите изворну платформу",
+  "platformPickerRequestHint": "Нема платформе коју желите?",
+  "platformPickerRequestLink": "Направите Issue и јавите нам",
   "importReasonNotPlatformFile": "Ова датотека није исправан извоз из {platform}",
   "@importReasonNotPlatformFile": {
     "placeholders": {

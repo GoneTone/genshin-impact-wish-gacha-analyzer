@@ -900,6 +900,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "Εισαγωγή από άλλες πλατφόρμες",
   "platformPickerTitle": "Επιλέξτε πλατφόρμα προέλευσης",
+  "platformPickerRequestHint": "Δεν βρίσκετε την πλατφόρμα που θέλετε;",
+  "platformPickerRequestLink": "Δημιουργήστε ένα Issue για να μας ενημερώσετε",
   "importReasonNotPlatformFile": "Αυτό το αρχείο δεν είναι έγκυρη εξαγωγή του {platform}",
   "@importReasonNotPlatformFile": {
     "placeholders": {

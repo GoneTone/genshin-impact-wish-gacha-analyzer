@@ -7,6 +7,9 @@ class FakeUrlLauncher extends UrlLauncherPlatform {
   /// 已開啟的網址（依呼叫順序）。
   final launched = <String>[];
 
+  /// [launchUrl] 的回傳值；設為 false 模擬沒有瀏覽器可開。
+  bool launchResult = true;
+
   @override
   LinkDelegate? get linkDelegate => null;
 
@@ -16,7 +19,7 @@ class FakeUrlLauncher extends UrlLauncherPlatform {
   @override
   Future<bool> launchUrl(String url, LaunchOptions options) async {
     launched.add(url);
-    return true;
+    return launchResult;
   }
 }
 

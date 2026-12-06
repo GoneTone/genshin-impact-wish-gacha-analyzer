@@ -896,6 +896,8 @@
   "platformPaimonMoe": "Paimon.moe",
   "settingsImportOtherPlatform": "从其他平台导入",
   "platformPickerTitle": "选择导入来源平台",
+  "platformPickerRequestHint": "没有您想要的平台吗？",
+  "platformPickerRequestLink": "创建 Issue 告诉我们",
   "importReasonNotPlatformFile": "此文件不是有效的 {platform} 导出文件",
   "@importReasonNotPlatformFile": {
     "placeholders": {
