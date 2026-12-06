@@ -100,11 +100,6 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Cache Rust
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: rust
-
       - name: Install Inno Setup 6
         shell: pwsh
         run: choco install innosetup -y --no-progress
