@@ -125,7 +125,7 @@ void main() {
   ) async {
     final launcher = installFakeUrlLauncher();
     await _open(tester);
-    expect(find.text('沒有您想要的平台嗎？'), findsOneWidget);
+    expect(find.textContaining('沒有您想要的平台嗎？'), findsOneWidget);
 
     await tester.tap(find.text('建立 Issue 告訴我們'));
     await tester.pumpAndSettle();
@@ -135,6 +135,19 @@ void main() {
     ]);
     expect(find.text('選擇匯入來源平台'), findsOneWidget);
     expect(_completed, isFalse);
+  });
+
+  testWidgets('hint icon stays on the first line with long hint text', (
+    tester,
+  ) async {
+    _setSurface(tester, const Size(360, 800));
+    await _open(tester, locale: const Locale('de'));
+    final icon = tester.getRect(find.byIcon(Icons.help_outline));
+    final hint = tester.getRect(
+      find.textContaining('Plattform nicht dabei', findRichText: true),
+    );
+    expect(icon.top, lessThan(hint.top + hint.height / 2));
+    expect(icon.bottom, greaterThan(hint.top));
   });
 
   for (final (name, size, locale) in [

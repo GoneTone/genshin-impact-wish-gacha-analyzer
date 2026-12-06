@@ -47,9 +47,24 @@ class _PlatformPickerDialog extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: 8,
               children: [
-                Icon(Icons.help_outline, size: 18, color: muted),
-                Text(
-                  l.platformPickerRequestHint,
+                // 圖示放進同一段文字，長語言換行時才不會獨佔一行。
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 8),
+                          child: Icon(
+                            Icons.help_outline,
+                            size: 18,
+                            color: muted,
+                          ),
+                        ),
+                      ),
+                      TextSpan(text: l.platformPickerRequestHint),
+                    ],
+                  ),
                   style: theme.textTheme.bodyMedium?.copyWith(color: muted),
                 ),
                 TextButton.icon(
