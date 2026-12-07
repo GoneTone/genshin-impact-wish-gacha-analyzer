@@ -66,14 +66,17 @@ function Find-ISCC {
 }
 
 $ISCC = Find-ISCC
-if (-not $ISCC) {
+$IsccVersion = if ($ISCC) { & $ISCC --version 2>$null }
+# PATH 上可能只有 Inno 6：它不認得 --version（印出說明並回傳 1），一律當成沒裝 7。
+if (-not $ISCC -or $LASTEXITCODE -ne 0 -or "$IsccVersion" -notmatch '^7\.') {
     Write-Host ""
+    if ($ISCC) { Write-Host "Found $ISCC, but it is not Inno Setup 7." -ForegroundColor Red }
     Write-Host "Inno Setup 7 not found. Please install:" -ForegroundColor Red
     Write-Host "  https://jrsoftware.org/isdl.php" -ForegroundColor Yellow
     Write-Host "  (requires 7.1.1 or above)" -ForegroundColor Yellow
     exit 1
 }
-Write-Host "Inno Setup: $ISCC ($(& $ISCC --version))" -ForegroundColor Cyan
+Write-Host "Inno Setup: $ISCC ($IsccVersion)" -ForegroundColor Cyan
 
 # --- 2b. 偵測 cargo (Rust) ----------------------------------------------------
 # Rust 編譯透過 cargokit 掛在 `flutter build windows` 的 CMake 流程上，缺 cargo
