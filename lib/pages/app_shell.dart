@@ -21,6 +21,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/new_version_dialog.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/last_updated_label.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/widgets/message_action_content.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/update_download_progress.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/team_links_bar.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/uid_indicator.dart';
@@ -177,52 +178,37 @@ class _AppShellState extends ConsumerState<AppShell> {
       _downloadingBar?.close();
       if (next == UpdateDownloadPhase.failed) {
         final messenger = ScaffoldMessenger.of(context);
-        final theme = Theme.of(context);
         messenger.showSnackBar(
           SnackBar(
             persist: false,
-            // SnackBarAction 的按鈕文字不會換行，窄螢幕或放大字體時會溢出；
-            // 改把按鈕放進內容，讓它受 SnackBar 寬度約束而換行。
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(l.updateInAppUnavailable),
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton(
-                    style: TextButton.styleFrom(
-                      foregroundColor:
-                          theme.snackBarTheme.actionTextColor ??
-                          theme.colorScheme.inversePrimary,
-                    ),
-                    onPressed: () {
-                      messenger.hideCurrentSnackBar(
-                        reason: SnackBarClosedReason.action,
-                      );
-                      openExternalUrl(_playStoreUri);
-                    },
-                    child: Text(
-                      l.updateOpenPlayStore,
-                      textAlign: TextAlign.end,
-                    ),
-                  ),
-                ),
-              ],
+            content: MessageActionContent(
+              message: l.updateInAppUnavailable,
+              actionLabel: l.updateOpenPlayStore,
+              onPressed: () {
+                messenger.hideCurrentSnackBar(
+                  reason: SnackBarClosedReason.action,
+                );
+                openExternalUrl(_playStoreUri);
+              },
             ),
           ),
         );
         return;
       }
       if (next != UpdateDownloadPhase.downloaded) return;
-      ScaffoldMessenger.of(context).showSnackBar(
+      final messenger = ScaffoldMessenger.of(context);
+      messenger.showSnackBar(
         SnackBar(
-          content: Text(l.updateDownloadedMessage),
           persist: true,
-          action: SnackBarAction(
-            label: l.updateRestartAction,
-            onPressed: () =>
-                ref.read(playUpdateDownloadProvider.notifier).install(),
+          content: MessageActionContent(
+            message: l.updateDownloadedMessage,
+            actionLabel: l.updateRestartAction,
+            onPressed: () {
+              messenger.hideCurrentSnackBar(
+                reason: SnackBarClosedReason.action,
+              );
+              ref.read(playUpdateDownloadProvider.notifier).install();
+            },
           ),
         ),
       );
