@@ -599,14 +599,9 @@ void main() {
     }
   });
 
-  for (final (locale, scale) in const [
-    (Locale('zh'), 1.0),
-    (Locale('en'), 1.0),
-    (Locale('ja'), 1.0),
-    (Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'), 1.0),
-    (Locale('en'), 1.3),
-    (Locale('ja'), 1.3),
-    (Locale('de'), 1.3),
+  for (final (locale, scale) in [
+    for (final locale in AppLocalizations.supportedLocales)
+      for (final scale in const [1.0, 1.3]) (locale, scale),
   ]) {
     testWidgets('windows: failure offers GitHub without overflow '
         '($locale x$scale)', (tester) async {
