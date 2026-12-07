@@ -15,6 +15,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/services/play_update.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/app_release.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/settings.dart';
 
 http.Response _ok(List<Map<String, dynamic>> body) =>
@@ -535,7 +536,7 @@ void main() {
       await notifier.check(manual: false);
       expect(
         container.read(playUpdateDownloadProvider),
-        PlayDownloadPhase.downloaded,
+        UpdateDownloadPhase.downloaded,
       );
       expect(container.read(appReleaseProvider), isA<ReleaseIdle>());
       expect(
@@ -565,7 +566,7 @@ void main() {
         await notifier.check(manual: false);
         expect(
           container.read(playUpdateDownloadProvider),
-          PlayDownloadPhase.downloading,
+          UpdateDownloadPhase.downloading,
         );
         expect(container.read(appReleaseProvider), isA<ReleaseIdle>());
 
@@ -589,7 +590,7 @@ void main() {
         expect(container.read(appReleaseProvider), isA<ReleaseAvailable>());
         expect(
           container.read(playUpdateDownloadProvider),
-          PlayDownloadPhase.idle,
+          UpdateDownloadPhase.idle,
         );
       },
     );

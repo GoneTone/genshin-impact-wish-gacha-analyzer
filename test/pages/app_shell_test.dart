@@ -22,6 +22,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/state/app_release.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/cloud_sync.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/review_prompt.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/settings.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
@@ -90,7 +91,7 @@ class _Download extends PlayUpdateDownloadNotifier {
   int installs = 0;
 
   /// 直接把狀態設為 [phase]。
-  void setPhase(PlayDownloadPhase phase) => state = phase;
+  void setPhase(UpdateDownloadPhase phase) => state = phase;
 
   @override
   Future<void> install() async => installs++;
@@ -106,7 +107,7 @@ void main() {
   late _Repo repo;
   late ProviderContainer container;
   late _Download download;
-  late StreamController<PlayDownloadProgress> progress;
+  late StreamController<UpdateDownloadProgress> progress;
   late _Prompt prompt;
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -130,7 +131,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     repo = _Repo();
     download = _Download();
-    progress = StreamController<PlayDownloadProgress>.broadcast();
+    progress = StreamController<UpdateDownloadProgress>.broadcast();
     addTearDown(progress.close);
     prompt = _Prompt();
     container = ProviderContainer(
@@ -216,7 +217,7 @@ void main() {
   ) async {
     final l = await pump(tester, const Size(360, 800));
     expect(find.text(l.updateDownloadedMessage), findsNothing);
-    download.setPhase(PlayDownloadPhase.downloaded);
+    download.setPhase(UpdateDownloadPhase.downloaded);
     await tester.pump();
     await tester.pump(const Duration(minutes: 5));
     expect(find.text(l.updateDownloadedMessage), findsOneWidget);
@@ -231,7 +232,7 @@ void main() {
   ) async {
     // Play 在背景下載；沒有提示時，從確認視窗回來後畫面像是什麼都沒發生。
     final l = await pump(tester, const Size(360, 800));
-    download.setPhase(PlayDownloadPhase.downloading);
+    download.setPhase(UpdateDownloadPhase.downloading);
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.text(l.updateDownloadingMessage), findsOneWidget);
@@ -250,7 +251,7 @@ void main() {
     await tester.pump(const Duration(minutes: 5));
     expect(find.text(l.updateDownloadingMessage), findsOneWidget);
 
-    download.setPhase(PlayDownloadPhase.downloaded);
+    download.setPhase(UpdateDownloadPhase.downloaded);
     await tester.pumpAndSettle();
     expect(find.text(l.updateDownloadingMessage), findsNothing);
     expect(find.text(l.updateDownloadedMessage), findsOneWidget);
@@ -267,13 +268,13 @@ void main() {
           locale: locale,
           textScale: scale,
         );
-        download.setPhase(PlayDownloadPhase.downloading);
+        download.setPhase(UpdateDownloadPhase.downloading);
         await tester.pump();
-        download.setPhase(PlayDownloadPhase.idle);
+        download.setPhase(UpdateDownloadPhase.idle);
         await tester.pumpAndSettle();
         expect(find.byType(SnackBar), findsNothing);
 
-        download.setPhase(PlayDownloadPhase.failed);
+        download.setPhase(UpdateDownloadPhase.failed);
         await tester.pumpAndSettle();
         expect(find.text(l.updateInAppUnavailable), findsOneWidget);
         expect(tester.takeException(), isNull);

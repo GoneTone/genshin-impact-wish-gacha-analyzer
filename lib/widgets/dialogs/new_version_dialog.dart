@@ -7,6 +7,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizati
 import 'package:genshin_impact_wish_gacha_analyzer/state/app_release.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/app_dialog.dart';
@@ -79,7 +80,7 @@ class NewVersionDialog extends ConsumerWidget {
               // 已下載完卻沒裝（提示被滑掉或安裝失敗）時，直接重試安裝。
               unawaited(
                 ref.read(playUpdateDownloadProvider) ==
-                        PlayDownloadPhase.downloaded
+                        UpdateDownloadPhase.downloaded
                     ? download.install()
                     : download.start(),
               );

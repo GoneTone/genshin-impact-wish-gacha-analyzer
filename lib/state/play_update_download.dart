@@ -2,24 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/services/play_update.dart';
-
-/// 彈性更新下載狀態。
-enum PlayDownloadPhase {
-  /// 尚未開始，或使用者拒絕更新、接續中的下載中止後回到的初始狀態。
-  idle,
-
-  /// 正在由 Play 下載。
-  downloading,
-
-  /// 下載完成，等待使用者重新啟動安裝。
-  downloaded,
-
-  /// App 內更新無法進行（不允許彈性更新、plugin 失敗等）；可再次開始。
-  failed,
-}
+import 'package:genshin_impact_wish_gacha_analyzer/state/update_download_phase.dart';
 
 /// 管理 Google Play 彈性更新的下載與安裝。
-class PlayUpdateDownloadNotifier extends Notifier<PlayDownloadPhase> {
+class PlayUpdateDownloadNotifier extends Notifier<UpdateDownloadPhase> {
   /// 此類別的 logger。
   static final _log = Logger('release');
 
@@ -27,14 +13,15 @@ class PlayUpdateDownloadNotifier extends Notifier<PlayDownloadPhase> {
   bool _starting = false;
 
   @override
-  PlayDownloadPhase build() => PlayDownloadPhase.idle;
+  UpdateDownloadPhase build() => UpdateDownloadPhase.idle;
 
   /// 開始下載；已在下載或已下載完時不重複觸發。
   Future<void> start() async {
-    if (state != PlayDownloadPhase.idle && state != PlayDownloadPhase.failed) {
+    if (state != UpdateDownloadPhase.idle &&
+        state != UpdateDownloadPhase.failed) {
       return;
     }
-    state = PlayDownloadPhase.downloading;
+    state = UpdateDownloadPhase.downloading;
     _starting = true;
     _log.info('play flexible update start');
     final gateway = ref.read(playUpdateGatewayProvider);
@@ -59,9 +46,9 @@ class PlayUpdateDownloadNotifier extends Notifier<PlayDownloadPhase> {
     _log.info('play flexible update result=${result.name}');
     _starting = false;
     state = switch (result) {
-      PlayDownloadResult.downloaded => PlayDownloadPhase.downloaded,
-      PlayDownloadResult.denied => PlayDownloadPhase.idle,
-      PlayDownloadResult.failed => PlayDownloadPhase.failed,
+      PlayDownloadResult.downloaded => UpdateDownloadPhase.downloaded,
+      PlayDownloadResult.denied => UpdateDownloadPhase.idle,
+      PlayDownloadResult.failed => UpdateDownloadPhase.failed,
     };
   }
 
@@ -75,18 +62,18 @@ class PlayUpdateDownloadNotifier extends Notifier<PlayDownloadPhase> {
   /// 若 plugin 改成啟動就註冊監聽，再改用 installUpdateListener。
   void syncWithPlay(PlayUpdateInfo info) {
     if (info.downloaded) {
-      state = PlayDownloadPhase.downloaded;
+      state = UpdateDownloadPhase.downloaded;
     } else if (info.downloading) {
-      if (state == PlayDownloadPhase.idle ||
-          state == PlayDownloadPhase.failed) {
-        state = PlayDownloadPhase.downloading;
+      if (state == UpdateDownloadPhase.idle ||
+          state == UpdateDownloadPhase.failed) {
+        state = UpdateDownloadPhase.downloading;
       }
-    } else if (state == PlayDownloadPhase.downloading && !_starting) {
+    } else if (state == UpdateDownloadPhase.downloading && !_starting) {
       _log.info(
         'play flexible update no longer in progress '
         'installStatus=${info.installStatus.name}, back to idle',
       );
-      state = PlayDownloadPhase.idle;
+      state = UpdateDownloadPhase.idle;
     }
   }
 
@@ -106,6 +93,6 @@ class PlayUpdateDownloadNotifier extends Notifier<PlayDownloadPhase> {
 
 /// 彈性更新下載狀態的 provider。
 final playUpdateDownloadProvider =
-    NotifierProvider<PlayUpdateDownloadNotifier, PlayDownloadPhase>(
+    NotifierProvider<PlayUpdateDownloadNotifier, UpdateDownloadPhase>(
       PlayUpdateDownloadNotifier.new,
     );

@@ -7,6 +7,7 @@ import 'package:logging/logging.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/services/play_update.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/update_download.dart';
 
 /// 可控制下載結果並記錄呼叫次數的 Play 更新替身。
 class _Gateway implements PlayUpdateGateway {
@@ -95,7 +96,7 @@ void main() {
     final g = _Gateway(PlayDownloadResult.downloaded)..gate.complete();
     final c = _container(g);
     await c.read(playUpdateDownloadProvider.notifier).start();
-    expect(c.read(playUpdateDownloadProvider), PlayDownloadPhase.downloaded);
+    expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.downloaded);
   });
 
   test('flexible update denied → idle; failed or threw → failed', () async {
@@ -111,7 +112,9 @@ void main() {
       await c.read(playUpdateDownloadProvider.notifier).start();
       expect(
         c.read(playUpdateDownloadProvider),
-        e.key == 'denied' ? PlayDownloadPhase.idle : PlayDownloadPhase.failed,
+        e.key == 'denied'
+            ? UpdateDownloadPhase.idle
+            : UpdateDownloadPhase.failed,
         reason: e.key,
       );
       final want = e.key == 'throw' ? 'failed' : e.key;
@@ -130,7 +133,7 @@ void main() {
     final c = _container(g);
     final n = c.read(playUpdateDownloadProvider.notifier);
     final first = n.start();
-    expect(c.read(playUpdateDownloadProvider), PlayDownloadPhase.downloading);
+    expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.downloading);
     await n.start();
     g.gate.complete();
     await first;
@@ -151,7 +154,7 @@ void main() {
     );
     final c = _container(g);
     await c.read(playUpdateDownloadProvider.notifier).start();
-    expect(c.read(playUpdateDownloadProvider), PlayDownloadPhase.downloaded);
+    expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.downloaded);
     expect(g.downloads, 0);
   });
 
@@ -169,7 +172,7 @@ void main() {
       );
       final c = _container(g);
       await c.read(playUpdateDownloadProvider.notifier).start();
-      expect(c.read(playUpdateDownloadProvider), PlayDownloadPhase.failed);
+      expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.failed);
       expect(g.downloads, 0);
       expect(
         logs.any(
@@ -185,7 +188,7 @@ void main() {
     final c = _container(g);
     final n = c.read(playUpdateDownloadProvider.notifier);
     await n.start();
-    expect(c.read(playUpdateDownloadProvider), PlayDownloadPhase.failed);
+    expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.failed);
     await n.start();
     expect(g.downloads, 2);
   });
@@ -197,9 +200,9 @@ void main() {
     final c = _container(g);
     final n = c.read(playUpdateDownloadProvider.notifier);
     n.syncWithPlay(_inProgress(InstallStatus.downloading));
-    expect(c.read(playUpdateDownloadProvider), PlayDownloadPhase.downloading);
+    expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.downloading);
     n.syncWithPlay(_inProgress(InstallStatus.failed));
-    expect(c.read(playUpdateDownloadProvider), PlayDownloadPhase.idle);
+    expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.idle);
     expect(
       logs,
       contains(
@@ -208,7 +211,7 @@ void main() {
       ),
     );
     await n.start();
-    expect(c.read(playUpdateDownloadProvider), PlayDownloadPhase.downloaded);
+    expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.downloaded);
     expect(g.downloads, 1);
   });
 
@@ -219,10 +222,10 @@ void main() {
     final started = n.start();
     await Future<void>.delayed(Duration.zero);
     n.syncWithPlay(_inProgress(InstallStatus.unknown));
-    expect(c.read(playUpdateDownloadProvider), PlayDownloadPhase.downloading);
+    expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.downloading);
     g.gate.complete();
     await started;
-    expect(c.read(playUpdateDownloadProvider), PlayDownloadPhase.downloaded);
+    expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.downloaded);
   });
 
   test('install calls completeFlexible', () async {
@@ -241,7 +244,7 @@ void main() {
     final n = c.read(playUpdateDownloadProvider.notifier);
     await n.start();
     await n.install();
-    expect(c.read(playUpdateDownloadProvider), PlayDownloadPhase.downloaded);
+    expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.downloaded);
     expect(
       logs.any((m) => m.startsWith('WARNING play flexible update install')),
       isTrue,

@@ -6,6 +6,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizati
 import 'package:genshin_impact_wish_gacha_analyzer/state/localization_metadata.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/app_release.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/new_version_dialog.dart';
@@ -22,13 +23,13 @@ class _Download extends PlayUpdateDownloadNotifier {
   int installs = 0;
 
   /// 建立替身；[initial] 為初始階段。
-  _Download([this.initial = PlayDownloadPhase.idle]);
+  _Download([this.initial = UpdateDownloadPhase.idle]);
 
   /// 初始階段。
-  final PlayDownloadPhase initial;
+  final UpdateDownloadPhase initial;
 
   @override
-  PlayDownloadPhase build() => initial;
+  UpdateDownloadPhase build() => initial;
 
   @override
   Future<void> start() async => starts++;
@@ -53,7 +54,7 @@ Future<_Download> _pump(
   required bool android,
   required List<AppRelease> releases,
   String? playTag,
-  PlayDownloadPhase phase = PlayDownloadPhase.idle,
+  UpdateDownloadPhase phase = UpdateDownloadPhase.idle,
 }) async {
   tester.view.physicalSize = const Size(320, 640);
   tester.view.devicePixelRatio = 1;
@@ -141,7 +142,7 @@ void main() {
       android: true,
       releases: [_release('v1.2.0')],
       playTag: 'v1.2.0',
-      phase: PlayDownloadPhase.downloaded,
+      phase: UpdateDownloadPhase.downloaded,
     );
     await tester.tap(find.text('Update'));
     await tester.pumpAndSettle();

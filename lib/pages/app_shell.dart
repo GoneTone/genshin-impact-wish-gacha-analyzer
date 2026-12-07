@@ -15,12 +15,13 @@ import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/review_prompt.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/layout.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/new_version_dialog.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/last_updated_label.dart';
-import 'package:genshin_impact_wish_gacha_analyzer/widgets/play_download_progress.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/widgets/update_download_progress.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/team_links_bar.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/uid_indicator.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/update_progress_dialog.dart';
@@ -160,16 +161,21 @@ class _AppShellState extends ConsumerState<AppShell> {
     });
 
     final l = AppLocalizations.of(context)!;
-    ref.listen<PlayDownloadPhase>(playUpdateDownloadProvider, (prev, next) {
+    ref.listen<UpdateDownloadPhase>(playUpdateDownloadProvider, (prev, next) {
       // Play 在背景下載，沒有這條提示的話，從確認視窗回來後畫面像是什麼都沒發生。
-      if (next == PlayDownloadPhase.downloading) {
+      if (next == UpdateDownloadPhase.downloading) {
         _downloadingBar ??= ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: PlayDownloadProgressBar(), persist: true),
+          SnackBar(
+            content: UpdateDownloadProgressBar(
+              message: l.updateDownloadingMessage,
+            ),
+            persist: true,
+          ),
         )..closed.whenComplete(() => _downloadingBar = null);
         return;
       }
       _downloadingBar?.close();
-      if (next == PlayDownloadPhase.failed) {
+      if (next == UpdateDownloadPhase.failed) {
         final messenger = ScaffoldMessenger.of(context);
         final theme = Theme.of(context);
         messenger.showSnackBar(
@@ -208,7 +214,7 @@ class _AppShellState extends ConsumerState<AppShell> {
         );
         return;
       }
-      if (next != PlayDownloadPhase.downloaded) return;
+      if (next != UpdateDownloadPhase.downloaded) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(l.updateDownloadedMessage),
