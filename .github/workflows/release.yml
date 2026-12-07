@@ -100,16 +100,27 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install Inno Setup 6
+      # Chocolatey 的 innosetup 套件停在 6.x，改從官方 GitHub release 下載並鎖定 SHA256。
+      - name: Install Inno Setup 7
         shell: pwsh
-        run: choco install innosetup -y --no-progress
+        run: |
+          $url = 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe'
+          $sha256 = '8A5A6711C3766A6E5FB74F280BA0E3551E719CE94538D901FDBD1F8F9920B3F0'
+          $exe = Join-Path $env:RUNNER_TEMP 'innosetup-7.1.1-x64.exe'
+          Invoke-WebRequest -Uri $url -OutFile $exe
+          $actual = (Get-FileHash $exe -Algorithm SHA256).Hash
+          if ($actual -ne $sha256) { throw "Inno Setup installer SHA256 mismatch: $actual" }
+          $dir = Join-Path $env:RUNNER_TEMP 'InnoSetup7'
+          $p = Start-Process $exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/ALLUSERS',"/DIR=$dir" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Inno Setup install failed: exit $($p.ExitCode)" }
+          Add-Content -Path $env:GITHUB_PATH -Value $dir
 
       - name: Verify ISCC on PATH
         shell: pwsh
         run: |
           $iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
-          if (-not $iscc) { throw "ISCC.exe not on PATH after chocolatey install" }
-          Write-Host "ISCC: $($iscc.Source)"
+          if (-not $iscc) { throw "ISCC.exe not on PATH after Inno Setup 7 install" }
+          Write-Host "ISCC: $($iscc.Source) ($(& $iscc.Source --version))"
 
       # === C. Version (local only; publish commits the same change) ===
       - name: Rewrite pubspec version
