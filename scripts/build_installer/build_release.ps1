@@ -4,7 +4,7 @@
 #
 # 流程：
 #   1. 從 pubspec.yaml 讀版本號
-#   2. 偵測 Inno Setup 6 與 Rust toolchain (cargo) 是否安裝
+#   2. 偵測 Inno Setup 7 與 Rust toolchain (cargo) 是否安裝
 #   3. flutter pub get + flutter build windows --release
 #   4. 呼叫 ISCC.exe 編譯 installer.iss
 #   5. 報告產物路徑
@@ -35,9 +35,9 @@ Write-Host "Version: $Version" -ForegroundColor Cyan
 function Find-ISCC {
     # 註冊表
     $RegKeys = @(
-        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup 6_is1',
-        'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup 6_is1',
-        'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup 6_is1'
+        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup 7_is1',
+        'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup 7_is1',
+        'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup 7_is1'
     )
     foreach ($key in $RegKeys) {
         if (Test-Path $key) {
@@ -49,16 +49,16 @@ function Find-ISCC {
         }
     }
 
-    # 預設安裝路徑
+    # 預設安裝路徑（x64 版裝在 Program Files，x86 版在 Program Files (x86)）
     $FallbackPaths = @(
-        (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'),
-        (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe')
+        (Join-Path $env:ProgramFiles 'Inno Setup 7\ISCC.exe'),
+        (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 7\ISCC.exe')
     )
     foreach ($p in $FallbackPaths) {
         if (Test-Path $p) { return $p }
     }
 
-    # PATH lookup（CI 環境 / chocolatey 安裝走這條）
+    # PATH lookup（CI 把安裝目錄加進 PATH 走這條）
     $onPath = Get-Command ISCC.exe -ErrorAction SilentlyContinue
     if ($onPath) { return $onPath.Source }
 
@@ -68,12 +68,12 @@ function Find-ISCC {
 $ISCC = Find-ISCC
 if (-not $ISCC) {
     Write-Host ""
-    Write-Host "Inno Setup 6 not found. Please install:" -ForegroundColor Red
+    Write-Host "Inno Setup 7 not found. Please install:" -ForegroundColor Red
     Write-Host "  https://jrsoftware.org/isdl.php" -ForegroundColor Yellow
-    Write-Host "  (requires 6.3 or above)" -ForegroundColor Yellow
+    Write-Host "  (requires 7.1.1 or above)" -ForegroundColor Yellow
     exit 1
 }
-Write-Host "Inno Setup: $ISCC" -ForegroundColor Cyan
+Write-Host "Inno Setup: $ISCC ($(& $ISCC --version))" -ForegroundColor Cyan
 
 # --- 2b. 偵測 cargo (Rust) ----------------------------------------------------
 # Rust 編譯透過 cargokit 掛在 `flutter build windows` 的 CMake 流程上，缺 cargo
