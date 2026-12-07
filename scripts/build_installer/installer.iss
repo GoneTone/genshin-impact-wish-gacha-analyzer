@@ -42,7 +42,9 @@ DefaultDirName={commonpf}\Genshin_Impact_Wish_Gacha_Analyzer
 DefaultGroupName={#MyAppName}
 DisableDirPage=no
 PrivilegesRequired=admin
-ArchitecturesInstallIn64BitMode=x64compatible
+; 安裝程式本身為 64 位元，ArchitecturesAllowed／ArchitecturesInstallIn64BitMode 因此預設為
+; x64compatible：32 位元 Windows 一開始就被擋下，ARM64 仍可透過 x64 模擬安裝。
+SetupArchitecture=x64
 ; 升級覆蓋前透過 Restart Manager 偵測並關閉執行中的主程式，避免檔案被占用而要求重新開機。
 CloseApplications=yes
 SetupIconFile=..\..\windows\runner\resources\app_icon.ico
@@ -50,7 +52,7 @@ UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}
 Compression=lzma2/ultra
 SolidCompression=yes
-WizardStyle=modern
+WizardStyle=windows11 dynamic
 OutputDir=..\..\build\installer
 OutputBaseFilename=Genshin_Impact_Wish_Gacha_Analyzer-Setup-{#MyAppVersion}
 
@@ -70,9 +72,11 @@ Name: "french"; MessagesFile: "compiler:Languages\French.isl"
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 Name: "hebrew"; MessagesFile: "compiler:Languages\Hebrew.isl"
 Name: "hungarian"; MessagesFile: "compiler:Languages\Hungarian.isl"
+Name: "icelandic"; MessagesFile: "compiler:Languages\Icelandic.isl"
 Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
 Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
 Name: "korean"; MessagesFile: "compiler:Languages\Korean.isl"
+Name: "lithuanian"; MessagesFile: "compiler:Languages\Lithuanian.isl"
 Name: "norwegian"; MessagesFile: "compiler:Languages\Norwegian.isl"
 Name: "polish"; MessagesFile: "compiler:Languages\Polish.isl"
 Name: "portuguese"; MessagesFile: "compiler:Languages\Portuguese.isl"
@@ -85,8 +89,8 @@ Name: "tamil"; MessagesFile: "compiler:Languages\Tamil.isl"
 Name: "thai"; MessagesFile: "compiler:Languages\Thai.isl"
 Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "ukrainian"; MessagesFile: "compiler:Languages\Ukrainian.isl"
-Name: "simpchinese"; MessagesFile: "ChineseSimplified.isl"
-Name: "tradchinese"; MessagesFile: "ChineseTraditional.isl"
+Name: "simpchinese"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+Name: "tradchinese"; MessagesFile: "compiler:Languages\ChineseTraditional.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: checkedonce
@@ -105,9 +109,12 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}
     Flags: nowait postinstall skipifsilent
 
 [CustomMessages]
-UninstallRemoveDataBody=Also remove user data?%n%nThis will permanently delete the contents of:%n%1%n%nincluding banner records, settings, caches and logs. This cannot be undone.
-tradchinese.UninstallRemoveDataBody=是否要同時移除使用者資料？%n%n將永久刪除位於以下目錄的所有內容：%n%1%n%n包含卡池記錄、設定、快取與 log。此操作無法復原。
-simpchinese.UninstallRemoveDataBody=是否要同时移除用户数据？%n%n将永久删除位于以下目录的所有内容：%n%1%n%n包含卡池记录、设定、缓存与 log。此操作无法复原。
+; Inno 7 自繪提示框（深色模式、windows11 樣式）不會替無法換行的長字串換行；超出寬度時路徑被截斷、
+; 其後的行也會整段消失。因此路徑拆成 %1（資料夾名）與 %2（%APPDATA%\tw.reh\）兩行短字串；
+; 資料夾名放前面，避免使用者誤以為整個 tw.reh（兩個 App 共用）都會被刪。
+UninstallRemoveDataBody=Also remove user data?%n%nThis will permanently delete the contents of the folder:%n%1%n(in %2)%n%nincluding banner records, settings, caches and logs. This cannot be undone.
+tradchinese.UninstallRemoveDataBody=是否要同時移除使用者資料？%n%n將永久刪除以下資料夾的所有內容：%n%1%n（位於 %2 內）%n%n包含卡池記錄、設定、快取與 log。此操作無法復原。
+simpchinese.UninstallRemoveDataBody=是否要同时移除用户数据？%n%n将永久删除以下文件夹的所有内容：%n%1%n（位于 %2 内）%n%n包含卡池记录、设定、缓存与 log。此操作无法复原。
 
 [Code]
 const
@@ -259,8 +266,8 @@ end;
 
 // 解除安裝流程：usUninstall 階段詢問使用者是否同時移除使用者資料，
 // usPostUninstall 階段依旗標執行 DelTree（主程式檔已被卸載，避免 file lock）。
-// silent 模式（/VERYSILENT、/SILENT）下 MsgBox 自動回傳預設按鈕值 = IDNO，
-// 結果與「預設不勾」一致。
+// silent 模式（/VERYSILENT、/SILENT）須再加 /SUPPRESSMSGBOXES，MsgBox 才會自動回傳預設按鈕值 = IDNO，
+// 結果與「預設不勾」一致；沒加的話提示框仍會跳出來等使用者回答。
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   UserDataDir: String;
@@ -271,7 +278,8 @@ begin
       begin
         ShouldRemoveUserData :=
           MsgBox(
-            FmtMessage(CustomMessage('UninstallRemoveDataBody'), [UserDataDir]),
+            FmtMessage(CustomMessage('UninstallRemoveDataBody'), ['genshin_impact_wish_gacha_analyzer',
+              '%APPDATA%\tw.reh\']),
             mbConfirmation,
             MB_YESNO or MB_DEFBUTTON2
           ) = IDYES;
