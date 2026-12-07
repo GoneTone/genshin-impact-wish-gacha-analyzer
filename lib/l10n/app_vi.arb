@@ -1084,11 +1084,30 @@
   "updateNotesUnavailable": "Hiện không thể hiển thị ghi chú phát hành. Xem chi tiết trên Google Play.",
   "updateDownloadingMessage": "Đang tải bản cập nhật...",
   "@updateDownloadingMessage": {
-    "description": "Android SnackBar text while Google Play downloads the in-app update in the background (shown with percentage and size)"
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "Đã tải xong bản cập nhật",
+  "updateDownloadingVersionMessage": "Đang tải bản cập nhật {version}...",
+  "@updateDownloadingVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadedVersionMessage": "Đã tải xong bản cập nhật {version}",
+  "@updateDownloadedVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "updateRestartAction": "Khởi động lại",
   "updateInAppUnavailable": "Hiện không thể cập nhật trong ứng dụng. Vui lòng cập nhật từ Google Play.",
+  "updateInstallRestartAction": "Cài đặt và khởi động lại",
+  "updateInAppUnavailableWindows": "Hiện không thể cập nhật trong ứng dụng. Vui lòng tải phiên bản mới từ GitHub.",
+  "updateOpenGitHub": "Mở GitHub",
   "updateButtonSkip": "Bỏ qua phiên bản này",
   "updateButtonLater": "Để sau",
   "updateCheckButton": "Kiểm tra cập nhật",

@@ -117,6 +117,7 @@ void main() {
             : UpdateDownloadPhase.failed,
         reason: e.key,
       );
+      expect(logs, contains('INFO play flexible update start tag=null'));
       final want = e.key == 'throw' ? 'failed' : e.key;
       expect(logs, contains('INFO play flexible update result=$want'));
       expect(
@@ -193,6 +194,28 @@ void main() {
     expect(g.downloads, 2);
   });
 
+  test(
+    'dismissFailure turns failed into idle and leaves other phases',
+    () async {
+      final g = _Gateway(PlayDownloadResult.failed)..gate.complete();
+      final c = _container(g);
+      final n = c.read(playUpdateDownloadProvider.notifier);
+      n.dismissFailure();
+      expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.idle);
+      await n.start();
+      n.dismissFailure();
+      expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.idle);
+      await n.start();
+      expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.failed);
+      n.syncWithPlay(_inProgress(InstallStatus.downloaded));
+      n.dismissFailure();
+      expect(
+        c.read(playUpdateDownloadProvider),
+        UpdateDownloadPhase.downloaded,
+      );
+    },
+  );
+
   test('resumed download that Play reports as failed → idle, start works '
       'again', () async {
     final logs = _collectLogs();
@@ -226,6 +249,42 @@ void main() {
     g.gate.complete();
     await started;
     expect(c.read(playUpdateDownloadProvider), UpdateDownloadPhase.downloaded);
+  });
+
+  test('start keeps its tag readable when the phase changes', () async {
+    final g = _Gateway(PlayDownloadResult.downloaded)..gate.complete();
+    final c = _container(g);
+    final n = c.read(playUpdateDownloadProvider.notifier);
+    final seen = <(UpdateDownloadPhase, String?)>[];
+    c.listen(playUpdateDownloadProvider, (_, p) => seen.add((p, n.tag)));
+    await n.start(tag: 'v1.9.0');
+    expect(seen, [
+      (UpdateDownloadPhase.downloading, 'v1.9.0'),
+      (UpdateDownloadPhase.downloaded, 'v1.9.0'),
+    ]);
+  });
+
+  test('syncWithPlay stores the tag of a resumed or finished download', () {
+    final c = _container(_Gateway(PlayDownloadResult.downloaded));
+    final n = c.read(playUpdateDownloadProvider.notifier);
+    final seen = <(UpdateDownloadPhase, String?)>[];
+    c.listen(playUpdateDownloadProvider, (_, p) => seen.add((p, n.tag)));
+    n.syncWithPlay(_inProgress(InstallStatus.downloading), tag: 'v1.9.0');
+    n.syncWithPlay(_inProgress(InstallStatus.downloaded), tag: 'v1.9.0');
+    expect(seen, [
+      (UpdateDownloadPhase.downloading, 'v1.9.0'),
+      (UpdateDownloadPhase.downloaded, 'v1.9.0'),
+    ]);
+  });
+
+  test('a version code without a tag leaves the tag null', () async {
+    final g = _Gateway(PlayDownloadResult.downloaded)..gate.complete();
+    final c = _container(g);
+    final n = c.read(playUpdateDownloadProvider.notifier);
+    await n.start();
+    expect(n.tag, isNull);
+    n.syncWithPlay(_inProgress(InstallStatus.downloaded), tag: null);
+    expect(n.tag, isNull);
   });
 
   test('install calls completeFlexible', () async {

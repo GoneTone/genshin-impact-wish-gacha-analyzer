@@ -27,10 +27,12 @@ import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.da
 import 'package:genshin_impact_wish_gacha_analyzer/state/update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/review_prompt.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/settings.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/windows_update.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/last_updated_label.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/team_links_bar.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/uid_indicator.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/widgets/update_status_bar.dart';
 
 import '../helpers/fake_url_launcher.dart';
 
@@ -85,6 +87,9 @@ class _NoGateway implements ReviewGateway {
 class _Release extends AppReleaseNotifier {
   @override
   Future<void> check({required bool manual}) async {}
+
+  /// 直接把狀態設為 [next]。
+  void show(ReleaseCheckState next) => state = next;
 }
 
 /// 可手動切換階段、記錄 install 呼叫的下載替身。
@@ -92,8 +97,38 @@ class _Download extends PlayUpdateDownloadNotifier {
   /// install 被呼叫的次數。
   int installs = 0;
 
-  /// 直接把狀態設為 [phase]。
-  void setPhase(UpdateDownloadPhase phase) => state = phase;
+  /// [tag] 回傳的值。
+  String? fakeTag;
+
+  /// 直接把狀態設為 [phase]、tag 設為 [tag]。
+  void setPhase(UpdateDownloadPhase phase, [String? tag]) {
+    fakeTag = tag;
+    state = phase;
+  }
+
+  @override
+  String? get tag => fakeTag;
+
+  @override
+  Future<void> install() async => installs++;
+}
+
+/// 可手動切換階段、記錄 install 呼叫的 Windows 下載替身。
+class _WindowsDownload extends WindowsUpdateNotifier {
+  /// install 被呼叫的次數。
+  int installs = 0;
+
+  /// [tag] 回傳的值。
+  String? fakeTag;
+
+  /// 直接把狀態設為 [phase]、tag 設為 [tag]。
+  void setPhase(UpdateDownloadPhase phase, [String? tag]) {
+    fakeTag = tag;
+    state = phase;
+  }
+
+  @override
+  String? get tag => fakeTag;
 
   @override
   Future<void> install() async => installs++;
@@ -115,6 +150,8 @@ void main() {
   late _Repo repo;
   late ProviderContainer container;
   late _Download download;
+  late _Release release;
+  late _WindowsDownload windows;
   late StreamController<UpdateDownloadProgress> progress;
   late _Prompt prompt;
 
@@ -140,6 +177,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     repo = _Repo();
     download = _Download();
+    windows = _WindowsDownload();
     progress = StreamController<UpdateDownloadProgress>.broadcast();
     addTearDown(progress.close);
     prompt = _Prompt();
@@ -147,9 +185,10 @@ void main() {
       overrides: [
         appVersionProvider.overrideWithValue('1.8.1'),
         gachaRepositoryProvider.overrideWith(() => repo),
-        appReleaseProvider.overrideWith(_Release.new),
+        appReleaseProvider.overrideWith(() => release = _Release()),
         cloudSyncProvider.overrideWith(_Sync.new),
         playUpdateDownloadProvider.overrideWith(() => download),
+        windowsUpdateProvider.overrideWith(() => windows),
         playDownloadProgressProvider.overrideWith((ref) => progress.stream),
         reviewPromptProvider.overrideWithValue(prompt),
         if (android) ...[
@@ -159,6 +198,10 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
+    // 替身要先建好才能直接改狀態；狀態列收起（例如開著鍵盤）時沒有人讀它們。
+    container
+      ..read(playUpdateDownloadProvider)
+      ..read(windowsUpdateProvider);
     await container.read(settingsProvider.notifier).waitForLoad();
     if (alias != null) {
       await container
@@ -225,30 +268,34 @@ void main() {
     expect(prompt.calls.single.$2, isFalse);
   });
 
-  testWidgets('downloaded update shows a persistent restart snackbar', (
+  /// 底部的更新狀態列。
+  Finder statusBar() => find.byType(UpdateStatusBar);
+
+  testWidgets('android: downloaded shows a restart bar with the Play version', (
     tester,
   ) async {
-    final l = await pump(tester, const Size(360, 800));
-    expect(find.text(l.updateDownloadedMessage), findsNothing);
-    download.setPhase(UpdateDownloadPhase.downloaded);
+    final l = await pump(tester, const Size(360, 800), android: true);
+    expect(tester.getSize(statusBar()).height, 0);
+    download.setPhase(UpdateDownloadPhase.downloaded, 'v1.11.0');
     await tester.pump();
     await tester.pump(const Duration(minutes: 5));
-    expect(find.text(l.updateDownloadedMessage), findsOneWidget);
+    expect(find.text(l.updateDownloadedVersionMessage('v1.11.0')), findsOne);
+    expect(find.byType(SnackBar), findsNothing);
     await tester.tap(find.text(l.updateRestartAction));
     expect(download.installs, 1);
-    final bar = tester.widget<SnackBar>(find.byType(SnackBar));
-    expect(bar.persist, isTrue);
-  });
+    expect(windows.installs, 0);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-  testWidgets('downloading update shows progress until it is downloaded', (
+  testWidgets('android: downloading shows progress until it is downloaded', (
     tester,
   ) async {
     // Play 在背景下載；沒有提示時，從確認視窗回來後畫面像是什麼都沒發生。
     final l = await pump(tester, const Size(360, 800), android: true);
-    download.setPhase(UpdateDownloadPhase.downloading);
+    download.setPhase(UpdateDownloadPhase.downloading, 'v1.11.0');
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text(l.updateDownloadingMessage), findsOneWidget);
+    expect(find.text(l.updateDownloadingVersionMessage('v1.11.0')), findsOne);
+    expect(find.byType(SnackBar), findsNothing);
     // 總大小未知時是不確定進度條、沒有百分比。
     expect(
       tester
@@ -262,13 +309,25 @@ void main() {
     expect(find.text('45%'), findsOneWidget);
     expect(find.text('5.0 MB / 11.0 MB'), findsOneWidget);
     await tester.pump(const Duration(minutes: 5));
-    expect(find.text(l.updateDownloadingMessage), findsOneWidget);
+    expect(find.text(l.updateDownloadingVersionMessage('v1.11.0')), findsOne);
 
+    download.setPhase(UpdateDownloadPhase.downloaded, 'v1.11.0');
+    await tester.pumpAndSettle();
+    expect(
+      find.text(l.updateDownloadingVersionMessage('v1.11.0')),
+      findsNothing,
+    );
+    expect(find.text(l.updateDownloadedVersionMessage('v1.11.0')), findsOne);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('android: a version code without a tag keeps the old text', (
+    tester,
+  ) async {
+    final l = await pump(tester, const Size(360, 800), android: true);
     download.setPhase(UpdateDownloadPhase.downloaded);
     await tester.pumpAndSettle();
-    expect(find.text(l.updateDownloadingMessage), findsNothing);
     expect(find.text(l.updateDownloadedMessage), findsOneWidget);
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   for (final locale in AppLocalizations.supportedLocales) {
     for (final scale in const [1.0, 1.3]) {
@@ -278,6 +337,7 @@ void main() {
         final l = await pump(
           tester,
           const Size(320, 640),
+          android: true,
           locale: locale,
           textScale: scale,
         );
@@ -285,11 +345,14 @@ void main() {
         await tester.pump();
         download.setPhase(UpdateDownloadPhase.idle);
         await tester.pumpAndSettle();
-        expect(find.byType(SnackBar), findsNothing);
+        expect(tester.getSize(statusBar()).height, 0);
 
         download.setPhase(UpdateDownloadPhase.failed);
         await tester.pumpAndSettle();
+        // 失敗提示留在狀態列，不會像 SnackBar 幾秒就消失。
+        await tester.pump(const Duration(seconds: 10));
         expect(find.text(l.updateInAppUnavailable), findsOneWidget);
+        expect(find.byType(SnackBar), findsNothing);
         expect(tester.takeException(), isNull);
         await tester.tap(find.text(l.updateOpenPlayStore));
         await tester.pumpAndSettle();
@@ -297,8 +360,276 @@ void main() {
           'https://play.google.com/store/apps/details?id=tw.reh.genshin.gacha',
         ]);
         expect(find.text(l.updateInAppUnavailable), findsNothing);
+        expect(tester.getSize(statusBar()).height, 0);
       });
     }
+  }
+
+  testWidgets('windows: downloaded shows an Install and restart bar', (
+    tester,
+  ) async {
+    final l = await pump(tester, const Size(1280, 800));
+    windows.setPhase(UpdateDownloadPhase.downloaded, 'v1.11.0');
+    await tester.pump();
+    await tester.pump(const Duration(minutes: 5));
+    expect(find.text(l.updateDownloadedVersionMessage('v1.11.0')), findsOne);
+    expect(find.text(l.updateRestartAction), findsNothing);
+    expect(find.byType(SnackBar), findsNothing);
+    await tester.tap(find.text(l.updateInstallRestartAction));
+    expect(windows.installs, 1);
+    expect(download.installs, 0);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+  testWidgets('windows: downloaded bar fits a phone-width window (de x1.3)', (
+    tester,
+  ) async {
+    final l = await pump(
+      tester,
+      const Size(320, 640),
+      locale: const Locale('de'),
+      textScale: 1.3,
+    );
+    windows.setPhase(UpdateDownloadPhase.downloaded, 'v1.11.0');
+    await tester.pumpAndSettle();
+    expect(find.text(l.updateDownloadedVersionMessage('v1.11.0')), findsOne);
+    expect(find.text(l.updateInstallRestartAction), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text(l.updateInstallRestartAction));
+    expect(windows.installs, 1);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+  testWidgets('windows: downloading shows progress from the Windows notifier', (
+    tester,
+  ) async {
+    final l = await pump(tester, const Size(1280, 800));
+    windows.setPhase(UpdateDownloadPhase.downloading, 'v1.11.0');
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(l.updateDownloadingVersionMessage('v1.11.0')), findsOne);
+    container.read(windowsUpdateProgressProvider.notifier).set((
+      bytes: 5 * 1024 * 1024,
+      total: 11 * 1024 * 1024,
+    ));
+    // Play 的進度不該出現在 Windows。
+    progress.add((bytes: 1, total: 11 * 1024 * 1024));
+    await tester.pump();
+    expect(find.text('45%'), findsOneWidget);
+    expect(find.text('5.0 MB / 11.0 MB'), findsOneWidget);
+
+    windows.setPhase(UpdateDownloadPhase.downloaded, 'v1.11.0');
+    await tester.pumpAndSettle();
+    expect(
+      find.text(l.updateDownloadingVersionMessage('v1.11.0')),
+      findsNothing,
+    );
+    expect(find.text(l.updateDownloadedVersionMessage('v1.11.0')), findsOne);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+  for (final android in [true, false]) {
+    testWidgets('status bar disappears when the phase leaves downloaded '
+        '(android=$android)', (tester) async {
+      await pump(tester, const Size(1280, 800), android: android);
+      void setPhase(UpdateDownloadPhase p) => android
+          ? download.setPhase(p, 'v1.11.0')
+          : windows.setPhase(p, 'v1.11.0');
+      setPhase(UpdateDownloadPhase.downloaded);
+      await tester.pumpAndSettle();
+      expect(tester.getSize(statusBar()).height, greaterThan(0));
+      setPhase(UpdateDownloadPhase.idle);
+      await tester.pumpAndSettle();
+      expect(tester.getSize(statusBar()).height, 0);
+      expect(find.byType(SnackBar), findsNothing);
+    });
+  }
+
+  // 三種版面：狀態列在內容欄最底部、頁尾之上，佔版面高度而不是疊在內容上，也不蓋到側欄。
+  for (final (layout, size, platform, android) in const [
+    ('phone portrait', Size(360, 800), TargetPlatform.android, true),
+    ('phone landscape', Size(800, 360), TargetPlatform.android, true),
+    ('desktop', Size(1280, 800), TargetPlatform.windows, false),
+  ]) {
+    for (final (locale, scale) in const [
+      (Locale('zh'), 1.0),
+      (Locale('en'), 1.0),
+      (Locale('de'), 1.3),
+      (Locale('ja'), 1.3),
+    ]) {
+      for (final phase in const [
+        UpdateDownloadPhase.downloading,
+        UpdateDownloadPhase.downloaded,
+        UpdateDownloadPhase.failed,
+      ]) {
+        testWidgets('$layout: ${phase.name} bar sits below the page without '
+            'overlap ($locale x$scale)', (tester) async {
+          await pump(
+            tester,
+            size,
+            android: android,
+            locale: locale,
+            textScale: scale,
+            body: const SizedBox.expand(key: Key('page')),
+          );
+          // 測試字型下，展開側欄底部按鈕在桌面 de x1.3 有與狀態列無關的既有溢出；只檢查狀態列出現後的版面。
+          if (platform == TargetPlatform.windows &&
+              locale == const Locale('de')) {
+            tester.takeException();
+          }
+          final page = find.byKey(const Key('page'));
+          final idlePage = tester.getRect(page);
+          android
+              ? download.setPhase(phase, 'v1.11.0')
+              : windows.setPhase(phase, 'v1.11.0');
+          await tester.pump();
+          // 確定的進度，不確定進度條會讓 pumpAndSettle 等不完；Play 的進度要等狀態列訂閱後才送。
+          container.read(windowsUpdateProgressProvider.notifier).set((
+            bytes: 5 * 1024 * 1024,
+            total: 11 * 1024 * 1024,
+          ));
+          progress.add((bytes: 5 * 1024 * 1024, total: 11 * 1024 * 1024));
+          await tester.pumpAndSettle();
+          final e = tester.takeException();
+          expect(
+            e,
+            isNull,
+            reason: e is FlutterError ? e.toStringDeep() : '$e',
+          );
+          final bar = tester.getRect(statusBar());
+          final shown = tester.getRect(page);
+          expect(bar.height, greaterThan(0));
+          expect(shown.height, lessThan(idlePage.height));
+          expect(shown.bottom, lessThanOrEqualTo(bar.top + 0.5));
+          expect(bar.left, closeTo(shown.left, 0.5));
+          expect(bar.width, closeTo(shown.width, 0.5));
+          final footer = find.byKey(const Key('shell-bottom-bar'));
+          if (footer.evaluate().isEmpty) {
+            expect(bar.bottom, lessThanOrEqualTo(size.height + 0.5));
+          } else {
+            expect(bar.bottom, closeTo(tester.getRect(footer).top, 0.5));
+          }
+        }, variant: TargetPlatformVariant.only(platform));
+      }
+    }
+  }
+
+  testWidgets('phone landscape: bar content stays above the gesture bar', (
+    tester,
+  ) async {
+    // 橫向沒有頁尾，狀態列自己避開手勢列；背景仍延伸到螢幕底。
+    final l = await pump(tester, const Size(800, 360), android: true);
+    tester.view.padding = const FakeViewPadding(bottom: 24);
+    tester.view.viewPadding = const FakeViewPadding(bottom: 24);
+    download.setPhase(UpdateDownloadPhase.downloaded, 'v1.11.0');
+    await tester.pumpAndSettle();
+    expect(
+      tester.getRect(find.text(l.updateRestartAction)).bottom,
+      lessThanOrEqualTo(360 - 24),
+    );
+    expect(tester.getRect(statusBar()).bottom, 360);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('phone portrait: footer already covers the gesture bar', (
+    tester,
+  ) async {
+    // 有頁尾時由頁尾避開手勢列，狀態列不再多墊一次。
+    await pump(tester, const Size(360, 800), android: true);
+    download.setPhase(UpdateDownloadPhase.downloaded, 'v1.11.0');
+    await tester.pumpAndSettle();
+    final plain = tester.getSize(statusBar()).height;
+    tester.view.padding = const FakeViewPadding(bottom: 24);
+    tester.view.viewPadding = const FakeViewPadding(bottom: 24);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(statusBar()).height, plain);
+    expect(
+      tester.getRect(statusBar()).bottom,
+      tester.getRect(find.byKey(const Key('shell-bottom-bar'))).top,
+    );
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('phone landscape keyboard hides the status bar until it closes', (
+    tester,
+  ) async {
+    // 橫向開鍵盤後只剩約 110dp，跟頁尾一樣先收起，把高度留給輸入框。
+    await pump(tester, const Size(800, 360), android: true, keyboard: 250);
+    download.setPhase(UpdateDownloadPhase.downloaded, 'v1.11.0');
+    await tester.pumpAndSettle();
+    final e = tester.takeException();
+    expect(e, isNull, reason: e is FlutterError ? e.toStringDeep() : '$e');
+    expect(statusBar(), findsNothing);
+    tester.view.viewInsets = FakeViewPadding.zero;
+    await tester.pumpAndSettle();
+    expect(tester.getSize(statusBar()).height, greaterThan(0));
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('windows: every Update press on a release without digest shows '
+      'the failure bar again', (tester) async {
+    final l = await pump(tester, const Size(1280, 800));
+    final noDigest = AppRelease(
+      tagName: 'v1.9.0',
+      version: '1.9.0',
+      name: 'v1.9.0',
+      body: '',
+      htmlUrl: 'https://example.com/v1.9.0',
+      publishedAt: DateTime.utc(2026, 12),
+    );
+    for (var i = 0; i < 2; i++) {
+      release.show(const ReleaseIdle());
+      release.show(ReleaseAvailable([noDigest], inAppInstall: true));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l.updateButtonUpdate));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(l.updateInAppUnavailableWindows),
+        findsOneWidget,
+        reason: 'press ${i + 1}',
+      );
+      // 失敗提示一直留著，關掉後再按第二次。
+      await tester.pump(const Duration(seconds: 10));
+      expect(find.text(l.updateInAppUnavailableWindows), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+      await tester.tap(
+        find.byTooltip(
+          MaterialLocalizations.of(
+            tester.element(statusBar()),
+          ).closeButtonTooltip,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(l.updateInAppUnavailableWindows), findsNothing);
+      expect(tester.getSize(statusBar()).height, 0);
+    }
+  });
+
+  for (final (locale, scale) in const [
+    (Locale('zh'), 1.0),
+    (Locale('en'), 1.0),
+    (Locale('ja'), 1.0),
+    (Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'), 1.0),
+    (Locale('en'), 1.3),
+    (Locale('ja'), 1.3),
+    (Locale('de'), 1.3),
+  ]) {
+    testWidgets('windows: failure offers GitHub without overflow '
+        '($locale x$scale)', (tester) async {
+      final launcher = installFakeUrlLauncher();
+      final l = await pump(
+        tester,
+        const Size(320, 640),
+        locale: locale,
+        textScale: scale,
+      );
+      windows.setPhase(UpdateDownloadPhase.failed);
+      await tester.pumpAndSettle();
+      expect(find.text(l.updateInAppUnavailableWindows), findsOneWidget);
+      expect(find.text(l.updateInAppUnavailable), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text(l.updateOpenGitHub));
+      await tester.pumpAndSettle();
+      expect(launcher.launched, [
+        'https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/releases/latest',
+      ]);
+      expect(find.text(l.updateInAppUnavailableWindows), findsNothing);
+      expect(tester.getSize(statusBar()).height, 0);
+    });
   }
 
   testWidgets('phone portrait uses a drawer instead of the rail', (

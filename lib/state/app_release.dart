@@ -11,6 +11,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/settings.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/windows_update.dart';
 
 export 'package:genshin_impact_wish_gacha_analyzer/services/app_release_checker.dart'
     show AppRelease;
@@ -42,13 +43,20 @@ class ReleaseUpToDate extends ReleaseCheckState {
 class ReleaseAvailable extends ReleaseCheckState {
   /// 建立 [ReleaseAvailable]，[releases] 為所有比當前更新的版本（降序）；
   /// Android 時為不超過 [playTag] 的子集，可能為空。
-  const ReleaseAvailable(this.releases, {this.playTag});
+  const ReleaseAvailable(
+    this.releases, {
+    this.playTag,
+    this.inAppInstall = false,
+  });
 
   /// 比當前版本更新的版本列表（降序）；Android 取不到說明時可能為空。
   final List<AppRelease> releases;
 
   /// Android 由 Play 版本代碼換算出的 tag；Windows 為 null。
   final String? playTag;
+
+  /// Windows 是否提供軟體內下載安裝；Android 不使用。
+  final bool inAppInstall;
 }
 
 /// 版本檢查失敗。
@@ -104,6 +112,20 @@ class AppReleaseNotifier extends Notifier<ReleaseCheckState> {
       return;
     }
 
+    final eligible = ref.read(windowsInAppUpdateEligibleProvider);
+    final wasDownloaded =
+        ref.read(windowsUpdateProvider) == UpdateDownloadPhase.downloaded;
+    // 剛沿用成已下載時，底部狀態列的「安裝並重新啟動」就是提示，不再多跳一個 dialog。
+    if (await _syncWindowsInstaller(releases, eligible: eligible) &&
+        !wasDownloaded) {
+      Logger('release').info(
+        'release check: ${releases.first.tagName} already downloaded, '
+        'showing install prompt',
+      );
+      state = const ReleaseIdle();
+      return;
+    }
+
     if (releases.isEmpty) {
       Logger('release').info('release check: up-to-date');
       state = manual ? const ReleaseUpToDate() : const ReleaseIdle();
@@ -112,7 +134,7 @@ class AppReleaseNotifier extends Notifier<ReleaseCheckState> {
 
     Logger('release').info(
       'release check: ${releases.length} newer release(s), '
-      'latest=${releases.first.tagName}',
+      'latest=${releases.first.tagName} inAppInstall=$eligible',
     );
 
     if (!manual) {
@@ -123,7 +145,32 @@ class AppReleaseNotifier extends Notifier<ReleaseCheckState> {
       }
     }
 
-    state = ReleaseAvailable(releases);
+    state = ReleaseAvailable(releases, inAppInstall: eligible);
+  }
+
+  /// 可軟體內更新時，沿用已下載的最新版安裝檔並整理 Windows `update` 資料夾。
+  ///
+  /// 已是最新版時全部刪除；不可軟體內更新（debug 或沒有安裝紀錄）時不碰資料夾，避免動到已安裝版的檔案。
+  /// 回傳是否沿用成功。I/O 失敗只記 log，不影響版本檢查。
+  Future<bool> _syncWindowsInstaller(
+    List<AppRelease> releases, {
+    required bool eligible,
+  }) async {
+    if (!eligible) return false;
+    final update = ref.read(windowsUpdateProvider.notifier);
+    try {
+      if (releases.isEmpty) {
+        await update.cleanup();
+        return false;
+      }
+      // 先沿用再清理：沿用時才會讀出上次安裝留下的 install.log，清理會把它刪掉。
+      final adopted = await update.adoptExisting(releases.first);
+      await update.cleanup(keep: releases.first);
+      return adopted;
+    } on Object catch (e, st) {
+      Logger('release.install').warning('update dir sync failed', e, st);
+      return false;
+    }
   }
 
   /// Android 檢查流程：由 Play 判斷有無新版，GitHub 僅提供更新說明。
@@ -150,8 +197,8 @@ class AppReleaseNotifier extends Notifier<ReleaseCheckState> {
     final download = ref.read(playUpdateDownloadProvider.notifier);
     final wasDownloaded =
         ref.read(playUpdateDownloadProvider) == UpdateDownloadPhase.downloaded;
-    download.syncWithPlay(info);
-    // 剛同步成已下載時，常駐的「重新啟動」SnackBar 就是提示，不再多跳一個 dialog。
+    download.syncWithPlay(info, tag: tag);
+    // 剛同步成已下載時，底部狀態列的「重新啟動」就是提示，不再多跳一個 dialog。
     if (info.downloaded && !wasDownloaded) {
       log.info('play update already downloaded, showing restart prompt');
       state = const ReleaseIdle();
