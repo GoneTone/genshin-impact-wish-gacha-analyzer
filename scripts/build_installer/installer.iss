@@ -265,8 +265,8 @@ end;
 
 // 解除安裝流程：usUninstall 階段詢問使用者是否同時移除使用者資料，
 // usPostUninstall 階段依旗標執行 DelTree（主程式檔已被卸載，避免 file lock）。
-// silent 模式（/VERYSILENT、/SILENT）下 MsgBox 自動回傳預設按鈕值 = IDNO，
-// 結果與「預設不勾」一致。
+// silent 模式（/VERYSILENT、/SILENT）須再加 /SUPPRESSMSGBOXES，MsgBox 才會自動回傳預設按鈕值 = IDNO，
+// 結果與「預設不勾」一致；沒加的話提示框仍會跳出來等使用者回答。
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   UserDataDir: String;
