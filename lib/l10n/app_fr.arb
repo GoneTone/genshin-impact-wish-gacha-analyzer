@@ -1087,8 +1087,12 @@
     "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "La mise à jour a été téléchargée",
+  "@updateDownloadedMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
+  },
   "updateDownloadingVersionMessage": "Téléchargement de la mise à jour {version}...",
   "@updateDownloadingVersionMessage": {
+    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
     "placeholders": {
       "version": {
         "type": "String"
@@ -1097,6 +1101,7 @@
   },
   "updateDownloadedVersionMessage": "La mise à jour {version} a été téléchargée",
   "@updateDownloadedVersionMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
     "placeholders": {
       "version": {
         "type": "String"
@@ -1106,8 +1111,17 @@
   "updateRestartAction": "Redémarrer",
   "updateInAppUnavailable": "Impossible de mettre à jour depuis l'application pour le moment. Veuillez passer par Google Play.",
   "updateInstallRestartAction": "Installer et redémarrer",
+  "@updateInstallRestartAction": {
+    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
+  },
   "updateInAppUnavailableWindows": "Impossible de mettre à jour depuis l'application pour le moment. Veuillez télécharger la nouvelle version sur GitHub.",
+  "@updateInAppUnavailableWindows": {
+    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
+  },
   "updateOpenGitHub": "Ouvrir GitHub",
+  "@updateOpenGitHub": {
+    "description": "Windows bottom status bar action that opens the latest GitHub release page"
+  },
   "updateButtonSkip": "Ignorer cette version",
   "updateButtonLater": "Plus tard",
   "updateCheckButton": "Vérifier les mises à jour",
