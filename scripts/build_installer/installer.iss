@@ -42,7 +42,9 @@ DefaultDirName={commonpf}\Genshin_Impact_Wish_Gacha_Analyzer
 DefaultGroupName={#MyAppName}
 DisableDirPage=no
 PrivilegesRequired=admin
-ArchitecturesInstallIn64BitMode=x64compatible
+; 安裝程式本身為 64 位元，ArchitecturesAllowed／ArchitecturesInstallIn64BitMode 因此預設為
+; x64compatible：32 位元 Windows 一開始就被擋下，ARM64 仍可透過 x64 模擬安裝。
+SetupArchitecture=x64
 ; 升級覆蓋前透過 Restart Manager 偵測並關閉執行中的主程式，避免檔案被占用而要求重新開機。
 CloseApplications=yes
 SetupIconFile=..\..\windows\runner\resources\app_icon.ico
@@ -50,7 +52,7 @@ UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}
 Compression=lzma2/ultra
 SolidCompression=yes
-WizardStyle=modern
+WizardStyle=windows11 dynamic
 OutputDir=..\..\build\installer
 OutputBaseFilename=Genshin_Impact_Wish_Gacha_Analyzer-Setup-{#MyAppVersion}
 
@@ -70,9 +72,11 @@ Name: "french"; MessagesFile: "compiler:Languages\French.isl"
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 Name: "hebrew"; MessagesFile: "compiler:Languages\Hebrew.isl"
 Name: "hungarian"; MessagesFile: "compiler:Languages\Hungarian.isl"
+Name: "icelandic"; MessagesFile: "compiler:Languages\Icelandic.isl"
 Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
 Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
 Name: "korean"; MessagesFile: "compiler:Languages\Korean.isl"
+Name: "lithuanian"; MessagesFile: "compiler:Languages\Lithuanian.isl"
 Name: "norwegian"; MessagesFile: "compiler:Languages\Norwegian.isl"
 Name: "polish"; MessagesFile: "compiler:Languages\Polish.isl"
 Name: "portuguese"; MessagesFile: "compiler:Languages\Portuguese.isl"
@@ -85,8 +89,8 @@ Name: "tamil"; MessagesFile: "compiler:Languages\Tamil.isl"
 Name: "thai"; MessagesFile: "compiler:Languages\Thai.isl"
 Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "ukrainian"; MessagesFile: "compiler:Languages\Ukrainian.isl"
-Name: "simpchinese"; MessagesFile: "ChineseSimplified.isl"
-Name: "tradchinese"; MessagesFile: "ChineseTraditional.isl"
+Name: "simpchinese"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+Name: "tradchinese"; MessagesFile: "compiler:Languages\ChineseTraditional.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: checkedonce
