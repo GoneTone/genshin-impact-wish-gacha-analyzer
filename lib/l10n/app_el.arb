@@ -1084,11 +1084,44 @@
   "updateNotesUnavailable": "Οι σημειώσεις έκδοσης δεν είναι διαθέσιμες αυτή τη στιγμή. Δείτε λεπτομέρειες στο Google Play.",
   "updateDownloadingMessage": "Λήψη ενημέρωσης...",
   "@updateDownloadingMessage": {
-    "description": "Android SnackBar text while Google Play downloads the in-app update in the background (shown with percentage and size)"
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "Η ενημέρωση λήφθηκε",
+  "@updateDownloadedMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
+  },
+  "updateDownloadingVersionMessage": "Λήψη ενημέρωσης {version}...",
+  "@updateDownloadingVersionMessage": {
+    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadedVersionMessage": "Η ενημέρωση {version} λήφθηκε",
+  "@updateDownloadedVersionMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "updateRestartAction": "Επανεκκίνηση",
   "updateInAppUnavailable": "Δεν είναι δυνατή η ενημέρωση μέσα από την εφαρμογή αυτή τη στιγμή. Ενημερώστε από το Google Play.",
+  "updateInstallRestartAction": "Εγκατάσταση και επανεκκίνηση",
+  "@updateInstallRestartAction": {
+    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
+  },
+  "updateInAppUnavailableWindows": "Δεν είναι δυνατή η ενημέρωση μέσα από την εφαρμογή αυτή τη στιγμή. Κατεβάστε τη νέα έκδοση από το GitHub.",
+  "@updateInAppUnavailableWindows": {
+    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
+  },
+  "updateOpenGitHub": "Άνοιγμα GitHub",
+  "@updateOpenGitHub": {
+    "description": "Windows bottom status bar action that opens the latest GitHub release page"
+  },
   "updateButtonSkip": "Παράλειψη αυτής της έκδοσης",
   "updateButtonLater": "Αργότερα",
   "updateCheckButton": "Έλεγχος για ενημερώσεις",
