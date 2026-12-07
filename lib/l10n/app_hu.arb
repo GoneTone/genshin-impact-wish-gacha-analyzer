@@ -1084,11 +1084,30 @@
   "updateNotesUnavailable": "A kiadási megjegyzések jelenleg nem érhetők el. A részletekért lásd a Google Playt.",
   "updateDownloadingMessage": "A frissítés letöltése...",
   "@updateDownloadingMessage": {
-    "description": "Android SnackBar text while Google Play downloads the in-app update in the background (shown with percentage and size)"
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "A frissítés letöltődött",
+  "updateDownloadingVersionMessage": "A frissítés letöltése: {version}...",
+  "@updateDownloadingVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadedVersionMessage": "A frissítés letöltődött: {version}",
+  "@updateDownloadedVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "updateRestartAction": "Újraindítás",
   "updateInAppUnavailable": "Az alkalmazáson belüli frissítés most nem lehetséges. Frissítsen a Google Playen keresztül.",
+  "updateInstallRestartAction": "Telepítés és újraindítás",
+  "updateInAppUnavailableWindows": "Az alkalmazáson belüli frissítés most nem lehetséges. Töltse le az új verziót a GitHubról.",
+  "updateOpenGitHub": "GitHub megnyitása",
   "updateButtonSkip": "Verzió kihagyása",
   "updateButtonLater": "Később",
   "updateCheckButton": "Frissítések keresése",

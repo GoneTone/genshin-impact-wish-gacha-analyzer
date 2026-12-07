@@ -1084,11 +1084,30 @@
   "updateNotesUnavailable": "Sürüm notları şu anda kullanılamıyor. Ayrıntılar için Google Play'e bakın.",
   "updateDownloadingMessage": "Güncelleme indiriliyor...",
   "@updateDownloadingMessage": {
-    "description": "Android SnackBar text while Google Play downloads the in-app update in the background (shown with percentage and size)"
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "Güncelleme indirildi",
+  "updateDownloadingVersionMessage": "Güncelleme {version} indiriliyor...",
+  "@updateDownloadingVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadedVersionMessage": "Güncelleme {version} indirildi",
+  "@updateDownloadedVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "updateRestartAction": "Yeniden başlat",
   "updateInAppUnavailable": "Şu anda uygulama içinden güncellenemiyor. Lütfen Google Play üzerinden güncelleyin.",
+  "updateInstallRestartAction": "Yükle ve yeniden başlat",
+  "updateInAppUnavailableWindows": "Şu anda uygulama içinden güncellenemiyor. Lütfen yeni sürümü GitHub'dan indirin.",
+  "updateOpenGitHub": "GitHub'ı aç",
   "updateButtonSkip": "Bu sürümü atla",
   "updateButtonLater": "Daha sonra",
   "updateCheckButton": "Güncellemeleri denetle",

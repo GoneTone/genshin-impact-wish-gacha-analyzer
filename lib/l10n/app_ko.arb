@@ -1084,11 +1084,30 @@
   "updateNotesUnavailable": "지금은 릴리스 노트를 불러올 수 없습니다. 자세한 내용은 Google Play에서 확인하세요.",
   "updateDownloadingMessage": "업데이트를 다운로드하는 중...",
   "@updateDownloadingMessage": {
-    "description": "Android SnackBar text while Google Play downloads the in-app update in the background (shown with percentage and size)"
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "업데이트를 다운로드했습니다",
+  "updateDownloadingVersionMessage": "업데이트 {version} 다운로드 중...",
+  "@updateDownloadingVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadedVersionMessage": "업데이트 {version} 다운로드를 완료했습니다",
+  "@updateDownloadedVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "updateRestartAction": "다시 시작",
   "updateInAppUnavailable": "지금은 앱에서 업데이트할 수 없습니다. Google Play에서 업데이트해 주세요.",
+  "updateInstallRestartAction": "설치 후 다시 시작",
+  "updateInAppUnavailableWindows": "지금은 앱에서 업데이트할 수 없습니다. GitHub에서 새 버전을 다운로드해 주세요.",
+  "updateOpenGitHub": "GitHub 열기",
   "updateButtonSkip": "이 버전 건너뛰기",
   "updateButtonLater": "나중에",
   "updateCheckButton": "업데이트 확인",

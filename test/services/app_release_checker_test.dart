@@ -18,6 +18,7 @@ Map<String, dynamic> _release({
   String name = '',
   String body = '',
   String htmlUrl = 'https://example.com',
+  Object? assets,
 }) => {
   'tag_name': tag,
   'name': name,
@@ -26,6 +27,7 @@ Map<String, dynamic> _release({
   'draft': draft,
   'html_url': htmlUrl,
   'published_at': published,
+  'assets': ?assets,
 };
 
 void main() {
@@ -463,6 +465,93 @@ void main() {
         () => fetchReleaseByVersion(version: 'not-a-version', client: client),
         throwsA(isA<ReleaseCheckFormat>()),
       );
+    });
+  });
+
+  group('installer asset', () {
+    const setup = 'Genshin_Impact_Wish_Gacha_Analyzer-Setup-1.2.0.exe';
+    final hex =
+        'd92ed22396ebfcbf98225b3f3dfd8a518998478e59819827c088e9bf620e3aa8';
+
+    Map<String, dynamic> asset(String name, {Object? digest, Object? size}) => {
+      'name': name,
+      'browser_download_url':
+          'https://github.com/o/r/releases/download/v1.2.0/$name',
+      'size': size ?? 18000000,
+      'digest': digest,
+    };
+
+    Future<AppRelease> fetchWith(Object? assets) async {
+      final client = MockClient(
+        (_) async => _ok([
+          _release(
+            tag: 'v1.2.0',
+            published: '2026-05-13T00:00:00Z',
+            assets: assets,
+          ),
+        ]),
+      );
+      return (await fetchNewerReleases(
+        currentVersion: '1.0.0',
+        client: client,
+      )).single;
+    }
+
+    test(
+      'picks the installer asset matching the version and parses its digest',
+      () async {
+        final r = await fetchWith([
+          asset('other.zip'),
+          asset(setup, digest: 'sha256:${hex.toUpperCase()}'),
+        ]);
+        expect(r.installer!.name, setup);
+        expect(r.installer!.size, 18000000);
+        expect(r.installer!.url.toString(), endsWith('/$setup'));
+        expect(r.installer!.sha256, hex);
+      },
+    );
+
+    test(
+      'installer sha256 is null when digest is missing or not sha256',
+      () async {
+        for (final digest in [null, 'sha512:$hex', 'sha256:xyz']) {
+          final r = await fetchWith([asset(setup, digest: digest)]);
+          expect(r.installer!.sha256, isNull, reason: '$digest');
+        }
+      },
+    );
+
+    test('installer is null when no asset matches the version', () async {
+      expect((await fetchWith([asset('other.zip')])).installer, isNull);
+      expect((await fetchWith(null)).installer, isNull);
+    });
+
+    test('malformed assets never fail the release', () async {
+      expect((await fetchWith('oops')).installer, isNull);
+      final r = await fetchWith([
+        'junk',
+        {'name': setup},
+        asset(setup, size: 'big'),
+        asset(setup),
+      ]);
+      expect(r.installer!.size, 18000000);
+    });
+
+    test('fetchReleaseByVersion also parses the installer asset', () async {
+      final client = MockClient(
+        (_) async => http.Response(
+          jsonEncode(
+            _release(
+              tag: 'v1.2.0',
+              published: '2026-05-13T00:00:00Z',
+              assets: [asset(setup, digest: 'sha256:$hex')],
+            ),
+          ),
+          200,
+        ),
+      );
+      final r = await fetchReleaseByVersion(version: '1.2.0', client: client);
+      expect(r.installer!.sha256, hex);
     });
   });
 }

@@ -1084,11 +1084,30 @@
   "updateNotesUnavailable": "Οι σημειώσεις έκδοσης δεν είναι διαθέσιμες αυτή τη στιγμή. Δείτε λεπτομέρειες στο Google Play.",
   "updateDownloadingMessage": "Λήψη ενημέρωσης...",
   "@updateDownloadingMessage": {
-    "description": "Android SnackBar text while Google Play downloads the in-app update in the background (shown with percentage and size)"
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "Η ενημέρωση λήφθηκε",
+  "updateDownloadingVersionMessage": "Λήψη ενημέρωσης {version}...",
+  "@updateDownloadingVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadedVersionMessage": "Η ενημέρωση {version} λήφθηκε",
+  "@updateDownloadedVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "updateRestartAction": "Επανεκκίνηση",
   "updateInAppUnavailable": "Δεν είναι δυνατή η ενημέρωση μέσα από την εφαρμογή αυτή τη στιγμή. Ενημερώστε από το Google Play.",
+  "updateInstallRestartAction": "Εγκατάσταση και επανεκκίνηση",
+  "updateInAppUnavailableWindows": "Δεν είναι δυνατή η ενημέρωση μέσα από την εφαρμογή αυτή τη στιγμή. Κατεβάστε τη νέα έκδοση από το GitHub.",
+  "updateOpenGitHub": "Άνοιγμα GitHub",
   "updateButtonSkip": "Παράλειψη αυτής της έκδοσης",
   "updateButtonLater": "Αργότερα",
   "updateCheckButton": "Έλεγχος για ενημερώσεις",

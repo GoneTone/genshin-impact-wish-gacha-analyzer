@@ -7,6 +7,30 @@ import 'package:http/http.dart' as http;
 import 'package:pub_semver/pub_semver.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/data/windows_installer.dart';
+
+/// Release 中的 Windows 安裝檔資產。
+class InstallerAsset {
+  /// 建立 [InstallerAsset]。
+  const InstallerAsset({
+    required this.name,
+    required this.url,
+    required this.size,
+    required this.sha256,
+  });
+
+  /// 資產檔名。
+  final String name;
+
+  /// 下載網址。
+  final Uri url;
+
+  /// 檔案大小（bytes）。
+  final int size;
+
+  /// 64 字元小寫 hex 的 SHA-256；GitHub 未提供或格式不符時為 `null`。
+  final String? sha256;
+}
 
 /// 單筆 GitHub Release 的資料。
 class AppRelease {
@@ -18,6 +42,7 @@ class AppRelease {
     required this.body,
     required this.htmlUrl,
     required this.publishedAt,
+    this.installer,
   });
 
   /// 例 "v1.2.0"
@@ -37,6 +62,9 @@ class AppRelease {
 
   /// 發佈時間。
   final DateTime publishedAt;
+
+  /// 對應此版本的 Windows 安裝檔；Release 沒附時為 `null`。
+  final InstallerAsset? installer;
 }
 
 /// [fetchNewerReleases] 失敗時拋出的 sealed 類別。
@@ -94,6 +122,31 @@ Version? _parseTag(String tag) {
   } catch (_) {
     return null;
   }
+}
+
+/// 符合 `sha256:<64 hex>` 的 GitHub asset digest。
+final RegExp _sha256Digest = RegExp(r'^sha256:([0-9a-fA-F]{64})$');
+
+/// 從 release JSON 的 `assets` 挑出 [version] 的安裝檔；格式異常的項目略過，找不到回 null。
+InstallerAsset? _parseInstaller(Object? assets, String version) {
+  if (assets is! List) return null;
+  final fileName = WindowsInstaller.fileName(version);
+  for (final a in assets) {
+    if (a is! Map || a['name'] != fileName) continue;
+    final url = Uri.tryParse(a['browser_download_url']?.toString() ?? '');
+    final size = a['size'];
+    if (url == null || !url.hasScheme || size is! int) continue;
+    return InstallerAsset(
+      name: fileName,
+      url: url,
+      size: size,
+      sha256: _sha256Digest
+          .firstMatch(a['digest']?.toString() ?? '')
+          ?.group(1)
+          ?.toLowerCase(),
+    );
+  }
+  return null;
 }
 
 /// 把 UTF-8 [bytes] 解成 JSON；格式錯誤拋 [FormatException]（供背景 isolate 呼叫）。
@@ -196,6 +249,7 @@ Future<List<AppRelease>> fetchNewerReleases({
         body: (raw['body'] as String?) ?? '',
         htmlUrl: (raw['html_url'] as String?) ?? '',
         publishedAt: published,
+        installer: _parseInstaller(raw['assets'], parsed.toString()),
       ),
     );
   }
@@ -252,5 +306,6 @@ Future<AppRelease> fetchReleaseByVersion({
     body: (raw['body'] as String?) ?? '',
     htmlUrl: (raw['html_url'] as String?) ?? '',
     publishedAt: published,
+    installer: _parseInstaller(raw['assets'], parsedTag.toString()),
   );
 }

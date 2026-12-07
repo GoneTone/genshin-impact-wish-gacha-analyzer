@@ -14,23 +14,16 @@ import 'package:genshin_impact_wish_gacha_analyzer/state/cloud_sync.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/review_prompt.dart';
-import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/layout.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
-import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/new_version_dialog.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/last_updated_label.dart';
-import 'package:genshin_impact_wish_gacha_analyzer/widgets/play_download_progress.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/team_links_bar.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/uid_indicator.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/update_progress_dialog.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/widgets/update_status_bar.dart';
 
-/// 本 App 的 Google Play 商店頁。
-final _playStoreUri = Uri.parse(
-  'https://play.google.com/store/apps/details?id=tw.reh.genshin.gacha',
-);
-
-/// 頂層 shell，包含 AppBar、側欄 rail（手機排版改為抽屜）、底部狀態列。
+/// 頂層 shell，包含 AppBar、側欄 rail（手機排版改為抽屜）、更新狀態列與頁尾。
 ///
 /// 負責監聽 [gachaRepositoryProvider] 進度與 [appReleaseProvider] 狀態，
 /// 並在適當時機彈出對應 dialog。
@@ -52,9 +45,6 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   /// 新版本通知 dialog 是否已開啟。
   bool _releaseDialogOpen = false;
-
-  /// 「正在下載新版本」的 SnackBar；離開下載中時只關掉它，不動其他提示。
-  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _downloadingBar;
 
   /// 用來在返回鍵時關閉抽屜。
   final _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -151,8 +141,11 @@ class _AppShellState extends ConsumerState<AppShell> {
         showDialog(
           context: context,
           barrierDismissible: false,
-          builder: (_) =>
-              NewVersionDialog(releases: next.releases, playTag: next.playTag),
+          builder: (_) => NewVersionDialog(
+            releases: next.releases,
+            playTag: next.playTag,
+            inAppInstall: next.inAppInstall,
+          ),
         ).whenComplete(() {
           _releaseDialogOpen = false;
         });
@@ -160,68 +153,6 @@ class _AppShellState extends ConsumerState<AppShell> {
     });
 
     final l = AppLocalizations.of(context)!;
-    ref.listen<PlayDownloadPhase>(playUpdateDownloadProvider, (prev, next) {
-      // Play 在背景下載，沒有這條提示的話，從確認視窗回來後畫面像是什麼都沒發生。
-      if (next == PlayDownloadPhase.downloading) {
-        _downloadingBar ??= ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: PlayDownloadProgressBar(), persist: true),
-        )..closed.whenComplete(() => _downloadingBar = null);
-        return;
-      }
-      _downloadingBar?.close();
-      if (next == PlayDownloadPhase.failed) {
-        final messenger = ScaffoldMessenger.of(context);
-        final theme = Theme.of(context);
-        messenger.showSnackBar(
-          SnackBar(
-            persist: false,
-            // SnackBarAction 的按鈕文字不會換行，窄螢幕或放大字體時會溢出；
-            // 改把按鈕放進內容，讓它受 SnackBar 寬度約束而換行。
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(l.updateInAppUnavailable),
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton(
-                    style: TextButton.styleFrom(
-                      foregroundColor:
-                          theme.snackBarTheme.actionTextColor ??
-                          theme.colorScheme.inversePrimary,
-                    ),
-                    onPressed: () {
-                      messenger.hideCurrentSnackBar(
-                        reason: SnackBarClosedReason.action,
-                      );
-                      openExternalUrl(_playStoreUri);
-                    },
-                    child: Text(
-                      l.updateOpenPlayStore,
-                      textAlign: TextAlign.end,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-        return;
-      }
-      if (next != PlayDownloadPhase.downloaded) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l.updateDownloadedMessage),
-          persist: true,
-          action: SnackBarAction(
-            label: l.updateRestartAction,
-            onPressed: () =>
-                ref.read(playUpdateDownloadProvider.notifier).install(),
-          ),
-        ),
-      );
-    });
-
     final tokens = Theme.of(context).gacha;
     final location = GoRouterState.of(context).uri.path;
     final phoneOrientation = phoneOrientationOf(context);
@@ -364,13 +295,17 @@ class _AppShellState extends ConsumerState<AppShell> {
         ),
       ),
     );
+    // 手機橫向高度寶貴，不放頁尾；compact 排版開著鍵盤時高度更少，也先收起。
+    final showFooter =
+        phoneOrientation != PhoneOrientation.landscape &&
+        !(compact && keyboardOpen);
     final body = NotificationListener<Notification>(
       // 不能收起時不聽捲動：否則拖動中每幀都把旗標設起來、又被上面重設，外殼跟著每幀重建。
       onNotification: collapsible ? _onScroll : null,
       child: Column(
         children: [
           // 標題列由 AppBar 自己避開安全區；內容區要自己避開橫向的開孔鏡頭，
-          // 底部交給狀態列處理。背景色仍延伸到螢幕邊緣。
+          // 底部由頁尾（手機橫向沒有頁尾時由更新狀態列自己的 SafeArea）處理。背景色仍延伸到螢幕邊緣。
           Expanded(
             child: SafeArea(
               top: false,
@@ -389,14 +324,30 @@ class _AppShellState extends ConsumerState<AppShell> {
                     ),
                     const VerticalDivider(thickness: 1, width: 1),
                   ],
-                  Expanded(child: widget.child),
+                  // 更新狀態列佔版面高度（內容區跟著變矮）、寬度與內容區相同，不蓋到側欄；
+                  // 手機排版開著鍵盤時跟頁尾一樣先收起，把高度留給輸入框。
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: widget.child),
+                        if (!(compact && keyboardOpen))
+                          // 頁尾在內容區下方、已避開手勢列，狀態列不再多墊一次底部安全區。
+                          Builder(
+                            builder: (context) => MediaQuery.removePadding(
+                              context: context,
+                              removeBottom: showFooter,
+                              child: const UpdateStatusBar(),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
           ),
-          // 手機橫向高度寶貴，不放狀態列；compact 排版開著鍵盤時高度更少，也先收起。
-          if (phoneOrientation != PhoneOrientation.landscape &&
-              !(compact && MediaQuery.viewInsetsOf(context).bottom > 0))
+          if (showFooter)
             Container(
               key: const Key('shell-bottom-bar'),
               width: double.infinity,
@@ -405,7 +356,7 @@ class _AppShellState extends ConsumerState<AppShell> {
               child: SafeArea(
                 top: false,
                 child: Padding(
-                  // 手機直向沒有連結圖示撐高，改用最小高度 48dp 維持觸控尺寸的狀態列。
+                  // 手機直向沒有連結圖示撐高，改用最小高度 48dp 維持觸控尺寸的頁尾。
                   padding: EdgeInsets.symmetric(
                     horizontal: AppSpacing.l,
                     vertical: compact ? 0 : AppSpacing.xs * 1.5,

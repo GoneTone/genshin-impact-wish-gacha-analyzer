@@ -1080,11 +1080,30 @@
   "updateNotesUnavailable": "目前无法获取更新内容，详情请见 Google Play。",
   "updateDownloadingMessage": "正在下载新版本...",
   "@updateDownloadingMessage": {
-    "description": "Android SnackBar text while Google Play downloads the in-app update in the background (shown with percentage and size)"
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "新版本已下载完成",
+  "updateDownloadingVersionMessage": "正在下载新版本 {version}...",
+  "@updateDownloadingVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadedVersionMessage": "新版本 {version} 已下载完成",
+  "@updateDownloadedVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "updateRestartAction": "重新启动",
   "updateInAppUnavailable": "目前无法在 App 内更新，请到 Google Play 更新。",
+  "updateInstallRestartAction": "安装并重新启动",
+  "updateInAppUnavailableWindows": "目前无法在软件内更新，请到 GitHub 下载新版本。",
+  "updateOpenGitHub": "前往 GitHub",
   "updateButtonSkip": "跳过此版本",
   "updateButtonLater": "稍后再说",
   "updateCheckButton": "检查更新",

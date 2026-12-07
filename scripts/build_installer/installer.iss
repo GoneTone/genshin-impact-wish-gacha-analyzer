@@ -43,6 +43,8 @@ DefaultGroupName={#MyAppName}
 DisableDirPage=no
 PrivilegesRequired=admin
 ArchitecturesInstallIn64BitMode=x64compatible
+; 升級覆蓋前透過 Restart Manager 偵測並關閉執行中的主程式，避免檔案被占用而要求重新開機。
+CloseApplications=yes
 SetupIconFile=..\..\windows\runner\resources\app_icon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}

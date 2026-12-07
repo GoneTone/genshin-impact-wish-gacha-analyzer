@@ -1084,11 +1084,30 @@
   "updateNotesUnavailable": "ไม่สามารถแสดงบันทึกประจำรุ่นได้ในขณะนี้ ดูรายละเอียดได้ที่ Google Play",
   "updateDownloadingMessage": "กำลังดาวน์โหลดอัปเดต...",
   "@updateDownloadingMessage": {
-    "description": "Android SnackBar text while Google Play downloads the in-app update in the background (shown with percentage and size)"
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "ดาวน์โหลดอัปเดตแล้ว",
+  "updateDownloadingVersionMessage": "กำลังดาวน์โหลดอัปเดต {version}...",
+  "@updateDownloadingVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadedVersionMessage": "ดาวน์โหลดอัปเดต {version} แล้ว",
+  "@updateDownloadedVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "updateRestartAction": "รีสตาร์ท",
   "updateInAppUnavailable": "อัปเดตในแอปไม่ได้ในขณะนี้ โปรดอัปเดตจาก Google Play",
+  "updateInstallRestartAction": "ติดตั้งและรีสตาร์ท",
+  "updateInAppUnavailableWindows": "อัปเดตในแอปไม่ได้ในขณะนี้ โปรดดาวน์โหลดเวอร์ชันใหม่จาก GitHub",
+  "updateOpenGitHub": "เปิด GitHub",
   "updateButtonSkip": "ข้ามเวอร์ชันนี้",
   "updateButtonLater": "ภายหลัง",
   "updateCheckButton": "ตรวจสอบอัพเดท",

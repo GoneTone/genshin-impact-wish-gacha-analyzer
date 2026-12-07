@@ -1084,11 +1084,30 @@
   "updateNotesUnavailable": "Les notes de version sont indisponibles pour le moment. Consultez Google Play pour plus de détails.",
   "updateDownloadingMessage": "Téléchargement de la mise à jour...",
   "@updateDownloadingMessage": {
-    "description": "Android SnackBar text while Google Play downloads the in-app update in the background (shown with percentage and size)"
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "La mise à jour a été téléchargée",
+  "updateDownloadingVersionMessage": "Téléchargement de la mise à jour {version}...",
+  "@updateDownloadingVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadedVersionMessage": "La mise à jour {version} a été téléchargée",
+  "@updateDownloadedVersionMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "updateRestartAction": "Redémarrer",
   "updateInAppUnavailable": "Impossible de mettre à jour depuis l'application pour le moment. Veuillez passer par Google Play.",
+  "updateInstallRestartAction": "Installer et redémarrer",
+  "updateInAppUnavailableWindows": "Impossible de mettre à jour depuis l'application pour le moment. Veuillez télécharger la nouvelle version sur GitHub.",
+  "updateOpenGitHub": "Ouvrir GitHub",
   "updateButtonSkip": "Ignorer cette version",
   "updateButtonLater": "Plus tard",
   "updateCheckButton": "Vérifier les mises à jour",

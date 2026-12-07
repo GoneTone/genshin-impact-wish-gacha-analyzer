@@ -7,6 +7,8 @@ import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizati
 import 'package:genshin_impact_wish_gacha_analyzer/state/app_release.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/update_download.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/windows_update.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/app_dialog.dart';
@@ -15,13 +17,21 @@ import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/release_notes
 /// 新版本通知 dialog，列出自上次版本以來的所有 release notes。
 class NewVersionDialog extends ConsumerWidget {
   /// 建立 [NewVersionDialog]，需傳入要顯示的 release 列表。
-  const NewVersionDialog({super.key, required this.releases, this.playTag});
+  const NewVersionDialog({
+    super.key,
+    required this.releases,
+    this.playTag,
+    this.inAppInstall = false,
+  });
 
   /// 需要顯示的 release 列表（最新版在前）。
   final List<AppRelease> releases;
 
   /// Android 由 Play 換算出的新版 tag；有值時優先於 [releases] 作為版本號。
   final String? playTag;
+
+  /// Windows 是否在軟體內下載安裝；false 時主按鈕開 GitHub 的 release 頁。
+  final bool inAppInstall;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,6 +40,7 @@ class NewVersionDialog extends ConsumerWidget {
     final tokens = theme.gacha;
     final tag = playTag ?? releases.first.tagName;
     final isAndroid = ref.watch(isAndroidProvider);
+    final inApp = isAndroid || inAppInstall;
 
     return AppDialog(
       size: AppDialogSize.lg,
@@ -69,19 +80,24 @@ class NewVersionDialog extends ConsumerWidget {
           child: Text(l.updateButtonLater),
         ),
         FilledButton.icon(
-          icon: Icon(isAndroid ? Icons.system_update_alt : Icons.download),
-          label: Text(
-            isAndroid ? l.updateButtonUpdate : l.updateButtonDownload,
-          ),
+          icon: Icon(inApp ? Icons.system_update_alt : Icons.download),
+          label: Text(inApp ? l.updateButtonUpdate : l.updateButtonDownload),
           onPressed: () async {
+            // 已下載完卻沒裝（安裝失敗等）時，直接重試安裝。
+            final downloaded =
+                ref.read(updateDownloadPhaseProvider) ==
+                UpdateDownloadPhase.downloaded;
             if (isAndroid) {
               final download = ref.read(playUpdateDownloadProvider.notifier);
-              // 已下載完卻沒裝（提示被滑掉或安裝失敗）時，直接重試安裝。
               unawaited(
-                ref.read(playUpdateDownloadProvider) ==
-                        PlayDownloadPhase.downloaded
+                downloaded ? download.install() : download.start(tag: playTag),
+              );
+            } else if (inAppInstall) {
+              final download = ref.read(windowsUpdateProvider.notifier);
+              unawaited(
+                downloaded
                     ? download.install()
-                    : download.start(),
+                    : download.start(releases.first),
               );
             } else {
               await openExternalUrl(Uri.parse(releases.first.htmlUrl));
