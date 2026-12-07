@@ -1084,11 +1084,44 @@
   "updateNotesUnavailable": "As notas de versão não estão disponíveis de momento. Consulte o Google Play para mais detalhes.",
   "updateDownloadingMessage": "A transferir a atualização...",
   "@updateDownloadingMessage": {
-    "description": "Android SnackBar text while Google Play downloads the in-app update in the background (shown with percentage and size)"
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "A atualização foi transferida",
+  "@updateDownloadedMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
+  },
+  "updateDownloadingVersionMessage": "A transferir a atualização {version}...",
+  "@updateDownloadingVersionMessage": {
+    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadedVersionMessage": "A atualização {version} foi transferida",
+  "@updateDownloadedVersionMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "updateRestartAction": "Reiniciar",
   "updateInAppUnavailable": "De momento não é possível atualizar na aplicação. Atualize através do Google Play.",
+  "updateInstallRestartAction": "Instalar e reiniciar",
+  "@updateInstallRestartAction": {
+    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
+  },
+  "updateInAppUnavailableWindows": "De momento não é possível atualizar na aplicação. Transfira a nova versão a partir do GitHub.",
+  "@updateInAppUnavailableWindows": {
+    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
+  },
+  "updateOpenGitHub": "Abrir GitHub",
+  "@updateOpenGitHub": {
+    "description": "Windows bottom status bar action that opens the latest GitHub release page"
+  },
   "updateButtonSkip": "Ignorar esta versão",
   "updateButtonLater": "Mais tarde",
   "updateCheckButton": "Procurar atualizações",
