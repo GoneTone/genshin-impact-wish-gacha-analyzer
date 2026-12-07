@@ -109,9 +109,11 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}
     Flags: nowait postinstall skipifsilent
 
 [CustomMessages]
-UninstallRemoveDataBody=Also remove user data?%n%nThis will permanently delete the contents of:%n%1%n%nincluding banner records, settings, caches and logs. This cannot be undone.
-tradchinese.UninstallRemoveDataBody=是否要同時移除使用者資料？%n%n將永久刪除位於以下目錄的所有內容：%n%1%n%n包含卡池記錄、設定、快取與 log。此操作無法復原。
-simpchinese.UninstallRemoveDataBody=是否要同时移除用户数据？%n%n将永久删除位于以下目录的所有内容：%n%1%n%n包含卡池记录、设定、缓存与 log。此操作无法复原。
+; Inno 7 自繪提示框（深色模式、windows11 樣式）不會替無法換行的長字串換行；超出寬度時路徑被截斷、
+; 其後的行也會整段消失。因此路徑拆成 %1（%APPDATA%\tw.reh\）與 %2（資料夾名）兩行短字串。
+UninstallRemoveDataBody=Also remove user data?%n%nThis will permanently delete the contents of:%n%1%n%2%n%nincluding banner records, settings, caches and logs. This cannot be undone.
+tradchinese.UninstallRemoveDataBody=是否要同時移除使用者資料？%n%n將永久刪除位於以下目錄的所有內容：%n%1%n%2%n%n包含卡池記錄、設定、快取與 log。此操作無法復原。
+simpchinese.UninstallRemoveDataBody=是否要同时移除用户数据？%n%n将永久删除位于以下目录的所有内容：%n%1%n%2%n%n包含卡池记录、设定、缓存与 log。此操作无法复原。
 
 [Code]
 const
@@ -275,7 +277,8 @@ begin
       begin
         ShouldRemoveUserData :=
           MsgBox(
-            FmtMessage(CustomMessage('UninstallRemoveDataBody'), [UserDataDir]),
+            FmtMessage(CustomMessage('UninstallRemoveDataBody'), ['%APPDATA%\tw.reh\',
+              'genshin_impact_wish_gacha_analyzer']),
             mbConfirmation,
             MB_YESNO or MB_DEFBUTTON2
           ) = IDYES;
