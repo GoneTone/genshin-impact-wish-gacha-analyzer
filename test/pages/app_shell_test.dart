@@ -18,9 +18,11 @@ import 'package:genshin_impact_wish_gacha_analyzer/models/banner_storage.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/pages/app_shell.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/play_review.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/play_update.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/ads.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/app_release.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/cloud_sync.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_repository.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/play_update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/update_download.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/review_prompt.dart';
@@ -97,6 +99,12 @@ class _Download extends PlayUpdateDownloadNotifier {
   Future<void> install() async => installs++;
 }
 
+/// 不跑同意流程、廣告維持關閉的廣告替身。
+class _Ads extends AdsController {
+  @override
+  Future<void> start() async {}
+}
+
 /// 不啟動同步的雲端同步替身。
 class _Sync extends CloudSyncNotifier {
   @override
@@ -112,10 +120,11 @@ void main() {
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  /// 以 [size] 開啟外殼（起始於 [initialLocation]）；路由頁面只顯示 `page:<path>`。
+  /// 以 [size] 開啟外殼（起始於 [initialLocation]）；路由頁面只顯示 `page:<path>`；[android] 為 true 時模擬 Android。
   Future<AppLocalizations> pump(
     WidgetTester tester,
     Size size, {
+    bool android = false,
     Locale locale = const Locale('zh'),
     double textScale = 1,
     String? alias,
@@ -143,6 +152,10 @@ void main() {
         playUpdateDownloadProvider.overrideWith(() => download),
         playDownloadProgressProvider.overrideWith((ref) => progress.stream),
         reviewPromptProvider.overrideWithValue(prompt),
+        if (android) ...[
+          isAndroidProvider.overrideWithValue(true),
+          adsProvider.overrideWith(_Ads.new),
+        ],
       ],
     );
     addTearDown(container.dispose);
@@ -231,7 +244,7 @@ void main() {
     tester,
   ) async {
     // Play 在背景下載；沒有提示時，從確認視窗回來後畫面像是什麼都沒發生。
-    final l = await pump(tester, const Size(360, 800));
+    final l = await pump(tester, const Size(360, 800), android: true);
     download.setPhase(UpdateDownloadPhase.downloading);
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
