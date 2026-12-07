@@ -110,10 +110,11 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}
 
 [CustomMessages]
 ; Inno 7 自繪提示框（深色模式、windows11 樣式）不會替無法換行的長字串換行；超出寬度時路徑被截斷、
-; 其後的行也會整段消失。因此路徑拆成 %1（%APPDATA%\tw.reh\）與 %2（資料夾名）兩行短字串。
-UninstallRemoveDataBody=Also remove user data?%n%nThis will permanently delete the contents of:%n%1%n%2%n%nincluding banner records, settings, caches and logs. This cannot be undone.
-tradchinese.UninstallRemoveDataBody=是否要同時移除使用者資料？%n%n將永久刪除位於以下目錄的所有內容：%n%1%n%2%n%n包含卡池記錄、設定、快取與 log。此操作無法復原。
-simpchinese.UninstallRemoveDataBody=是否要同时移除用户数据？%n%n将永久删除位于以下目录的所有内容：%n%1%n%2%n%n包含卡池记录、设定、缓存与 log。此操作无法复原。
+; 其後的行也會整段消失。因此路徑拆成 %1（資料夾名）與 %2（%APPDATA%\tw.reh\）兩行短字串；
+; 資料夾名放前面，避免使用者誤以為整個 tw.reh（兩個 App 共用）都會被刪。
+UninstallRemoveDataBody=Also remove user data?%n%nThis will permanently delete the contents of the folder:%n%1%n(in %2)%n%nincluding banner records, settings, caches and logs. This cannot be undone.
+tradchinese.UninstallRemoveDataBody=是否要同時移除使用者資料？%n%n將永久刪除以下資料夾的所有內容：%n%1%n（位於 %2 內）%n%n包含卡池記錄、設定、快取與 log。此操作無法復原。
+simpchinese.UninstallRemoveDataBody=是否要同时移除用户数据？%n%n将永久删除以下文件夹的所有内容：%n%1%n（位于 %2 内）%n%n包含卡池记录、设定、缓存与 log。此操作无法复原。
 
 [Code]
 const
@@ -277,8 +278,8 @@ begin
       begin
         ShouldRemoveUserData :=
           MsgBox(
-            FmtMessage(CustomMessage('UninstallRemoveDataBody'), ['%APPDATA%\tw.reh\',
-              'genshin_impact_wish_gacha_analyzer']),
+            FmtMessage(CustomMessage('UninstallRemoveDataBody'), ['genshin_impact_wish_gacha_analyzer',
+              '%APPDATA%\tw.reh\']),
             mbConfirmation,
             MB_YESNO or MB_DEFBUTTON2
           ) = IDYES;
