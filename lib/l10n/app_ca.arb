@@ -1087,8 +1087,12 @@
     "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
   },
   "updateDownloadedMessage": "S'ha baixat l'actualització",
+  "@updateDownloadedMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
+  },
   "updateDownloadingVersionMessage": "S'està baixant l'actualització {version}...",
   "@updateDownloadingVersionMessage": {
+    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
     "placeholders": {
       "version": {
         "type": "String"
@@ -1097,6 +1101,7 @@
   },
   "updateDownloadedVersionMessage": "S'ha baixat l'actualització {version}",
   "@updateDownloadedVersionMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
     "placeholders": {
       "version": {
         "type": "String"
@@ -1106,8 +1111,17 @@
   "updateRestartAction": "Reinicia",
   "updateInAppUnavailable": "Ara mateix no es pot actualitzar des de l'aplicació. Actualitza-la des de Google Play.",
   "updateInstallRestartAction": "Instal·la i reinicia",
+  "@updateInstallRestartAction": {
+    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
+  },
   "updateInAppUnavailableWindows": "Ara mateix no es pot actualitzar des de l'aplicació. Baixa la versió nova des de GitHub.",
+  "@updateInAppUnavailableWindows": {
+    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
+  },
   "updateOpenGitHub": "Obre GitHub",
+  "@updateOpenGitHub": {
+    "description": "Windows bottom status bar action that opens the latest GitHub release page"
+  },
   "updateButtonSkip": "Omet aquesta versió",
   "updateButtonLater": "Més tard",
   "updateCheckButton": "Cerca actualitzacions",
