@@ -24,12 +24,15 @@ const Set<PointerDeviceKind> kTouchLikeDevices = {
 /// [suggestedBaseName] 為 copy／save 對話框的建議檔名（不含副檔名）。
 ///
 /// [maxDecodeWidth]／[maxDecodeHeight] 非 null 時以 [ResizeImage] 等比縮小解碼，避免超大圖吃光記憶體。
+///
+/// [showImageActions] 為 false 時不提供物品圖選單（右上 `⋮` 鈕、右鍵、長按），只保留縮放與關閉。
 Future<void> showZoomableImageOverlay(
   BuildContext context, {
   required File imageFile,
   required String suggestedBaseName,
   int? maxDecodeWidth,
   int? maxDecodeHeight,
+  bool showImageActions = true,
 }) {
   Logger('gacha.hoyowiki.zoom').info('overlay open file=${imageFile.path}');
   return showDialog<void>(
@@ -45,6 +48,7 @@ Future<void> showZoomableImageOverlay(
         suggestedBaseName: suggestedBaseName,
         maxDecodeWidth: maxDecodeWidth,
         maxDecodeHeight: maxDecodeHeight,
+        showImageActions: showImageActions,
       ),
     ),
   );
@@ -59,6 +63,7 @@ class ZoomableImageOverlay extends ConsumerStatefulWidget {
     required this.suggestedBaseName,
     this.maxDecodeWidth,
     this.maxDecodeHeight,
+    this.showImageActions = true,
   });
 
   /// 要顯示的本地圖檔。
@@ -72,6 +77,9 @@ class ZoomableImageOverlay extends ConsumerStatefulWidget {
 
   /// 解碼高度上限（像素）；null 表示不限。
   final int? maxDecodeHeight;
+
+  /// 是否提供物品圖選單（複製／儲存／分享）；false 時隱藏 `⋮` 鈕並停用右鍵與長按選單。
+  final bool showImageActions;
 
   @override
   ConsumerState<ZoomableImageOverlay> createState() =>
@@ -402,17 +410,22 @@ class _ZoomableImageOverlayState extends ConsumerState<ZoomableImageOverlay> {
                             // 圖片不再點擊關閉；暗區關閉由外層 GD 處理（對應常見圖片檢視器的習慣）。
                             onTapUp: (d) =>
                                 _onTapZoom(d, d.localPosition + Offset(dx, dy)),
-                            onSecondaryTapDown: (d) =>
-                                unawaited(_showContextMenu(d.globalPosition)),
+                            onSecondaryTapDown: widget.showImageActions
+                                ? (d) => unawaited(
+                                    _showContextMenu(d.globalPosition),
+                                  )
+                                : null,
                             // 長按選單只給觸控：滑鼠按久一點放開仍要是單擊縮放（桌面行為不變）。
                             child: GestureDetector(
                               supportedDevices: kTouchLikeDevices,
-                              onLongPressStart: (d) => unawaited(
-                                _showContextMenu(
-                                  d.globalPosition,
-                                  source: 'longpress',
-                                ),
-                              ),
+                              onLongPressStart: widget.showImageActions
+                                  ? (d) => unawaited(
+                                      _showContextMenu(
+                                        d.globalPosition,
+                                        source: 'longpress',
+                                      ),
+                                    )
+                                  : null,
                               child: Image(
                                 image: _imageProvider,
                                 fit: BoxFit.contain,
@@ -443,18 +456,20 @@ class _ZoomableImageOverlayState extends ConsumerState<ZoomableImageOverlay> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _circleButton(
-                MouseRegion(
-                  cursor: SystemMouseCursors.click,
-                  child: PopupMenuButton<String>(
-                    icon: const Icon(Icons.more_vert, color: Colors.white),
-                    tooltip: '',
-                    onSelected: _onMenuSelected,
-                    itemBuilder: (_) => _menuItems(l),
+              if (widget.showImageActions) ...[
+                _circleButton(
+                  MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: PopupMenuButton<String>(
+                      icon: const Icon(Icons.more_vert, color: Colors.white),
+                      tooltip: '',
+                      onSelected: _onMenuSelected,
+                      itemBuilder: (_) => _menuItems(l),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
+                const SizedBox(width: 8),
+              ],
               _circleButton(
                 IconButton(
                   tooltip: _zoomed ? l.actionZoomOut : l.actionZoomIn,

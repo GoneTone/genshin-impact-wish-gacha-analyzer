@@ -401,6 +401,36 @@ void main() {
     await _pumpUntil(t, () => dir.listSync().isEmpty);
   });
 
+  testWidgets('zoom overlay hides image actions', (t) async {
+    final dir = Directory.systemTemp.createTempSync('share_preview_test');
+    shareImagePreviewTempDirOverride = dir;
+    addTearDown(() {
+      shareImagePreviewTempDirOverride = null;
+      dir.deleteSync(recursive: true);
+    });
+    final r = _FakeRenderer();
+    await t.pumpWidget(_host(r, (_) {}));
+    await _open(t);
+    await _complete(t, r, 0, _png());
+
+    await t.tap(find.byTooltip(_l.shareImagePreviewZoom));
+    await _pumpUntilOverlayLoaded(t);
+    await t.pumpAndSettle();
+    expect(
+      t
+          .widget<ZoomableImageOverlay>(find.byType(ZoomableImageOverlay))
+          .showImageActions,
+      isFalse,
+    );
+    expect(find.byIcon(Icons.more_vert), findsNothing);
+
+    await t.tapAt(const Offset(5, 5));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip(_l.actionClose));
+    await t.pumpAndSettle();
+    await _pumpUntil(t, () => dir.listSync().isEmpty);
+  });
+
   testWidgets('closing during zoom file write skips overlay and deletes file', (
     t,
   ) async {
