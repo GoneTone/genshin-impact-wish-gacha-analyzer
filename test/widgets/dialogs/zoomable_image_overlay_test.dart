@@ -108,7 +108,12 @@ void main() {
   });
 
   /// 把 [showZoomableImageOverlay] 開出來的 widget 在乾淨 MaterialApp 內呈現。
-  Future<void> openOverlay(WidgetTester tester, {bool android = false}) async {
+  Future<void> openOverlay(
+    WidgetTester tester, {
+    bool android = false,
+    int? maxDecodeWidth,
+    int? maxDecodeHeight,
+  }) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [isAndroidProvider.overrideWithValue(android)],
@@ -123,6 +128,8 @@ void main() {
                   ctx,
                   imageFile: imageFile,
                   suggestedBaseName: 'test',
+                  maxDecodeWidth: maxDecodeWidth,
+                  maxDecodeHeight: maxDecodeHeight,
                 ),
                 child: const Text('open'),
               ),
@@ -157,6 +164,33 @@ void main() {
       );
       expect(img.image, isA<FileImage>());
       expect((img.image as FileImage).file.path, imageFile.path);
+    });
+
+    testWidgets('uses FileImage when no decode limit', (tester) async {
+      await openOverlay(tester);
+      final img = tester.widget<Image>(
+        find.descendant(
+          of: find.byType(ZoomableImageOverlay),
+          matching: find.byType(Image),
+        ),
+      );
+      expect(img.image, isA<FileImage>());
+    });
+
+    testWidgets('wraps in ResizeImage when decode limit given', (tester) async {
+      await openOverlay(tester, maxDecodeWidth: 800, maxDecodeHeight: 8192);
+      final img = tester.widget<Image>(
+        find.descendant(
+          of: find.byType(ZoomableImageOverlay),
+          matching: find.byType(Image),
+        ),
+      );
+      expect(img.image, isA<ResizeImage>());
+      final resize = img.image as ResizeImage;
+      expect(resize.width, 800);
+      expect(resize.height, 8192);
+      expect(resize.policy, ResizeImagePolicy.fit);
+      expect(resize.allowUpscaling, isFalse);
     });
 
     testWidgets('ESC closes overlay', (tester) async {
