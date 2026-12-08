@@ -809,7 +809,9 @@
   "shareImageActionCopy": "Копирај слику",
   "shareImageActionSave": "Сачувај слику",
   "shareImageCopyFailed": "Копирање у привремену меморију није успело",
-  "shareImageGenerating": "Прављење слике...",
+  "shareImagePreviewGenerating": "Прављење прегледа...",
+  "shareImagePreviewFailed": "Прављење прегледа није успело",
+  "shareImagePreviewZoom": "Увећај",
   "shareImageSaved": "Сачувано: {path}",
   "@shareImageSaved": {
     "placeholders": {

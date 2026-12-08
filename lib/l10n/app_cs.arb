@@ -809,7 +809,9 @@
   "shareImageActionCopy": "Kopírovat obrázek",
   "shareImageActionSave": "Uložit obrázek",
   "shareImageCopyFailed": "Zkopírování do schránky se nepodařilo",
-  "shareImageGenerating": "Vytváření obrázku ke sdílení...",
+  "shareImagePreviewGenerating": "Vytváření náhledu...",
+  "shareImagePreviewFailed": "Náhled se nepodařilo vytvořit",
+  "shareImagePreviewZoom": "Zvětšit",
   "shareImageSaved": "Uloženo: {path}",
   "@shareImageSaved": {
     "placeholders": {

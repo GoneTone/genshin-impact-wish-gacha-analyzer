@@ -809,7 +809,9 @@
   "shareImageActionCopy": "Kopieer beeld",
   "shareImageActionSave": "Stoor beeld",
   "shareImageCopyFailed": "Kon nie na knipbord kopieer nie",
-  "shareImageGenerating": "Skep tans deelbeeld...",
+  "shareImagePreviewGenerating": "Voorskou word geskep...",
+  "shareImagePreviewFailed": "Voorskou kon nie geskep word nie",
+  "shareImagePreviewZoom": "Vergroot",
   "shareImageSaved": "Gestoor: {path}",
   "@shareImageSaved": {
     "placeholders": {

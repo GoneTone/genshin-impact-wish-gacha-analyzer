@@ -809,7 +809,9 @@
   "shareImageActionCopy": "Copia la imatge",
   "shareImageActionSave": "Desa la imatge",
   "shareImageCopyFailed": "No s'ha pogut copiar al porta-retalls",
-  "shareImageGenerating": "S'està generant la imatge per compartir...",
+  "shareImagePreviewGenerating": "S'està generant la previsualització...",
+  "shareImagePreviewFailed": "No s'ha pogut generar la previsualització",
+  "shareImagePreviewZoom": "Amplia",
   "shareImageSaved": "S'ha desat: {path}",
   "@shareImageSaved": {
     "placeholders": {

@@ -809,7 +809,9 @@
   "shareImageActionCopy": "คัดลอกภาพ",
   "shareImageActionSave": "บันทึกภาพ",
   "shareImageCopyFailed": "คัดลอกไปยังคลิปบอร์ดล้มเหลว",
-  "shareImageGenerating": "กำลังสร้างภาพแชร์...",
+  "shareImagePreviewGenerating": "กำลังสร้างตัวอย่าง...",
+  "shareImagePreviewFailed": "สร้างตัวอย่างล้มเหลว",
+  "shareImagePreviewZoom": "ขยาย",
   "shareImageSaved": "บันทึกแล้ว: {path}",
   "@shareImageSaved": {
     "placeholders": {

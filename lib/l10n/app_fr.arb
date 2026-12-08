@@ -809,7 +809,9 @@
   "shareImageActionCopy": "Copier l'image",
   "shareImageActionSave": "Enregistrer l'image",
   "shareImageCopyFailed": "Échec de la copie dans le presse-papiers",
-  "shareImageGenerating": "Génération de l'image de partage...",
+  "shareImagePreviewGenerating": "Génération de l'aperçu...",
+  "shareImagePreviewFailed": "Échec de la génération de l'aperçu",
+  "shareImagePreviewZoom": "Agrandir",
   "shareImageSaved": "Enregistré : {path}",
   "@shareImageSaved": {
     "placeholders": {

@@ -809,7 +809,9 @@
   "shareImageActionCopy": "Copiar imagem",
   "shareImageActionSave": "Guardar imagem",
   "shareImageCopyFailed": "Não foi possível copiar para a área de transferência",
-  "shareImageGenerating": "A gerar a imagem para partilhar...",
+  "shareImagePreviewGenerating": "A gerar pré-visualização...",
+  "shareImagePreviewFailed": "Não foi possível gerar a pré-visualização",
+  "shareImagePreviewZoom": "Ampliar",
   "shareImageSaved": "Guardado: {path}",
   "@shareImageSaved": {
     "placeholders": {

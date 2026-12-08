@@ -809,7 +809,9 @@
   "shareImageActionCopy": "Kopiuj obraz",
   "shareImageActionSave": "Zapisz obraz",
   "shareImageCopyFailed": "Nie udało się skopiować do schowka",
-  "shareImageGenerating": "Tworzenie obrazu do udostępnienia...",
+  "shareImagePreviewGenerating": "Tworzenie podglądu...",
+  "shareImagePreviewFailed": "Nie udało się utworzyć podglądu",
+  "shareImagePreviewZoom": "Powiększ",
   "shareImageSaved": "Zapisano: {path}",
   "@shareImageSaved": {
     "placeholders": {

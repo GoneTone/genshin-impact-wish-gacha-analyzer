@@ -809,7 +809,9 @@
   "shareImageActionCopy": "Copy image",
   "shareImageActionSave": "Save image",
   "shareImageCopyFailed": "Failed to copy to clipboard",
-  "shareImageGenerating": "Generating share image...",
+  "shareImagePreviewGenerating": "Generating preview...",
+  "shareImagePreviewFailed": "Failed to generate preview",
+  "shareImagePreviewZoom": "Enlarge",
   "shareImageSaved": "Saved: {path}",
   "@shareImageSaved": {
     "placeholders": {

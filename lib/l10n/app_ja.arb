@@ -809,7 +809,9 @@
   "shareImageActionCopy": "画像をコピー",
   "shareImageActionSave": "画像を保存",
   "shareImageCopyFailed": "クリップボードへのコピーに失敗しました",
-  "shareImageGenerating": "シェア画像を生成中...",
+  "shareImagePreviewGenerating": "プレビューを生成中...",
+  "shareImagePreviewFailed": "プレビューの生成に失敗しました",
+  "shareImagePreviewZoom": "拡大表示",
   "shareImageSaved": "保存しました：{path}",
   "@shareImageSaved": {
     "placeholders": {

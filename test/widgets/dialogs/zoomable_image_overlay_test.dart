@@ -108,7 +108,13 @@ void main() {
   });
 
   /// 把 [showZoomableImageOverlay] 開出來的 widget 在乾淨 MaterialApp 內呈現。
-  Future<void> openOverlay(WidgetTester tester, {bool android = false}) async {
+  Future<void> openOverlay(
+    WidgetTester tester, {
+    bool android = false,
+    int? maxDecodeWidth,
+    int? maxDecodeHeight,
+    bool showImageActions = true,
+  }) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [isAndroidProvider.overrideWithValue(android)],
@@ -123,6 +129,9 @@ void main() {
                   ctx,
                   imageFile: imageFile,
                   suggestedBaseName: 'test',
+                  maxDecodeWidth: maxDecodeWidth,
+                  maxDecodeHeight: maxDecodeHeight,
+                  showImageActions: showImageActions,
                 ),
                 child: const Text('open'),
               ),
@@ -157,6 +166,33 @@ void main() {
       );
       expect(img.image, isA<FileImage>());
       expect((img.image as FileImage).file.path, imageFile.path);
+    });
+
+    testWidgets('uses FileImage when no decode limit', (tester) async {
+      await openOverlay(tester);
+      final img = tester.widget<Image>(
+        find.descendant(
+          of: find.byType(ZoomableImageOverlay),
+          matching: find.byType(Image),
+        ),
+      );
+      expect(img.image, isA<FileImage>());
+    });
+
+    testWidgets('wraps in ResizeImage when decode limit given', (tester) async {
+      await openOverlay(tester, maxDecodeWidth: 800, maxDecodeHeight: 8192);
+      final img = tester.widget<Image>(
+        find.descendant(
+          of: find.byType(ZoomableImageOverlay),
+          matching: find.byType(Image),
+        ),
+      );
+      expect(img.image, isA<ResizeImage>());
+      final resize = img.image as ResizeImage;
+      expect(resize.width, 800);
+      expect(resize.height, 8192);
+      expect(resize.policy, ResizeImagePolicy.fit);
+      expect(resize.allowUpscaling, isFalse);
     });
 
     testWidgets('ESC closes overlay', (tester) async {
@@ -522,6 +558,49 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(l.actionCopyImage), findsOneWidget);
       expect(find.text(l.actionSaveImage), findsOneWidget);
+    });
+  });
+
+  group('ZoomableImageOverlay showImageActions false', () {
+    /// 取 overlay 所在 context 的 [AppLocalizations]。
+    AppLocalizations loc(WidgetTester tester) =>
+        AppLocalizations.of(tester.element(find.byType(ZoomableImageOverlay)))!;
+
+    testWidgets('no more_vert button, zoom and close buttons remain', (
+      tester,
+    ) async {
+      await openOverlay(tester, showImageActions: false);
+      final l = loc(tester);
+      expect(find.byIcon(Icons.more_vert), findsNothing);
+      expect(find.byIcon(Icons.zoom_in), findsOneWidget);
+      expect(find.byTooltip(l.actionCloseImagePreview), findsOneWidget);
+    });
+
+    testWidgets('right-click does not open the menu', (tester) async {
+      await openOverlay(tester, showImageActions: false);
+      final l = loc(tester);
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byType(InteractiveViewer)),
+        kind: PointerDeviceKind.mouse,
+        buttons: kSecondaryMouseButton,
+      );
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(find.byType(PopupMenuItem<String>), findsNothing);
+      expect(find.text(l.actionCopyImage), findsNothing);
+    });
+
+    testWidgets('long-press does not open the menu', (tester) async {
+      await openOverlay(tester, showImageActions: false);
+      final l = loc(tester);
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byType(InteractiveViewer)),
+      );
+      await tester.pump(const Duration(milliseconds: 800));
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(find.byType(PopupMenuItem<String>), findsNothing);
+      expect(find.text(l.actionCopyImage), findsNothing);
     });
   });
 

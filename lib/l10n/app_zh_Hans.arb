@@ -805,7 +805,9 @@
   "shareImageActionCopy": "复制图片",
   "shareImageActionSave": "保存图片",
   "shareImageCopyFailed": "复制到剪贴板失败",
-  "shareImageGenerating": "正在生成分享图...",
+  "shareImagePreviewGenerating": "正在生成预览...",
+  "shareImagePreviewFailed": "预览生成失败",
+  "shareImagePreviewZoom": "放大查看",
   "shareImageSaved": "已保存：{path}",
   "@shareImageSaved": {
     "placeholders": {

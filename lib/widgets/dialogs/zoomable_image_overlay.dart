@@ -22,10 +22,17 @@ const Set<PointerDeviceKind> kTouchLikeDevices = {
 /// 開啟全螢幕 lightbox 顯示 [imageFile]：滑鼠可滾輪／單擊縮放，觸控可雙指縮放／點兩下縮放／往下滑關閉；
 /// 都可拖曳平移、右鍵或長按叫出選單、ESC／點背景／X 關閉。
 /// [suggestedBaseName] 為 copy／save 對話框的建議檔名（不含副檔名）。
+///
+/// [maxDecodeWidth]／[maxDecodeHeight] 非 null 時以 [ResizeImage] 等比縮小解碼，避免超大圖吃光記憶體。
+///
+/// [showImageActions] 為 false 時不提供物品圖選單（右上 `⋮` 鈕、右鍵、長按），只保留縮放與關閉。
 Future<void> showZoomableImageOverlay(
   BuildContext context, {
   required File imageFile,
   required String suggestedBaseName,
+  int? maxDecodeWidth,
+  int? maxDecodeHeight,
+  bool showImageActions = true,
 }) {
   Logger('gacha.hoyowiki.zoom').info('overlay open file=${imageFile.path}');
   return showDialog<void>(
@@ -39,6 +46,9 @@ Future<void> showZoomableImageOverlay(
       child: ZoomableImageOverlay(
         imageFile: imageFile,
         suggestedBaseName: suggestedBaseName,
+        maxDecodeWidth: maxDecodeWidth,
+        maxDecodeHeight: maxDecodeHeight,
+        showImageActions: showImageActions,
       ),
     ),
   );
@@ -51,6 +61,9 @@ class ZoomableImageOverlay extends ConsumerStatefulWidget {
     super.key,
     required this.imageFile,
     required this.suggestedBaseName,
+    this.maxDecodeWidth,
+    this.maxDecodeHeight,
+    this.showImageActions = true,
   });
 
   /// 要顯示的本地圖檔。
@@ -58,6 +71,15 @@ class ZoomableImageOverlay extends ConsumerStatefulWidget {
 
   /// copy／save「另存」對話框的建議檔名（不含副檔名）。
   final String suggestedBaseName;
+
+  /// 解碼寬度上限（像素）；null 表示不限。
+  final int? maxDecodeWidth;
+
+  /// 解碼高度上限（像素）；null 表示不限。
+  final int? maxDecodeHeight;
+
+  /// 是否提供物品圖選單（複製／儲存／分享）；false 時隱藏 `⋮` 鈕並停用右鍵與長按選單。
+  final bool showImageActions;
 
   @override
   ConsumerState<ZoomableImageOverlay> createState() =>
@@ -97,9 +119,17 @@ class _ZoomableImageOverlayState extends ConsumerState<ZoomableImageOverlay> {
   /// InteractiveViewer 自動處理 pan。
   final TransformationController _ctrl = TransformationController();
 
-  /// 共用的 [FileImage] provider；同時餵給 [Image] 渲染與 [_stream] 取得 intrinsic size，
-  /// 避免兩次 decode。
-  late final FileImage _imageProvider = FileImage(widget.imageFile);
+  /// 共用的圖片 provider；同時餵給 [Image] 渲染與 [_stream] 取得 intrinsic size，
+  /// 避免兩次 decode。有解碼上限時包 [ResizeImage]，intrinsic size 即縮小後尺寸。
+  late final ImageProvider<Object> _imageProvider =
+      widget.maxDecodeWidth == null && widget.maxDecodeHeight == null
+      ? FileImage(widget.imageFile)
+      : ResizeImage(
+          FileImage(widget.imageFile),
+          width: widget.maxDecodeWidth,
+          height: widget.maxDecodeHeight,
+          policy: ResizeImagePolicy.fit,
+        );
 
   /// [_imageProvider] resolve 出的 stream；用來監聽 decode 完成事件以取得 intrinsic size。
   ImageStream? _stream;
@@ -380,17 +410,22 @@ class _ZoomableImageOverlayState extends ConsumerState<ZoomableImageOverlay> {
                             // 圖片不再點擊關閉；暗區關閉由外層 GD 處理（對應常見圖片檢視器的習慣）。
                             onTapUp: (d) =>
                                 _onTapZoom(d, d.localPosition + Offset(dx, dy)),
-                            onSecondaryTapDown: (d) =>
-                                unawaited(_showContextMenu(d.globalPosition)),
+                            onSecondaryTapDown: widget.showImageActions
+                                ? (d) => unawaited(
+                                    _showContextMenu(d.globalPosition),
+                                  )
+                                : null,
                             // 長按選單只給觸控：滑鼠按久一點放開仍要是單擊縮放（桌面行為不變）。
                             child: GestureDetector(
                               supportedDevices: kTouchLikeDevices,
-                              onLongPressStart: (d) => unawaited(
-                                _showContextMenu(
-                                  d.globalPosition,
-                                  source: 'longpress',
-                                ),
-                              ),
+                              onLongPressStart: widget.showImageActions
+                                  ? (d) => unawaited(
+                                      _showContextMenu(
+                                        d.globalPosition,
+                                        source: 'longpress',
+                                      ),
+                                    )
+                                  : null,
                               child: Image(
                                 image: _imageProvider,
                                 fit: BoxFit.contain,
@@ -421,18 +456,20 @@ class _ZoomableImageOverlayState extends ConsumerState<ZoomableImageOverlay> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _circleButton(
-                MouseRegion(
-                  cursor: SystemMouseCursors.click,
-                  child: PopupMenuButton<String>(
-                    icon: const Icon(Icons.more_vert, color: Colors.white),
-                    tooltip: '',
-                    onSelected: _onMenuSelected,
-                    itemBuilder: (_) => _menuItems(l),
+              if (widget.showImageActions) ...[
+                _circleButton(
+                  MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: PopupMenuButton<String>(
+                      icon: const Icon(Icons.more_vert, color: Colors.white),
+                      tooltip: '',
+                      onSelected: _onMenuSelected,
+                      itemBuilder: (_) => _menuItems(l),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
+                const SizedBox(width: 8),
+              ],
               _circleButton(
                 IconButton(
                   tooltip: _zoomed ? l.actionZoomOut : l.actionZoomIn,

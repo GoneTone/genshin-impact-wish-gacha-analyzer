@@ -809,7 +809,9 @@
   "shareImageActionCopy": "Sao chép ảnh",
   "shareImageActionSave": "Lưu ảnh",
   "shareImageCopyFailed": "Sao chép vào clipboard thất bại",
-  "shareImageGenerating": "Đang tạo ảnh chia sẻ...",
+  "shareImagePreviewGenerating": "Đang tạo bản xem trước...",
+  "shareImagePreviewFailed": "Tạo bản xem trước thất bại",
+  "shareImagePreviewZoom": "Phóng to",
   "shareImageSaved": "Đã lưu: {path}",
   "@shareImageSaved": {
     "placeholders": {

@@ -809,7 +809,9 @@
   "shareImageActionCopy": "Copiar imagen",
   "shareImageActionSave": "Guardar imagen",
   "shareImageCopyFailed": "Error al copiar al portapapeles",
-  "shareImageGenerating": "Generando imagen para compartir...",
+  "shareImagePreviewGenerating": "Generando vista previa...",
+  "shareImagePreviewFailed": "Error al generar la vista previa",
+  "shareImagePreviewZoom": "Ampliar",
   "shareImageSaved": "Guardado: {path}",
   "@shareImageSaved": {
     "placeholders": {
