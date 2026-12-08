@@ -13,6 +13,17 @@ class ShareImageOptions {
 
   /// true = 圖上顯示完整 UID；false = 經 maskUidForShare 遮罩。
   final bool showFullUid;
+
+  /// 以 [brightness] 與 [showFullUid] 判斷值相等，使其可作為 Map key。
+  @override
+  bool operator ==(Object other) =>
+      other is ShareImageOptions &&
+      other.brightness == brightness &&
+      other.showFullUid == showFullUid;
+
+  /// 與 [operator ==] 一致，由 [brightness] 與 [showFullUid] 計算雜湊值。
+  @override
+  int get hashCode => Object.hash(brightness, showFullUid);
 }
 
 /// 分享圖輸出動作：複製到剪貼簿或存檔。
