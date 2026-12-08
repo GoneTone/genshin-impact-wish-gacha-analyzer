@@ -2,19 +2,11 @@ import 'dart:async' show unawaited;
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/app_dialog.dart';
 
 /// 關閉 [showBlockingProgressDialog] 開出的 dialog；可重複呼叫，已關閉時不動作。
 typedef CloseProgressDialog = void Function();
-
-/// 顯示分享圖渲染進度的非可關閉 dialog；見 [showBlockingProgressDialog]。
-CloseProgressDialog showShareProgressDialog(BuildContext context) =>
-    showBlockingProgressDialog(
-      context,
-      AppLocalizations.of(context)!.shareImageGenerating,
-    );
 
 /// 顯示標題為 [title] 的非可關閉進度 dialog（含 [LinearProgressIndicator]），
 /// 回傳關閉它的函式。

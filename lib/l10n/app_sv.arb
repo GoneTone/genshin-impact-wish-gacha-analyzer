@@ -809,7 +809,6 @@
   "shareImageActionCopy": "Kopiera bild",
   "shareImageActionSave": "Spara bild",
   "shareImageCopyFailed": "Det gick inte att kopiera till urklipp",
-  "shareImageGenerating": "Skapar delningsbild...",
   "shareImagePreviewGenerating": "Skapar förhandsvisning...",
   "shareImagePreviewFailed": "Det gick inte att skapa förhandsvisningen",
   "shareImagePreviewZoom": "Förstora",

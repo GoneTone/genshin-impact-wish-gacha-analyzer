@@ -809,7 +809,6 @@
   "shareImageActionCopy": "Копіювати зображення",
   "shareImageActionSave": "Зберегти зображення",
   "shareImageCopyFailed": "Не вдалося скопіювати в буфер обміну",
-  "shareImageGenerating": "Створення зображення...",
   "shareImagePreviewGenerating": "Створення попереднього перегляду...",
   "shareImagePreviewFailed": "Не вдалося створити попередній перегляд",
   "shareImagePreviewZoom": "Збільшити",

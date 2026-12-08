@@ -19,7 +19,7 @@ void main() {
       builder: (ctx) => Scaffold(
         body: Center(
           child: ElevatedButton(
-            onPressed: () => close = showShareProgressDialog(ctx),
+            onPressed: () => close = showBlockingProgressDialog(ctx, 'working'),
             child: const Text('open'),
           ),
         ),
@@ -32,10 +32,9 @@ void main() {
     await t.tap(find.text('open'));
     await t.pump();
 
-    final l = await AppLocalizations.delegate.load(const Locale('zh'));
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
     expect(find.byType(AppDialogCloseButton), findsNothing);
-    expect(find.text(l.shareImageGenerating), findsOneWidget);
+    expect(find.text('working'), findsOneWidget);
   });
 
   testWidgets('可由呼叫端以回傳的函式關閉，重複呼叫不出錯', (t) async {

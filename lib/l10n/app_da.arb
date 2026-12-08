@@ -809,7 +809,6 @@
   "shareImageActionCopy": "Kopiér billede",
   "shareImageActionSave": "Gem billede",
   "shareImageCopyFailed": "Kunne ikke kopiere til udklipsholderen",
-  "shareImageGenerating": "Opretter delingsbillede...",
   "shareImagePreviewGenerating": "Opretter forhåndsvisning...",
   "shareImagePreviewFailed": "Forhåndsvisningen kunne ikke oprettes",
   "shareImagePreviewZoom": "Forstør",

@@ -809,7 +809,6 @@
   "shareImageActionCopy": "Bild kopieren",
   "shareImageActionSave": "Bild speichern",
   "shareImageCopyFailed": "Kopieren in die Zwischenablage fehlgeschlagen",
-  "shareImageGenerating": "Bild wird erstellt...",
   "shareImagePreviewGenerating": "Vorschau wird erstellt...",
   "shareImagePreviewFailed": "Vorschau konnte nicht erstellt werden",
   "shareImagePreviewZoom": "Vergrößern",

@@ -603,7 +603,6 @@
   "shareImageActionCopy": "複製圖片",
   "shareImageActionSave": "儲存圖片",
   "shareImageCopyFailed": "複製到剪貼簿失敗",
-  "shareImageGenerating": "正在生成分享圖...",
   "shareImagePreviewGenerating": "正在產生預覽...",
   "shareImagePreviewFailed": "預覽產生失敗",
   "shareImagePreviewZoom": "放大檢視",
