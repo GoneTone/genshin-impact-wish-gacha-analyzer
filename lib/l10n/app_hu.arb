@@ -810,6 +810,9 @@
   "shareImageActionSave": "Kép mentése",
   "shareImageCopyFailed": "Nem sikerült a vágólapra másolni",
   "shareImageGenerating": "Megosztási kép létrehozása...",
+  "shareImagePreviewGenerating": "Előnézet készítése...",
+  "shareImagePreviewFailed": "Nem sikerült elkészíteni az előnézetet",
+  "shareImagePreviewZoom": "Nagyítás",
   "shareImageSaved": "Mentve: {path}",
   "@shareImageSaved": {
     "placeholders": {

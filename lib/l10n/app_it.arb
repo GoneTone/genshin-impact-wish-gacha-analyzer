@@ -810,6 +810,9 @@
   "shareImageActionSave": "Salva immagine",
   "shareImageCopyFailed": "Impossibile copiare negli appunti",
   "shareImageGenerating": "Generazione dell'immagine da condividere...",
+  "shareImagePreviewGenerating": "Creazione anteprima...",
+  "shareImagePreviewFailed": "Impossibile creare l'anteprima",
+  "shareImagePreviewZoom": "Ingrandisci",
   "shareImageSaved": "Salvata: {path}",
   "@shareImageSaved": {
     "placeholders": {

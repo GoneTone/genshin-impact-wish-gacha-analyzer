@@ -810,6 +810,9 @@
   "shareImageActionSave": "Сохранить изображение",
   "shareImageCopyFailed": "Не удалось скопировать в буфер обмена",
   "shareImageGenerating": "Создание изображения...",
+  "shareImagePreviewGenerating": "Создание предпросмотра...",
+  "shareImagePreviewFailed": "Не удалось создать предпросмотр",
+  "shareImagePreviewZoom": "Увеличить",
   "shareImageSaved": "Сохранено: {path}",
   "@shareImageSaved": {
     "placeholders": {

@@ -810,6 +810,9 @@
   "shareImageActionSave": "Salvează imaginea",
   "shareImageCopyFailed": "Nu s-a putut copia în clipboard",
   "shareImageGenerating": "Se generează imaginea de partajare...",
+  "shareImagePreviewGenerating": "Se generează previzualizarea...",
+  "shareImagePreviewFailed": "Nu s-a putut genera previzualizarea",
+  "shareImagePreviewZoom": "Mărește",
   "shareImageSaved": "Salvat: {path}",
   "@shareImageSaved": {
     "placeholders": {

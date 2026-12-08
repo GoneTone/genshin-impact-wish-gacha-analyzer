@@ -810,6 +810,9 @@
   "shareImageActionSave": "Lagre bilde",
   "shareImageCopyFailed": "Kunne ikke kopiere til utklippstavlen",
   "shareImageGenerating": "Lager delingsbilde...",
+  "shareImagePreviewGenerating": "Lager forhåndsvisning...",
+  "shareImagePreviewFailed": "Kunne ikke lage forhåndsvisning",
+  "shareImagePreviewZoom": "Forstørr",
   "shareImageSaved": "Lagret: {path}",
   "@shareImageSaved": {
     "placeholders": {

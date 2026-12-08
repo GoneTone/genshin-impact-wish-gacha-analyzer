@@ -810,6 +810,9 @@
   "shareImageActionSave": "Görseli kaydet",
   "shareImageCopyFailed": "Panoya kopyalanamadı",
   "shareImageGenerating": "Görsel oluşturuluyor...",
+  "shareImagePreviewGenerating": "Önizleme oluşturuluyor...",
+  "shareImagePreviewFailed": "Önizleme oluşturulamadı",
+  "shareImagePreviewZoom": "Büyüt",
   "shareImageSaved": "Kaydedildi: {path}",
   "@shareImageSaved": {
     "placeholders": {

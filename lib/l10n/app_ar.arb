@@ -810,6 +810,9 @@
   "shareImageActionSave": "حفظ الصورة",
   "shareImageCopyFailed": "فشل النسخ إلى الحافظة",
   "shareImageGenerating": "جارٍ إنشاء الصورة...",
+  "shareImagePreviewGenerating": "جارٍ إنشاء المعاينة...",
+  "shareImagePreviewFailed": "فشل إنشاء المعاينة",
+  "shareImagePreviewZoom": "تكبير",
   "shareImageSaved": "تم الحفظ: {path}",
   "@shareImageSaved": {
     "placeholders": {

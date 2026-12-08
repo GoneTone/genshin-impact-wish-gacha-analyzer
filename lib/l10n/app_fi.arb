@@ -810,6 +810,9 @@
   "shareImageActionSave": "Tallenna kuva",
   "shareImageCopyFailed": "Leikepöydälle kopioiminen epäonnistui",
   "shareImageGenerating": "Luodaan jakokuvaa...",
+  "shareImagePreviewGenerating": "Luodaan esikatselua...",
+  "shareImagePreviewFailed": "Esikatselun luominen epäonnistui",
+  "shareImagePreviewZoom": "Suurenna",
   "shareImageSaved": "Tallennettu: {path}",
   "@shareImageSaved": {
     "placeholders": {

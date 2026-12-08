@@ -810,6 +810,9 @@
   "shareImageActionSave": "Αποθήκευση εικόνας",
   "shareImageCopyFailed": "Η αντιγραφή στο πρόχειρο απέτυχε",
   "shareImageGenerating": "Δημιουργία εικόνας κοινοποίησης...",
+  "shareImagePreviewGenerating": "Δημιουργία προεπισκόπησης...",
+  "shareImagePreviewFailed": "Η δημιουργία προεπισκόπησης απέτυχε",
+  "shareImagePreviewZoom": "Μεγέθυνση",
   "shareImageSaved": "Αποθηκεύτηκε: {path}",
   "@shareImageSaved": {
     "placeholders": {

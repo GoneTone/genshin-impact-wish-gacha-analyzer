@@ -810,6 +810,9 @@
   "shareImageActionSave": "이미지 저장",
   "shareImageCopyFailed": "클립보드에 복사하지 못했습니다",
   "shareImageGenerating": "이미지 생성 중...",
+  "shareImagePreviewGenerating": "미리보기 생성 중...",
+  "shareImagePreviewFailed": "미리보기를 만들지 못했습니다",
+  "shareImagePreviewZoom": "확대 보기",
   "shareImageSaved": "저장됨: {path}",
   "@shareImageSaved": {
     "placeholders": {
