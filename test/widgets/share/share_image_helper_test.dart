@@ -176,11 +176,12 @@ void main() {
     await t.tap(find.text(l.actionCancel));
     await t.pump();
 
-    expect(flowDone, isFalse);
+    // 取消後流程立即結束（呼叫端的按鈕不再轉圈），圖片則等渲染完才釋放。
+    expect(flowDone, isTrue);
     expect(image!.debugDisposed, isFalse);
 
     preload.complete({'1': image});
-    await _pumpUntil(t, () => flowDone);
+    await _pumpUntil(t, () => image.debugDisposed);
 
     // 退場動畫期間不排下一張、不變成失敗狀態，也不記假的失敗。
     expect(find.text(l.actionRetry), findsNothing);
@@ -219,7 +220,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text(l.actionClose));
     await _pumpUntil(t, () => flowDone);
-    expect(image!.debugDisposed, isTrue);
+    await _pumpUntil(t, () => image!.debugDisposed);
   });
 
   testWidgets('delivery does not wait for an unrelated in-flight render', (
@@ -258,6 +259,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text(l.actionClose));
     await _pumpUntil(t, () => flowDone);
-    expect(image.debugDisposed, isTrue);
+    // 釋放在背景等淺色渲染跑完。
+    await _pumpUntil(t, () => image.debugDisposed);
   });
 }
