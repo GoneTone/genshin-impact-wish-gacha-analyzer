@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -233,19 +234,19 @@ Future<void> generateAndShareImage({
     }
   }
 
-  /// 視窗關閉後開始的釋放；交付不等它，流程結束前才等它完成。
-  Future<void>? release;
-
   try {
-    final selection = await showShareImageDialog(
-      context,
-      initialBrightness: brightness,
-      render: (options) => inFlight = renderPreview(options),
-      suggestedName: suggestedName,
-    ).whenComplete(() => closed = true);
-    // 交付只用 PNG：視窗一關就開始釋放圖片，但不等仍在跑的其他選項渲染，
-    // 否則存檔視窗要等那張渲染完才出現。
-    release = releaseAssets();
+    final selection =
+        await showShareImageDialog(
+          context,
+          initialBrightness: brightness,
+          render: (options) => inFlight = renderPreview(options),
+          suggestedName: suggestedName,
+        ).whenComplete(() {
+          closed = true;
+          // 交付只用 PNG：視窗一關就在背景釋放圖片，不等仍在跑的渲染，否則取消後
+          // 呼叫端的按鈕會一直轉圈、存檔視窗也要等那張渲染完才出現。
+          unawaited(releaseAssets());
+        });
     if (selection == null || !context.mounted) return;
     await deliverShareImage(
       context: context,
@@ -262,7 +263,5 @@ Future<void> generateAndShareImage({
       success: false,
       message: l.shareImageFailed,
     );
-  } finally {
-    await (release ?? releaseAssets());
   }
 }
