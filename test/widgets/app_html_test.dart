@@ -3,7 +3,31 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_html_svg/flutter_html_svg.dart';
 import 'package:flutter_html_table/flutter_html_table.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_html.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/widgets/legacy_material_bridge.dart';
+
+/// 回傳文字恰為 [text] 的 span 實際套用的樣式（含從父 span 繼承的樣式）。
+TextStyle? _styleOf(WidgetTester tester, String text) {
+  TextStyle? found;
+
+  /// 帶著繼承下來的 [inherited] 樣式走訪 [span]。
+  void visit(InlineSpan span, TextStyle? inherited) {
+    final style = inherited?.merge(span.style) ?? span.style;
+    if (span is TextSpan) {
+      if (span.text?.trim() == text) found ??= style;
+      for (final child in span.children ?? const <InlineSpan>[]) {
+        visit(child, style);
+      }
+    }
+  }
+
+  for (final element in find.byType(RichText).evaluate()) {
+    visit((element.widget as RichText).text, null);
+  }
+  return found;
+}
 
 void main() {
   testWidgets('純文字網址被渲染成連結文字', (tester) async {
@@ -123,5 +147,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.check_box), findsOneWidget);
     expect(find.byIcon(Icons.check_box_outline_blank), findsOneWidget);
+  });
+
+  testWidgets('連結底線顏色跟連結文字同色', (tester) async {
+    final theme = buildDarkTheme();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: theme,
+        builder: (context, child) => LegacyMaterialBridge(child: child!),
+        home: const Scaffold(
+          body: AppHtml(data: '<a href="https://example.com">link text</a>'),
+        ),
+      ),
+    );
+    final style = _styleOf(tester, 'link text');
+    expect(style?.color, linkBaseColor(theme));
+    expect(style?.decorationColor, linkBaseColor(theme));
   });
 }

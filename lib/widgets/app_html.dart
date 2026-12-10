@@ -113,6 +113,9 @@ class AppHtml extends StatelessWidget {
         'a': Style(
           color: linkBaseColor(theme),
           textDecoration: TextDecoration.underline,
+          // 根樣式取自 DefaultTextStyle，會帶入正文色的 decorationColor；不明確指定的話
+          // 底線會是正文色而非連結色。
+          textDecorationColor: linkBaseColor(theme),
         ),
         ...style,
       },
