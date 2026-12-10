@@ -102,6 +102,12 @@ void main() {
       expect(releaseNotesHtml('- [x] item'), contains('item'));
     });
 
+    test('轉換失敗時退回跳脫後的純文字', () {
+      final out = releaseNotesHtml('${'>' * 5000} x');
+      expect(out, startsWith('&gt;&gt;&gt;'));
+      expect(out, isNot(contains('<blockquote')));
+    });
+
     test('套用 GitHub 精簡連結', () {
       expect(
         releaseNotesHtml('by @GoneTone in ${AppRepo.githubUrl}/pull/70'),

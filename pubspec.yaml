@@ -51,6 +51,7 @@ dependencies:
   flutter_html_svg: ^3.0.0
   flutter_html_table: ^3.0.0
   markdown: ^7.3.1
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:

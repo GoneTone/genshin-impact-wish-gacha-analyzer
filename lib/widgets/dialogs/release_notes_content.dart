@@ -128,7 +128,7 @@ void _unwrapUnsupported(dom.Node node) {
 Map<String, Style> _releaseNotesStyle(ThemeData theme) {
   final tokens = theme.gacha;
   final text = theme.textTheme;
-  final codeBg = theme.colorScheme.surfaceContainerHighest;
+  final codeBg = tokens.surfaceCardHigh;
   final quote = Style(
     margin: Margins.symmetric(horizontal: 0),
     padding: HtmlPaddings.only(left: AppSpacing.s),

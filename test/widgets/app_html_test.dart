@@ -87,4 +87,41 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.textContaining('after', findRichText: true), findsOneWidget);
   });
+
+  testWidgets('SVG 載入失敗時顯示 alt 文字', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: AppHtml(
+            data:
+                '<img src="https://example.invalid/badge.svg" '
+                'alt="Download for Windows" height="80">',
+          ),
+        ),
+      ),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(seconds: 1)),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Download for Windows'), findsOneWidget);
+  });
+
+  testWidgets('task list 勾選框顯示為圖示', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: AppHtml(
+            data:
+                '<ul><li><input type="checkbox" checked="true">done</li>'
+                '<li><input type="checkbox">todo</li></ul>',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.check_box), findsOneWidget);
+    expect(find.byIcon(Icons.check_box_outline_blank), findsOneWidget);
+  });
 }

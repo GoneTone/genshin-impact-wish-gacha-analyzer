@@ -69,6 +69,12 @@ void main() {
       expect(linkifyHtml('hello world'), 'hello world');
     });
 
+    test('code／pre 內的網址不轉連結', () {
+      const html =
+          '<code>https://example.com/x</code><pre>https://example.com/y</pre>';
+      expect(linkifyHtml(html), html);
+    });
+
     test('空字串回空字串', () {
       expect(linkifyHtml(''), '');
     });
