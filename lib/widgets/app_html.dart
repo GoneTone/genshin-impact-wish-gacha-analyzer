@@ -36,9 +36,12 @@ final Set<String> appHtmlSupportedTags = {
 Widget _buildCheckbox(ExtensionContext context) {
   if (context.attributes['type'] != 'checkbox') return const SizedBox.shrink();
   final checked = context.attributes.containsKey('checked');
-  return Icon(
-    checked ? Icons.check_box : Icons.check_box_outline_blank,
-    size: 18,
+  return Padding(
+    padding: const EdgeInsets.only(right: 4),
+    child: Icon(
+      checked ? Icons.check_box : Icons.check_box_outline_blank,
+      size: 18,
+    ),
   );
 }
 
