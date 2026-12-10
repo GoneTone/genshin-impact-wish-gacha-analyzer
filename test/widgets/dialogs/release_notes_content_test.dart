@@ -1,12 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:markdown_widget/markdown_widget.dart';
 
-import 'package:genshin_impact_wish_gacha_analyzer/utils/github_release_linkify.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/services/app_release_checker.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/localization_metadata.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/release_notes_content.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/legacy_material_bridge.dart';
 
-/// 蒐集目前畫面上所有 [RichText] 的純文字並串接，用來檢查渲染後的空白。
+/// 蒐集目前畫面上所有 [RichText] 的純文字並串接，用來檢查渲染結果。
 String _renderedText(WidgetTester tester) {
   final buffer = StringBuffer();
   for (final element in find.byType(RichText).evaluate()) {
@@ -15,28 +19,110 @@ String _renderedText(WidgetTester tester) {
   return buffer.toString();
 }
 
-void main() {
-  testWidgets('連結後不應出現 markdown_widget 注入的多餘空格', (tester) async {
-    final data = linkifyGithubReferences(
-      'images by @GoneTone in '
-      'https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/pull/70',
-    );
-
-    await tester.pumpWidget(
-      MaterialApp(
+/// 以 [body] 渲染 [ReleaseNotesContent]，外層寬度限制為 [width]。
+Future<void> _pumpNotes(
+  WidgetTester tester,
+  String body, {
+  double width = 600,
+}) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      child: MaterialApp(
         builder: (context, child) => LegacyMaterialBridge(child: child!),
+        theme: buildDarkTheme(),
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
         home: Scaffold(
-          body: MarkdownBlock(
-            data: data,
-            config: releaseNotesMarkdownConfig(ThemeData.light()),
-            generator: releaseNotesMarkdownGenerator(),
+          body: SingleChildScrollView(
+            child: Center(
+              child: SizedBox(
+                width: width,
+                child: ReleaseNotesContent(
+                  release: AppRelease(
+                    tagName: 'v1.0.0',
+                    version: '1.0.0',
+                    name: 'v1.0.0',
+                    body: body,
+                    htmlUrl: 'https://github.com/o/r/releases/tag/v1.0.0',
+                    publishedAt: DateTime.utc(2026, 5, 27),
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),
-    );
+    ),
+  );
+  await tester.pumpAndSettle();
+}
 
+void main() {
+  group('releaseNotesHtml', () {
+    test('保留原生 HTML：連結包圖片、sub', () {
+      final out = releaseNotesHtml(
+        '<a href="https://x.test/dl"><img src="https://x.test/b.svg" '
+        'alt="DL" height="80"></a>\n\n<sub>tm</sub>',
+      );
+      expect(out, contains('<a href="https://x.test/dl"><img'));
+      expect(out, contains('<sub>tm</sub>'));
+    });
+
+    test('GFM 表格與提示框', () {
+      expect(releaseNotesHtml('|a|b|\n|-|-|\n|1|2|'), contains('<table>'));
+      expect(
+        releaseNotesHtml('> [!CAUTION]\n> careful'),
+        contains('markdown-alert'),
+      );
+    });
+
+    test('套用 GitHub 精簡連結', () {
+      expect(
+        releaseNotesHtml('by @GoneTone in ${AppRepo.githubUrl}/pull/70'),
+        contains('>#70</a>'),
+      );
+    });
+  });
+
+  testWidgets('連結前後空白正確', (tester) async {
+    await _pumpNotes(
+      tester,
+      'images by @GoneTone in ${AppRepo.githubUrl}/pull/70',
+    );
     final text = _renderedText(tester);
     expect(text, contains('@GoneTone in #70'));
     expect(text, isNot(contains('@GoneTone  in')));
+  });
+
+  testWidgets('不外露 HTML 原始碼', (tester) async {
+    await _pumpNotes(
+      tester,
+      '## Download\n\nline one<br>line two\n\n'
+      '> [!CAUTION]\n> careful\n\n'
+      '|a|b|\n|-|-|\n|1|2|\n\n'
+      '<sub>trademark</sub>',
+    );
+    final text = _renderedText(tester);
+    expect(text, contains('trademark'));
+    expect(text, contains('careful'));
+    for (final raw in ['<sub', '<br', '<table', '[!CAUTION]']) {
+      expect(text, isNot(contains(raw)), reason: raw);
+    }
+  });
+
+  testWidgets('literal angle brackets stay visible', (tester) async {
+    await _pumpNotes(tester, '`List<String>` and a < b');
+    final text = _renderedText(tester);
+    expect(text, contains('List<String>'));
+    expect(text, contains('a < b'));
+  });
+
+  testWidgets('narrow table does not overflow', (tester) async {
+    final header = List.generate(8, (i) => 'column$i').join('|');
+    final sep = List.filled(8, '-').join('|');
+    final row = List.generate(8, (i) => 'value$i').join('|');
+    await _pumpNotes(tester, '|$header|\n|$sep|\n|$row|', width: 320);
+    expect(tester.takeException(), isNull);
   });
 }

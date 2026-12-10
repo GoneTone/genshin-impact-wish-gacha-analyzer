@@ -9,7 +9,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/utils/html_linkify.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
 
 /// 渲染 HTML 的共用元件：自動把純文字 `http(s)` 網址轉成可點連結（含內容既有的
-/// `<a href>`），點擊以系統瀏覽器開啟。預設支援 SVG 圖片與 `<table>` 表格。
+/// `<a href>`），點擊以系統瀏覽器開啟。預設支援 SVG 圖片與 `<table>` 表格（過寬時可水平捲動）。
 ///
 /// 連結採全應用統一的靜態 primary 連結色（[linkBaseColor]）+ 底線，對齊既有行內
 /// 連結風格；不做 per-link hover。呼叫端可透過 [style] 覆蓋 `body`／`p` 等標籤樣式
@@ -29,7 +29,18 @@ class AppHtml extends StatelessWidget {
     final theme = Theme.of(context);
     return Html(
       data: linkifyHtml(data),
-      extensions: const [SvgHtmlExtension(), TableHtmlExtension()],
+      extensions: [
+        // 表格寬度超過容器時改為水平捲動，避免窄視窗溢出。
+        TagWrapExtension(
+          tagsToWrap: {'table'},
+          builder: (child) => SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: child,
+          ),
+        ),
+        const SvgHtmlExtension(),
+        const TableHtmlExtension(),
+      ],
       onLinkTap: (url, _, _) => unawaited(openExternalUrlString(url)),
       style: {
         'a': Style(

@@ -34,7 +34,6 @@ dependencies:
   html: '>=0.15.5 <0.15.7'
   font_awesome_flutter: ^11.0.0
   pub_semver: ^2.2.1
-  markdown_widget: ^2.3.2+8
   super_clipboard: ^0.9.1
   synchronized: ^3.6.1+1
   googleapis: ^19.0.0
@@ -51,6 +50,7 @@ dependencies:
   in_app_review: ^2.0.12
   flutter_html_svg: 3.0.0
   flutter_html_table: 3.0.0
+  markdown: 7.3.0
 
 dev_dependencies:
   flutter_test:
