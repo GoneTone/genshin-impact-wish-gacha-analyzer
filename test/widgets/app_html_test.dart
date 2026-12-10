@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_html_svg/flutter_html_svg.dart';
+import 'package:flutter_html_table/flutter_html_table.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_html.dart';
 
@@ -42,5 +44,47 @@ void main() {
     );
     final html = tester.widget<Html>(find.byType(Html));
     expect(identical(html.style['a'], overrideAnchor), isTrue);
+  });
+
+  testWidgets('預設掛上 SVG 與表格 extension', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: AppHtml(data: 'x')),
+      ),
+    );
+    final html = tester.widget<Html>(find.byType(Html));
+    expect(html.extensions.whereType<SvgHtmlExtension>(), hasLength(1));
+    expect(html.extensions.whereType<TableHtmlExtension>(), hasLength(1));
+  });
+
+  testWidgets('table 內容會渲染', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: AppHtml(
+            data: '<table><tr><th>H1</th></tr><tr><td>C1</td></tr></table>',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('C1', findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('broken image does not throw', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: AppHtml(
+            data:
+                '<p>before</p><img src="https://example.invalid/x.png" '
+                'alt="Badge"><p>after</p>',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.textContaining('after', findRichText: true), findsOneWidget);
   });
 }
