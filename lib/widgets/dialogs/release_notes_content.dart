@@ -148,9 +148,11 @@ Map<String, Style> _releaseNotesStyle(ThemeData theme) {
   );
   return {
     'body': Style(margin: Margins.zero, padding: HtmlPaddings.zero),
-    'h1': heading(text.titleLarge),
-    'h2': heading(text.titleMedium),
-    'h3': heading(text.titleSmall),
+    // 比 App 卡片標題各大一階，拉開與正文（14）的層次；不照 GitHub 的 2／1.5 倍，
+    // 免得 h1 蓋過卡片上方的版本號。
+    'h1': heading(text.headlineSmall),
+    'h2': heading(text.titleLarge),
+    'h3': heading(text.titleMedium),
     'blockquote': quote,
     '.markdown-alert': quote,
     '.markdown-alert-title': Style(fontWeight: FontWeight.w700),

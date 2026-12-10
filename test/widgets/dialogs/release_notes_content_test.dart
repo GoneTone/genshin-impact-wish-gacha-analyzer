@@ -22,6 +22,27 @@ String _renderedText(WidgetTester tester) {
   return buffer.toString();
 }
 
+/// 回傳畫面上文字恰為 [text] 的 span 實際套用的字級（含從父 span 繼承的樣式）。
+double? _fontSizeOf(WidgetTester tester, String text) {
+  double? found;
+
+  /// 帶著繼承下來的 [inherited] 樣式走訪 [span]。
+  void visit(InlineSpan span, TextStyle? inherited) {
+    final style = inherited?.merge(span.style) ?? span.style;
+    if (span is TextSpan) {
+      if (span.text?.trim() == text) found ??= style?.fontSize;
+      for (final child in span.children ?? const <InlineSpan>[]) {
+        visit(child, style);
+      }
+    }
+  }
+
+  for (final element in find.byType(RichText).evaluate()) {
+    visit((element.widget as RichText).text, null);
+  }
+  return found;
+}
+
 /// 以 [body] 渲染 [ReleaseNotesContent]，外層寬度限制為 [width]。
 Future<void> _pumpNotes(
   WidgetTester tester,
@@ -194,5 +215,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(launcher.launched, ['https://x.test/win', 'https://x.test/play']);
+  });
+
+  testWidgets('標題字級依序為 22／18／16，正文 14', (tester) async {
+    await _pumpNotes(tester, '# Head1\n\n## Head2\n\n### Head3\n\nBodyText');
+    expect(_fontSizeOf(tester, 'Head1'), 22);
+    expect(_fontSizeOf(tester, 'Head2'), 18);
+    expect(_fontSizeOf(tester, 'Head3'), 16);
+    expect(_fontSizeOf(tester, 'BodyText'), 14);
   });
 }
