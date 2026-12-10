@@ -109,9 +109,11 @@ Map<String, Style> _releaseNotesStyle(ThemeData theme) {
     padding: HtmlPaddings.only(left: AppSpacing.s),
     border: Border(left: BorderSide(color: tokens.borderSubtle, width: 3)),
   );
+  final line = BorderSide(color: tokens.borderSubtle);
+  // 表格外框只畫上、左，儲存格只畫右、下，拼起來即為單線格線（flutter_html 不支援 border-collapse）。
   final cell = Style(
     padding: HtmlPaddings.symmetric(vertical: 4, horizontal: 8),
-    border: Border.all(color: tokens.borderSubtle),
+    border: Border(right: line, bottom: line),
   );
 
   /// 以 [style] 的字級建立粗體標題樣式。
@@ -132,8 +134,15 @@ Map<String, Style> _releaseNotesStyle(ThemeData theme) {
       backgroundColor: codeBg,
       padding: HtmlPaddings.all(AppSpacing.s),
     ),
+    'table': Style(
+      border: Border(top: line, left: line),
+    ),
     'th': cell,
     'td': cell,
+    'hr': Style(
+      margin: Margins.symmetric(vertical: AppSpacing.m),
+      border: Border(bottom: BorderSide(color: tokens.borderSubtle)),
+    ),
     'sub': Style(fontSize: FontSize.smaller, color: tokens.textMuted),
   };
 }
