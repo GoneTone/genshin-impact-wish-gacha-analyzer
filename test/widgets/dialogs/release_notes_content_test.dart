@@ -10,6 +10,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/release_notes_content.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/legacy_material_bridge.dart';
 
+import '../../helpers/fake_url_launcher.dart';
 import '../../helpers/release_body_fixtures.dart';
 
 /// 蒐集目前畫面上所有 [RichText] 的純文字並串接，用來檢查渲染結果。
@@ -172,5 +173,26 @@ void main() {
     for (final raw in ['](', '<a', '<img', '<sub', '[!CAUTION]']) {
       expect(text, isNot(contains(raw)), reason: raw);
     }
+  });
+
+  testWidgets('點擊連結內的徽章圖片（SVG／PNG）會開啟該連結', (tester) async {
+    final launcher = installFakeUrlLauncher();
+    await _pumpNotes(
+      tester,
+      '<a href="https://x.test/win"><img src="https://example.invalid/w.svg" '
+      'alt="Download for Windows" height="80"></a> '
+      '<a href="https://x.test/play"><img src="https://example.invalid/p.png" '
+      'alt="Get it on Google Play" height="80"></a>',
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(seconds: 1)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Download for Windows'));
+    await tester.tap(find.text('Get it on Google Play'));
+    await tester.pumpAndSettle();
+
+    expect(launcher.launched, ['https://x.test/win', 'https://x.test/play']);
   });
 }
