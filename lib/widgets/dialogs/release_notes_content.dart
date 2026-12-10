@@ -1,14 +1,23 @@
+import 'dart:convert';
+
+import 'package:flutter_html/flutter_html.dart';
+import 'package:html/dom.dart' as dom;
+import 'package:html/parser.dart' as html_parser;
+import 'package:logging/logging.dart';
+import 'package:markdown/markdown.dart' as md;
 import 'package:material_ui/material_ui.dart';
-import 'package:markdown_widget/markdown_widget.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/app_release_checker.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/utils/github_release_linkify.dart';
-import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_html.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/relative_time_text.dart';
 
-/// 單一 release 的內容卡片：版本標題 + 發布時間 + Markdown body。
+/// [releaseNotesHtml] 的 logger。
+final Logger _log = Logger('ui.release_notes');
+
+/// 單一 release 的內容卡片：版本標題 + 發布時間 + release body（Markdown 夾雜 HTML）。
 /// 由 `NewVersionDialog` 與 `CurrentReleaseDialog` 共用。
 class ReleaseNotesContent extends StatelessWidget {
   /// 建立 [ReleaseNotesContent]。
@@ -58,10 +67,11 @@ class ReleaseNotesContent extends StatelessWidget {
             Divider(height: 1, color: tokens.borderSubtle),
             const SizedBox(height: AppSpacing.s),
             if (release.body.isNotEmpty)
-              MarkdownBlock(
-                data: linkifyGithubReferences(release.body),
-                config: releaseNotesMarkdownConfig(theme),
-                generator: releaseNotesMarkdownGenerator(),
+              SelectionArea(
+                child: AppHtml(
+                  data: releaseNotesHtml(release.body),
+                  style: _releaseNotesStyle(theme),
+                ),
               ),
           ],
         ),
@@ -70,56 +80,96 @@ class ReleaseNotesContent extends StatelessWidget {
   }
 }
 
-/// 依 [theme] 亮暗模式建立 markdown 渲染設定，統一連結樣式。
-MarkdownConfig releaseNotesMarkdownConfig(ThemeData theme) {
-  final base = theme.brightness == Brightness.dark
-      ? MarkdownConfig.darkConfig
-      : MarkdownConfig.defaultConfig;
-  return base.copy(
-    configs: [LinkConfig(style: TextStyle(color: linkBaseColor(theme)))],
-  );
+/// 把 release [body] 轉成可交給 [AppHtml] 的 HTML：以 GitHub 網頁版規則（含表格、
+/// `> [!NOTE]` 提示框）轉換，內嵌的原生 HTML 原樣保留；再拆掉 flutter_html
+/// 不支援的標籤（見 [_unwrapUnsupported]），最後套 [linkifyGithubReferences]
+/// 精簡本 repo 連結。轉換失敗時退回跳脫後的純文字，避免內容空白。
+String releaseNotesHtml(String body) {
+  try {
+    final fragment = html_parser.parseFragment(
+      md.markdownToHtml(body, extensionSet: md.ExtensionSet.gitHubWeb),
+    );
+    _unwrapUnsupported(fragment);
+    linkifyGithubReferences(fragment);
+    return fragment.outerHtml;
+  } catch (e, st) {
+    _log.warning(
+      'Markdown conversion failed (len=${body.length}); '
+      'falling back to plain text',
+      e,
+      st,
+    );
+    return const HtmlEscape().convert(body).replaceAll('\n', '<br>');
+  }
 }
 
-/// 建立 release notes 專用的 Markdown generator，覆寫連結節點為 [_ReleaseLinkNode]。
-///
-/// markdown_widget 內建的 `LinkNode` 會在每個連結尾端硬塞一個空白 `TextSpan`
-/// （其原始碼註解標為待 Flutter 修正的 workaround），導致連結後緊接文字時多
-/// 一個空格（例 `@GoneTone  in`）。改用 [_ReleaseLinkNode] 移除該尾端空白，
-/// 讓顯示與 GitHub 一致。
-MarkdownGenerator releaseNotesMarkdownGenerator() => MarkdownGenerator(
-  generators: [
-    SpanNodeGeneratorWithTag(
-      tag: MarkdownTag.a.name,
-      generator: (e, config, visitor) =>
-          _ReleaseLinkNode(e.attributes, config.a),
-    ),
-  ],
-);
+/// 拆掉時要連內文一起留給 flutter_html 處理（不顯示）的標籤。
+const Set<String> _keepUnsupported = {'script', 'style'};
 
-/// 與內建 `LinkNode` 行為相同，但移除其在連結尾端附加的多餘空白 `TextSpan`。
-///
-/// 透過 `super.build()` 重用上游的點擊與樣式邏輯，僅在結果為「最後一個 child
-/// 是純空白 `TextSpan`」時剝掉它；若上游日後移除該 workaround，最後一個 child
-/// 不再是空白，便自動 no-op，不會把連結與後文黏在一起。
-class _ReleaseLinkNode extends LinkNode {
-  /// 建立 [_ReleaseLinkNode]。
-  _ReleaseLinkNode(super.attributes, super.linkConfig);
-
-  @override
-  InlineSpan build() {
-    final span = super.build();
-    if (span is! TextSpan) return span;
-    final children = span.children;
-    if (children == null || children.isEmpty) return span;
-    final last = children.last;
-    final hasTrailingSpace =
-        last is TextSpan && last.text == ' ' && last.children == null;
-    if (!hasTrailingSpace) return span;
-    return TextSpan(
-      text: span.text,
-      style: span.style,
-      recognizer: span.recognizer,
-      children: children.sublist(0, children.length - 1),
-    );
+/// 把 [node] 底下 flutter_html 不支援的元素（例 PR 標題裡的 `List<T>` 被解析成
+/// `<t>`）換成它的子節點：flutter_html 遇到不認得的元素會連後文一起丟掉，
+/// 拆掉標籤保留內文則與 GitHub 網頁的呈現一致。`<svg>` 內部交給 SVG extension，不深入。
+void _unwrapUnsupported(dom.Node node) {
+  for (final child in node.nodes.toList()) {
+    if (child is! dom.Element) continue;
+    final name = child.localName;
+    if (name == 'svg' || _keepUnsupported.contains(name)) continue;
+    _unwrapUnsupported(child);
+    if (appHtmlSupportedTags.contains(name)) continue;
+    for (final grandChild in child.nodes.toList()) {
+      node.insertBefore(grandChild, child);
+    }
+    child.remove();
   }
+}
+
+/// 依 [theme] 建立 release notes 的標籤樣式，讓標題、引言／提示框、程式碼、
+/// 表格與 `<sub>` 對齊 App 主題與亮暗模式。
+Map<String, Style> _releaseNotesStyle(ThemeData theme) {
+  final tokens = theme.gacha;
+  final text = theme.textTheme;
+  final codeBg = tokens.surfaceCardHigh;
+  final quote = Style(
+    margin: Margins.symmetric(horizontal: 0),
+    padding: HtmlPaddings.only(left: AppSpacing.s),
+    border: Border(left: BorderSide(color: tokens.borderSubtle, width: 3)),
+  );
+  final line = BorderSide(color: tokens.borderSubtle);
+  // 表格外框只畫上、左，儲存格只畫右、下，拼起來即為單線格線（flutter_html 不支援 border-collapse）。
+  final cell = Style(
+    padding: HtmlPaddings.symmetric(vertical: 4, horizontal: 8),
+    border: Border(right: line, bottom: line),
+  );
+
+  /// 以 [style] 的字級建立粗體標題樣式。
+  Style heading(TextStyle? style) => Style(
+    fontSize: style?.fontSize == null ? null : FontSize(style!.fontSize!),
+    fontWeight: FontWeight.w700,
+  );
+  return {
+    'body': Style(margin: Margins.zero, padding: HtmlPaddings.zero),
+    // 比 App 卡片標題各大一階，拉開與正文（14）的層次；不照 GitHub 的 2／1.5 倍，
+    // 免得 h1 蓋過卡片上方的版本號。
+    'h1': heading(text.headlineSmall),
+    'h2': heading(text.titleLarge),
+    'h3': heading(text.titleMedium),
+    'blockquote': quote,
+    '.markdown-alert': quote,
+    '.markdown-alert-title': Style(fontWeight: FontWeight.w700),
+    'code': Style(backgroundColor: codeBg),
+    'pre': Style(
+      backgroundColor: codeBg,
+      padding: HtmlPaddings.all(AppSpacing.s),
+    ),
+    'table': Style(
+      border: Border(top: line, left: line),
+    ),
+    'th': cell,
+    'td': cell,
+    'hr': Style(
+      margin: Margins.symmetric(vertical: AppSpacing.m),
+      border: Border(bottom: BorderSide(color: tokens.borderSubtle)),
+    ),
+    'sub': Style(fontSize: FontSize.smaller, color: tokens.textMuted),
+  };
 }

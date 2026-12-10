@@ -1,4 +1,7 @@
+import 'package:html/dom.dart';
+
 import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/utils/html_linkify.dart';
 
 /// 把 [s] 內的 regex 特殊字元跳脫，使其可安全嵌入 [RegExp] pattern 作為字面值。
 String _escapeRegExp(String s) =>
@@ -25,26 +28,58 @@ final RegExp _mentionRe = RegExp(
   r'(?<![A-Za-z0-9._%+@/\[-])@([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)(\[bot\])?',
 );
 
-/// 把 release notes Markdown [body] 內本專案的 GitHub 連結與 `@提及`，改寫成
+/// 依序比對 [_prRe]、[_issueRe]、[_compareRe]、[_commitRe]，回傳網址 [url] 的
+/// 精簡顯示文字；整串不是本 repo 的這幾種連結時回傳 `null`。
+String? _shortLabel(String url) {
+  /// 只接受 [re] 從頭比對到尾的情況，避免 `/pull/70/files` 之類被誤縮。
+  RegExpMatch? full(RegExp re) {
+    final m = re.matchAsPrefix(url);
+    return m != null && m.end == url.length ? m as RegExpMatch : null;
+  }
+
+  final pr = full(_prRe) ?? full(_issueRe);
+  if (pr != null) return '#${pr[1]}';
+  final compare = full(_compareRe);
+  if (compare != null) return compare[1];
+  final commit = full(_commitRe);
+  if (commit != null) return commit[1]!.substring(0, 7);
+  return null;
+}
+
+/// 把 release notes HTML DOM [root] 內本專案的 GitHub 連結與 `@提及`，改寫成
 /// 與 GitHub 網頁一致的精簡顯示樣式：PR/Issue → `#N`、compare → 比較區間、
 /// commit → 前 7 碼短 SHA、`@user` → 使用者連結（`[bot]` → app 連結）。
 ///
-/// 純字串轉換、無副作用，供呈現層在丟給 Markdown 渲染器前呼叫；不更動來源
-/// 資料。已是 `[文字](url)` 或 `<url>` 形式的網址不會被重複包裝。
-String linkifyGithubReferences(String body) {
-  var out = body;
-  out = out.replaceAllMapped(_prRe, (m) => '[#${m[1]}](${m[0]})');
-  out = out.replaceAllMapped(_issueRe, (m) => '[#${m[1]}](${m[0]})');
-  out = out.replaceAllMapped(_compareRe, (m) => '[${m[1]}](${m[0]})');
-  out = out.replaceAllMapped(
-    _commitRe,
-    (m) => '[${m[1]!.substring(0, 7)}](${m[0]})',
-  );
-  out = out.replaceAllMapped(_mentionRe, (m) {
+/// 直接修改 [root]。網址只改寫「顯示文字即網址」的 `<a>`（Markdown 自動連結），
+/// 自訂文字的連結與 HTML 屬性不動；`@提及` 只處理 `a`／`code`／`pre` 以外的文字。
+void linkifyGithubReferences(DocumentFragment root) {
+  for (final a in root.querySelectorAll('a')) {
+    final href = a.attributes['href'];
+    if (href == null || a.text.trim() != href) continue;
+    final label = _shortLabel(href);
+    if (label != null) a.text = label;
+  }
+  replaceLinkableText(root, _splitMentions);
+}
+
+/// 把 [text] 內的 `@提及` 拆成文字與 `<a>` 節點；沒有提及時回傳 `null`。
+List<Node>? _splitMentions(String text) {
+  final matches = _mentionRe.allMatches(text).toList();
+  if (matches.isEmpty) return null;
+  final nodes = <Node>[];
+  var last = 0;
+  for (final m in matches) {
+    if (m.start > last) nodes.add(Text(text.substring(last, m.start)));
     final name = m[1]!;
-    return m[2] != null
-        ? '[@$name[bot]](https://github.com/apps/$name)'
-        : '[@$name](https://github.com/$name)';
-  });
-  return out;
+    nodes.add(
+      Element.tag('a')
+        ..attributes['href'] = m[2] != null
+            ? 'https://github.com/apps/$name'
+            : 'https://github.com/$name'
+        ..text = m[0],
+    );
+    last = m.end;
+  }
+  if (last < text.length) nodes.add(Text(text.substring(last)));
+  return nodes;
 }

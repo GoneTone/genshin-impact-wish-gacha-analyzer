@@ -20,7 +20,7 @@ String linkifyHtml(String html) {
   if (html.isEmpty) return html;
   try {
     final fragment = html_parser.parseFragment(html);
-    _linkifyNode(fragment);
+    replaceLinkableText(fragment, _linkifyText);
     return fragment.outerHtml;
   } catch (e, st) {
     _log.warning(
@@ -32,18 +32,21 @@ String linkifyHtml(String html) {
   }
 }
 
-/// 遞迴改寫 [node] 子節點：text node 內裸網址換成 `<a>`，`<a>` 子樹略過，其餘遞迴。
-void _linkifyNode(Node node) {
-  for (final child in List<Node>.from(node.nodes)) {
+/// 連結化時不深入的元素：已是連結、或程式碼內文要原樣呈現（GitHub 也不連結程式碼內的網址）。
+const Set<String> _noLinkifyTags = {'a', 'code', 'pre'};
+
+/// 走訪 [root] 底下、不在 `a`／`code`／`pre` 內的文字節點，把每段文字交給 [split]：
+/// 回傳節點序列就替換該文字節點，回傳 `null` 則保持原樣。直接修改 [root]。
+void replaceLinkableText(Node root, List<Node>? Function(String text) split) {
+  for (final child in List<Node>.from(root.nodes)) {
     if (child is Text) {
-      final replacements = _linkifyText(child.data);
+      final replacements = split(child.data);
       if (replacements == null) continue;
-      final idx = node.nodes.indexOf(child);
-      node.nodes.removeAt(idx);
-      node.nodes.insertAll(idx, replacements);
-    } else if (child is Element) {
-      if (child.localName == 'a') continue;
-      _linkifyNode(child);
+      final idx = root.nodes.indexOf(child);
+      root.nodes.removeAt(idx);
+      root.nodes.insertAll(idx, replacements);
+    } else if (child is Element && !_noLinkifyTags.contains(child.localName)) {
+      replaceLinkableText(child, split);
     }
   }
 }

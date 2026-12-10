@@ -22,11 +22,10 @@ const List<LocalizationsDelegate<dynamic>> _legacyLocalizationsDelegates = [
 ];
 
 /// 把 App 的主題與在地化轉給仍 import `package:flutter/material.dart` 的第三方套件
-/// （fl_chart、flutter_html、markdown_widget、google_mobile_ads 等）；包在
-/// `MaterialApp.builder` 裡。
+/// （fl_chart、flutter_html、google_mobile_ads 等）；包在 `MaterialApp.builder` 裡。
 ///
-/// 不加這層的話，這些套件的 `Theme.of` 會拿到舊版預設主題，markdown_widget 的
-/// `SelectionArea` 選單也找不到 `MaterialLocalizations`。
+/// 不加這層的話，這些套件的 `Theme.of` 會拿到舊版預設主題，需要
+/// `MaterialLocalizations` 的元件也會找不到在地化資源。
 class LegacyMaterialBridge extends StatelessWidget {
   /// 建立 [LegacyMaterialBridge]。
   const LegacyMaterialBridge({super.key, required this.child});
