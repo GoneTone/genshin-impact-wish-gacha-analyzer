@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_html/flutter_html.dart';
+import 'package:html/dom.dart' as dom;
+import 'package:html/parser.dart' as html_parser;
 import 'package:logging/logging.dart';
 import 'package:markdown/markdown.dart' as md;
 import 'package:material_ui/material_ui.dart';
@@ -78,15 +80,18 @@ class ReleaseNotesContent extends StatelessWidget {
   }
 }
 
-/// 把 release [body] 轉成可交給 [AppHtml] 的 HTML：先套 [linkifyGithubReferences]
-/// 精簡本 repo 連結，再以 GitHub 網頁版規則（含表格、`> [!NOTE]` 提示框）轉換，
-/// 內嵌的原生 HTML 原樣保留。轉換失敗時退回跳脫後的純文字，避免內容空白。
+/// 把 release [body] 轉成可交給 [AppHtml] 的 HTML：以 GitHub 網頁版規則（含表格、
+/// `> [!NOTE]` 提示框）轉換，內嵌的原生 HTML 原樣保留；再拆掉 flutter_html
+/// 不支援的標籤（見 [_unwrapUnsupported]），最後套 [linkifyGithubReferences]
+/// 精簡本 repo 連結。轉換失敗時退回跳脫後的純文字，避免內容空白。
 String releaseNotesHtml(String body) {
   try {
-    return md.markdownToHtml(
-      linkifyGithubReferences(body),
-      extensionSet: md.ExtensionSet.gitHubWeb,
+    final fragment = html_parser.parseFragment(
+      md.markdownToHtml(body, extensionSet: md.ExtensionSet.gitHubWeb),
     );
+    _unwrapUnsupported(fragment);
+    linkifyGithubReferences(fragment);
+    return fragment.outerHtml;
   } catch (e, st) {
     _log.warning(
       'Markdown conversion failed (len=${body.length}); '
@@ -95,6 +100,26 @@ String releaseNotesHtml(String body) {
       st,
     );
     return const HtmlEscape().convert(body).replaceAll('\n', '<br>');
+  }
+}
+
+/// 拆掉時要連內文一起留給 flutter_html 處理（不顯示）的標籤。
+const Set<String> _keepUnsupported = {'script', 'style'};
+
+/// 把 [node] 底下 flutter_html 不支援的元素（例 PR 標題裡的 `List<T>` 被解析成
+/// `<t>`）換成它的子節點：flutter_html 遇到不認得的元素會連後文一起丟掉，
+/// 拆掉標籤保留內文則與 GitHub 網頁的呈現一致。`<svg>` 內部交給 SVG extension，不深入。
+void _unwrapUnsupported(dom.Node node) {
+  for (final child in node.nodes.toList()) {
+    if (child is! dom.Element) continue;
+    final name = child.localName;
+    if (name == 'svg' || _keepUnsupported.contains(name)) continue;
+    _unwrapUnsupported(child);
+    if (appHtmlSupportedTags.contains(name)) continue;
+    for (final grandChild in child.nodes.toList()) {
+      node.insertBefore(grandChild, child);
+    }
+    child.remove();
   }
 }
 

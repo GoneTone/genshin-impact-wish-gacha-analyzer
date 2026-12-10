@@ -10,6 +10,8 @@ import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/release_notes_content.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/legacy_material_bridge.dart';
 
+import '../../helpers/release_body_fixtures.dart';
+
 /// 蒐集目前畫面上所有 [RichText] 的純文字並串接，用來檢查渲染結果。
 String _renderedText(WidgetTester tester) {
   final buffer = StringBuffer();
@@ -77,6 +79,29 @@ void main() {
       );
     });
 
+    test('flutter_html 不支援的標籤只拆掉標籤、保留內文', () {
+      expect(
+        releaseNotesHtml('- feat: List<T> support by x'),
+        contains('<li>feat: List support by x</li>'),
+      );
+    });
+
+    test('支援的標籤與 svg 內部原樣保留', () {
+      expect(
+        releaseNotesHtml('<details><summary>S</summary>body</details>'),
+        contains('<details><summary>S</summary>body</details>'),
+      );
+      expect(releaseNotesHtml('<kbd>Ctrl</kbd>'), contains('<kbd>Ctrl</kbd>'));
+      expect(
+        releaseNotesHtml('<svg width="10"><path d="M0 0"></path></svg>'),
+        contains('<path d="M0 0"></path>'),
+      );
+    });
+
+    test('task list 不丟例外、保留項目文字', () {
+      expect(releaseNotesHtml('- [x] item'), contains('item'));
+    });
+
     test('套用 GitHub 精簡連結', () {
       expect(
         releaseNotesHtml('by @GoneTone in ${AppRepo.githubUrl}/pull/70'),
@@ -124,5 +149,22 @@ void main() {
     final row = List.generate(8, (i) => 'value$i').join('|');
     await _pumpNotes(tester, '|$header|\n|$sep|\n|$row|', width: 320);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('不支援的標籤後文不被吞掉', (tester) async {
+    await _pumpNotes(tester, '- feat: List<T> support by someone');
+    expect(_renderedText(tester), contains('List support by someone'));
+  });
+
+  testWidgets('v1.9.0 實際內容正確渲染', (tester) async {
+    await _pumpNotes(tester, releaseBodyV190);
+    expect(tester.takeException(), isNull);
+    final text = _renderedText(tester);
+    expect(text, contains('@GoneTone in #201'));
+    expect(text, contains('v1.8.0...v1.9.0'));
+    expect(text, contains('Google LLC'));
+    for (final raw in ['](', '<a', '<img', '<sub', '[!CAUTION]']) {
+      expect(text, isNot(contains(raw)), reason: raw);
+    }
   });
 }

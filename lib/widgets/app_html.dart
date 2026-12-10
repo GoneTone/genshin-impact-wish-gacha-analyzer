@@ -8,6 +8,25 @@ import 'package:flutter_html_table/flutter_html_table.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/utils/html_linkify.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
 
+/// [AppHtml] 掛上的 flutter_html extension：SVG、表格，以及表格過寬時的水平捲動。
+final List<HtmlExtension> appHtmlExtensions = [
+  // 表格寬度超過容器時改為水平捲動，避免窄視窗溢出。
+  TagWrapExtension(
+    tagsToWrap: {'table'},
+    builder: (child) =>
+        SingleChildScrollView(scrollDirection: Axis.horizontal, child: child),
+  ),
+  const SvgHtmlExtension(),
+  const TableHtmlExtension(),
+];
+
+/// [AppHtml] 能渲染的標籤：flutter_html 內建加上 [appHtmlExtensions]。
+/// 不在其中的元素會被 flutter_html 連同內文整個丟掉。
+final Set<String> appHtmlSupportedTags = {
+  for (final e in [...HtmlParser.builtIns, ...appHtmlExtensions])
+    ...e.supportedTags,
+};
+
 /// 渲染 HTML 的共用元件：自動把純文字 `http(s)` 網址轉成可點連結（含內容既有的
 /// `<a href>`），點擊以系統瀏覽器開啟。預設支援 SVG 圖片與 `<table>` 表格（過寬時可水平捲動）。
 ///
@@ -29,18 +48,7 @@ class AppHtml extends StatelessWidget {
     final theme = Theme.of(context);
     return Html(
       data: linkifyHtml(data),
-      extensions: [
-        // 表格寬度超過容器時改為水平捲動，避免窄視窗溢出。
-        TagWrapExtension(
-          tagsToWrap: {'table'},
-          builder: (child) => SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: child,
-          ),
-        ),
-        const SvgHtmlExtension(),
-        const TableHtmlExtension(),
-      ],
+      extensions: appHtmlExtensions,
       onLinkTap: (url, _, _) => unawaited(openExternalUrlString(url)),
       style: {
         'a': Style(
