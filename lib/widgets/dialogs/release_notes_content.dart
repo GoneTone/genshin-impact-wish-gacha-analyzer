@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html_parser;
 import 'package:logging/logging.dart';
 import 'package:markdown/markdown.dart' as md;
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
@@ -140,8 +140,28 @@ void _unwrapUnsupported(dom.Node node) {
   }
 }
 
-/// 本 App Windows 安裝檔的下載網址前綴。
-const String _windowsDownloadPrefix = '${AppRepo.githubUrl}/releases/download/';
+/// 本 repo release 網址前綴（小寫），供不分大小寫比對 Windows 安裝檔連結。
+final String _releasesPrefix = '${AppRepo.githubUrl}/releases/'.toLowerCase();
+
+/// 判斷 [href] 是否為本 repo release 附件的 Windows 安裝檔（含 `latest/download`），
+/// 不分大小寫。
+bool _isWindowsInstaller(String href) {
+  final lower = href.toLowerCase();
+  return lower.startsWith(_releasesPrefix) &&
+      lower.contains('/download/') &&
+      (Uri.tryParse(lower)?.path.endsWith('.exe') ?? false);
+}
+
+/// 移除 [element]；它原本所在的 `<p>` 因此變空時一併移除，免得留下空段落的間距。
+void _removeWithEmptyParagraph(dom.Element element) {
+  final parent = element.parent;
+  element.remove();
+  if (parent?.localName == 'p' &&
+      parent!.children.isEmpty &&
+      parent.text.trim().isEmpty) {
+    parent.remove();
+  }
+}
 
 /// 依平台調整 [root] 內「`<a>` 包 `<img>`」的下載徽章：使用者已在用的平台不必再
 /// 顯示自己的徽章。桌面版移除 Windows 徽章；Android 移除 Play 徽章及只跟它有關的
@@ -157,13 +177,10 @@ void _adaptDownloadBadges(
   for (final a in root.querySelectorAll('a')) {
     if (a.querySelector('img') == null) continue;
     final href = a.attributes['href'] ?? '';
-    final uri = Uri.tryParse(href);
-    final isWindows =
-        href.startsWith(_windowsDownloadPrefix) &&
-        (uri?.path.endsWith('.exe') ?? false);
-    final isPlay = uri?.host == 'play.google.com';
+    final isWindows = _isWindowsInstaller(href);
+    final isPlay = Uri.tryParse(href)?.host.toLowerCase() == 'play.google.com';
     if (isWindows && !isAndroid || isPlay && isAndroid) {
-      a.remove();
+      _removeWithEmptyParagraph(a);
       removed++;
     } else if (isWindows) {
       a.attributes['href'] = releasePageUrl;
@@ -171,10 +188,13 @@ void _adaptDownloadBadges(
     }
   }
   if (isAndroid) {
-    for (final e in root.querySelectorAll('.markdown-alert, sub')) {
-      if (!e.text.contains('Google Play')) continue;
-      e.remove();
-      removed++;
+    // 先移除提示框再重新查 `<sub>`，提示框內的 `<sub>` 才不會重複計數。
+    for (final selector in ['.markdown-alert', 'sub']) {
+      for (final e in root.querySelectorAll(selector)) {
+        if (!e.text.contains('Google Play')) continue;
+        _removeWithEmptyParagraph(e);
+        removed++;
+      }
     }
   }
   _log.fine(

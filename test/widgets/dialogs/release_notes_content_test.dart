@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logging/logging.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
@@ -206,6 +207,46 @@ void main() {
         releasePageUrl: _pageUrl,
       );
       expect(out, contains('href="$other"'));
+    });
+
+    test('Android 移除商標聲明後不留空段落', () {
+      final out = releaseNotesHtml(
+        releaseBodyV190,
+        isAndroid: true,
+        releasePageUrl: _pageUrl,
+      );
+      expect(out, isNot(contains('<p></p>')));
+    });
+
+    test('Windows 徽章比對不分大小寫，也認 latest/download', () {
+      for (final href in [
+        _exeUrl.toUpperCase(),
+        '${AppRepo.githubUrl}/releases/latest/download/Setup.exe',
+      ]) {
+        final out = releaseNotesHtml(
+          '<a href="$href"><img src="b.svg"></a>',
+          isAndroid: true,
+          releasePageUrl: _pageUrl,
+        );
+        expect(out, contains('href="$_pageUrl"'), reason: href);
+      }
+    });
+
+    test('提示框內的商標聲明只計一次移除', () {
+      final records = <LogRecord>[];
+      final previous = Logger.root.level;
+      Logger.root.level = Level.ALL;
+      final sub = Logger.root.onRecord.listen(records.add);
+      addTearDown(() {
+        sub.cancel();
+        Logger.root.level = previous;
+      });
+      releaseNotesHtml(
+        '> [!CAUTION]\n> Google Play <sub>Google Play tm</sub>',
+        isAndroid: true,
+        releasePageUrl: _pageUrl,
+      );
+      expect(records.map((r) => r.message), contains(contains('removed=1 ')));
     });
 
     test('沒有徽章的內容兩平台都不變', () {
