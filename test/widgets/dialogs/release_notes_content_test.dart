@@ -218,6 +218,25 @@ void main() {
       expect(out, isNot(contains('<p></p>')));
     });
 
+    test('移除徽章時一併移除與鄰近徽章之間的空白，剩下的徽章不會內縮', () {
+      expect(
+        releaseNotesHtml(
+          releaseBodyV190,
+          isAndroid: false,
+          releasePageUrl: _pageUrl,
+        ),
+        contains('<p><a href="$_playUrl">'),
+      );
+      expect(
+        releaseNotesHtml(
+          releaseBodyV190,
+          isAndroid: true,
+          releasePageUrl: _pageUrl,
+        ),
+        contains('height="80"></a></p>'),
+      );
+    });
+
     test('Windows 徽章比對不分大小寫，也認 latest/download', () {
       for (final href in [
         _exeUrl.toUpperCase(),

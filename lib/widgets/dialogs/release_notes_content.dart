@@ -152,9 +152,25 @@ bool _isWindowsInstaller(String href) {
       (Uri.tryParse(lower)?.path.endsWith('.exe') ?? false);
 }
 
-/// 移除 [element]；它原本所在的 `<p>` 因此變空時一併移除，免得留下空段落的間距。
+/// 移除 [element] 與緊鄰它的一段純空白（徽章之間的分隔空格），免得剩下的徽章內縮；
+/// 它原本所在的 `<p>` 因此變空時一併移除，免得留下空段落的間距。
 void _removeWithEmptyParagraph(dom.Element element) {
   final parent = element.parent;
+  final siblings = parent?.nodes;
+  if (siblings != null) {
+    final i = siblings.indexOf(element);
+
+    /// [node] 是否為純空白文字節點。
+    bool isBlank(dom.Node? node) =>
+        node is dom.Text && node.text.trim().isEmpty;
+    final next = i + 1 < siblings.length ? siblings[i + 1] : null;
+    final prev = i > 0 ? siblings[i - 1] : null;
+    if (isBlank(next)) {
+      next!.remove();
+    } else if (isBlank(prev)) {
+      prev!.remove();
+    }
+  }
   element.remove();
   if (parent?.localName == 'p' &&
       parent!.children.isEmpty &&
