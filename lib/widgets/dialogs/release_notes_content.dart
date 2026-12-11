@@ -5,10 +5,13 @@ import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html_parser;
 import 'package:logging/logging.dart';
 import 'package:markdown/markdown.dart' as md;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/app_release_checker.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/utils/github_release_linkify.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_html.dart';
@@ -19,7 +22,7 @@ final Logger _log = Logger('ui.release_notes');
 
 /// 單一 release 的內容卡片：版本標題 + 發布時間 + release body（Markdown 夾雜 HTML）。
 /// 由 `NewVersionDialog` 與 `CurrentReleaseDialog` 共用。
-class ReleaseNotesContent extends StatelessWidget {
+class ReleaseNotesContent extends ConsumerWidget {
   /// 建立 [ReleaseNotesContent]。
   const ReleaseNotesContent({super.key, required this.release});
 
@@ -27,7 +30,7 @@ class ReleaseNotesContent extends StatelessWidget {
   final AppRelease release;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final tokens = theme.gacha;
@@ -69,7 +72,11 @@ class ReleaseNotesContent extends StatelessWidget {
             if (release.body.isNotEmpty)
               SelectionArea(
                 child: AppHtml(
-                  data: releaseNotesHtml(release.body),
+                  data: releaseNotesHtml(
+                    release.body,
+                    isAndroid: ref.watch(isAndroidProvider),
+                    releasePageUrl: release.htmlUrl,
+                  ),
                   style: _releaseNotesStyle(theme),
                 ),
               ),
@@ -82,14 +89,24 @@ class ReleaseNotesContent extends StatelessWidget {
 
 /// 把 release [body] 轉成可交給 [AppHtml] 的 HTML：以 GitHub 網頁版規則（含表格、
 /// `> [!NOTE]` 提示框）轉換，內嵌的原生 HTML 原樣保留；再拆掉 flutter_html
-/// 不支援的標籤（見 [_unwrapUnsupported]），最後套 [linkifyGithubReferences]
-/// 精簡本 repo 連結。轉換失敗時退回跳脫後的純文字，避免內容空白。
-String releaseNotesHtml(String body) {
+/// 不支援的標籤（見 [_unwrapUnsupported]），依平台調整下載徽章（見
+/// [_adaptDownloadBadges]），最後套 [linkifyGithubReferences] 精簡本 repo 連結。
+/// 轉換失敗時退回跳脫後的純文字，避免內容空白。
+String releaseNotesHtml(
+  String body, {
+  required bool isAndroid,
+  required String releasePageUrl,
+}) {
   try {
     final fragment = html_parser.parseFragment(
       md.markdownToHtml(body, extensionSet: md.ExtensionSet.gitHubWeb),
     );
     _unwrapUnsupported(fragment);
+    _adaptDownloadBadges(
+      fragment,
+      isAndroid: isAndroid,
+      releasePageUrl: releasePageUrl,
+    );
     linkifyGithubReferences(fragment);
     return fragment.outerHtml;
   } catch (e, st) {
@@ -121,6 +138,49 @@ void _unwrapUnsupported(dom.Node node) {
     }
     child.remove();
   }
+}
+
+/// 本 App Windows 安裝檔的下載網址前綴。
+const String _windowsDownloadPrefix = '${AppRepo.githubUrl}/releases/download/';
+
+/// 依平台調整 [root] 內「`<a>` 包 `<img>`」的下載徽章：使用者已在用的平台不必再
+/// 顯示自己的徽章。桌面版移除 Windows 徽章；Android 移除 Play 徽章及只跟它有關的
+/// 審核提示框、`<sub>` 商標聲明，並把 Windows 徽章改連 [releasePageUrl]，
+/// 免得在手機上直接下載 `.exe`。正文的純文字連結不動。
+void _adaptDownloadBadges(
+  dom.DocumentFragment root, {
+  required bool isAndroid,
+  required String releasePageUrl,
+}) {
+  var removed = 0;
+  var retargeted = 0;
+  for (final a in root.querySelectorAll('a')) {
+    if (a.querySelector('img') == null) continue;
+    final href = a.attributes['href'] ?? '';
+    final uri = Uri.tryParse(href);
+    final isWindows =
+        href.startsWith(_windowsDownloadPrefix) &&
+        (uri?.path.endsWith('.exe') ?? false);
+    final isPlay = uri?.host == 'play.google.com';
+    if (isWindows && !isAndroid || isPlay && isAndroid) {
+      a.remove();
+      removed++;
+    } else if (isWindows) {
+      a.attributes['href'] = releasePageUrl;
+      retargeted++;
+    }
+  }
+  if (isAndroid) {
+    for (final e in root.querySelectorAll('.markdown-alert, sub')) {
+      if (!e.text.contains('Google Play')) continue;
+      e.remove();
+      removed++;
+    }
+  }
+  _log.fine(
+    'Adapted download badges: platform=${isAndroid ? 'android' : 'desktop'} '
+    'removed=$removed retargeted=$retargeted',
+  );
 }
 
 /// 依 [theme] 建立 release notes 的標籤樣式，讓標題、引言／提示框、程式碼、

@@ -6,6 +6,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/app_release_checker.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/localization_metadata.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/release_notes_content.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/legacy_material_bridge.dart';
@@ -43,14 +44,33 @@ double? _fontSizeOf(WidgetTester tester, String text) {
   return found;
 }
 
-/// 以 [body] 渲染 [ReleaseNotesContent]，外層寬度限制為 [width]。
+/// 測試用的 release 頁網址。
+const String _pageUrl = 'https://github.com/o/r/releases/tag/v1.0.0';
+
+/// v1.9.0 下載段落的 Windows 安裝檔網址。
+const String _exeUrl =
+    '${AppRepo.githubUrl}/releases/download/v1.9.0/'
+    'Genshin_Impact_Wish_Gacha_Analyzer-Setup-1.9.0.exe';
+
+/// Google Play 商店頁網址。
+const String _playUrl =
+    'https://play.google.com/store/apps/details?id=tw.reh.genshin.gacha';
+
+/// 以桌面版規則轉換 [body]，供不在意平台的既有測試使用。
+String _html(String body) =>
+    releaseNotesHtml(body, isAndroid: false, releasePageUrl: _pageUrl);
+
+/// 以 [body] 渲染 [ReleaseNotesContent]，外層寬度限制為 [width]；
+/// [isAndroid] 決定以哪個平台的規則顯示。
 Future<void> _pumpNotes(
   WidgetTester tester,
   String body, {
   double width = 600,
+  bool isAndroid = false,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
+      overrides: [isAndroidProvider.overrideWithValue(isAndroid)],
       child: MaterialApp(
         builder: (context, child) => LegacyMaterialBridge(child: child!),
         theme: buildDarkTheme(),
@@ -68,7 +88,7 @@ Future<void> _pumpNotes(
                     version: '1.0.0',
                     name: 'v1.0.0',
                     body: body,
-                    htmlUrl: 'https://github.com/o/r/releases/tag/v1.0.0',
+                    htmlUrl: _pageUrl,
                     publishedAt: DateTime.utc(2026, 5, 27),
                   ),
                 ),
@@ -85,7 +105,7 @@ Future<void> _pumpNotes(
 void main() {
   group('releaseNotesHtml', () {
     test('保留原生 HTML：連結包圖片、sub', () {
-      final out = releaseNotesHtml(
+      final out = _html(
         '<a href="https://x.test/dl"><img src="https://x.test/b.svg" '
         'alt="DL" height="80"></a>\n\n<sub>tm</sub>',
       );
@@ -94,42 +114,126 @@ void main() {
     });
 
     test('GFM 表格與提示框', () {
-      expect(releaseNotesHtml('|a|b|\n|-|-|\n|1|2|'), contains('<table>'));
-      expect(
-        releaseNotesHtml('> [!CAUTION]\n> careful'),
-        contains('markdown-alert'),
-      );
+      expect(_html('|a|b|\n|-|-|\n|1|2|'), contains('<table>'));
+      expect(_html('> [!CAUTION]\n> careful'), contains('markdown-alert'));
     });
 
     test('flutter_html 不支援的標籤只拆掉標籤、保留內文', () {
       expect(
-        releaseNotesHtml('- feat: List<T> support by x'),
+        _html('- feat: List<T> support by x'),
         contains('<li>feat: List support by x</li>'),
       );
     });
 
     test('支援的標籤與 svg 內部原樣保留', () {
       expect(
-        releaseNotesHtml('<details><summary>S</summary>body</details>'),
+        _html('<details><summary>S</summary>body</details>'),
         contains('<details><summary>S</summary>body</details>'),
       );
-      expect(releaseNotesHtml('<kbd>Ctrl</kbd>'), contains('<kbd>Ctrl</kbd>'));
+      expect(_html('<kbd>Ctrl</kbd>'), contains('<kbd>Ctrl</kbd>'));
       expect(
-        releaseNotesHtml('<svg width="10"><path d="M0 0"></path></svg>'),
+        _html('<svg width="10"><path d="M0 0"></path></svg>'),
         contains('<path d="M0 0"></path>'),
       );
     });
 
     test('task list 不丟例外、保留項目文字', () {
-      expect(releaseNotesHtml('- [x] item'), contains('item'));
+      expect(_html('- [x] item'), contains('item'));
     });
 
     test('套用 GitHub 精簡連結', () {
       expect(
-        releaseNotesHtml('by @GoneTone in ${AppRepo.githubUrl}/pull/70'),
+        _html('by @GoneTone in ${AppRepo.githubUrl}/pull/70'),
         contains('>#70</a>'),
       );
     });
+  });
+
+  group('依平台調整下載徽章', () {
+    test('Windows 只移除 Windows 徽章', () {
+      final out = releaseNotesHtml(
+        releaseBodyV190,
+        isAndroid: false,
+        releasePageUrl: _pageUrl,
+      );
+      expect(out, isNot(contains('.exe')));
+      expect(out, contains('href="$_playUrl"'));
+      expect(out, contains('markdown-alert'));
+      expect(out, contains('Google LLC'));
+    });
+
+    test('Android 移除 Play 徽章、提示框、商標聲明，Windows 徽章改連 release 頁', () {
+      final out = releaseNotesHtml(
+        releaseBodyV190,
+        isAndroid: true,
+        releasePageUrl: _pageUrl,
+      );
+      expect(out, isNot(contains('play.google.com')));
+      expect(out, isNot(contains('markdown-alert')));
+      expect(out, isNot(contains('Google LLC')));
+      expect(out, isNot(contains('.exe')));
+      expect(out, contains('<a href="$_pageUrl"><img'));
+    });
+
+    test('正文純文字 Play 連結保留', () {
+      for (final android in [false, true]) {
+        expect(
+          releaseNotesHtml(
+            'Get it (<$_playUrl>).',
+            isAndroid: android,
+            releasePageUrl: _pageUrl,
+          ),
+          contains('href="$_playUrl"'),
+          reason: 'isAndroid=$android',
+        );
+      }
+    });
+
+    test('Android 只移除提到 Google Play 的提示框', () {
+      final out = releaseNotesHtml(
+        '> [!CAUTION]\n> careful',
+        isAndroid: true,
+        releasePageUrl: _pageUrl,
+      );
+      expect(out, contains('careful'));
+    });
+
+    test('其他 repo 的 exe 徽章不動', () {
+      const other = 'https://github.com/x/y/releases/download/v1/a.exe';
+      final out = releaseNotesHtml(
+        '<a href="$other"><img src="b.svg"></a>',
+        isAndroid: false,
+        releasePageUrl: _pageUrl,
+      );
+      expect(out, contains('href="$other"'));
+    });
+
+    test('沒有徽章的內容兩平台都不變', () {
+      const body = '## Hi\n\n- fix by @GoneTone';
+      expect(
+        releaseNotesHtml(body, isAndroid: true, releasePageUrl: _pageUrl),
+        releaseNotesHtml(body, isAndroid: false, releasePageUrl: _pageUrl),
+      );
+    });
+  });
+
+  testWidgets('Android 點 Windows 徽章開啟 release 頁', (tester) async {
+    final launcher = installFakeUrlLauncher();
+    await _pumpNotes(
+      tester,
+      '<a href="$_exeUrl"><img src="https://example.invalid/w.svg" '
+      'alt="Download for Windows" height="80"></a>',
+      isAndroid: true,
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(seconds: 1)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Download for Windows'));
+    await tester.pumpAndSettle();
+
+    expect(launcher.launched, [_pageUrl]);
   });
 
   testWidgets('連結前後空白正確', (tester) async {
