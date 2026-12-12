@@ -70,7 +70,7 @@ const List<GameVersion> kGameVersions = [
         'https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer',
     playPackage: 'tw.reh.wuwa.gacha',
     windowsAppId: '{27F3CD23-7E15-4570-8EBB-79D2801C9C85}',
-    windowsExeName: 'genshin_impact_wish_gacha_analyzer.exe',
+    windowsExeName: 'wuthering_waves_convene_gacha_analyzer.exe',
     iconAsset: 'assets/game_versions/wuwa.png',
   ),
   GameVersion(

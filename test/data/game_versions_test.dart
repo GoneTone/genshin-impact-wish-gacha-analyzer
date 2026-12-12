@@ -42,6 +42,18 @@ void main() {
     expect(genshin.windowsExeName, 'genshin_impact_wish_gacha_analyzer.exe');
   });
 
+  test('each version carries its own app identifiers', () {
+    final byId = {for (final v in kGameVersions) v.id: v};
+    final wuwa = byId[GameVersionId.wuwa]!;
+    expect(wuwa.windowsAppId, '{27F3CD23-7E15-4570-8EBB-79D2801C9C85}');
+    expect(wuwa.windowsExeName, 'wuthering_waves_convene_gacha_analyzer.exe');
+    expect(wuwa.playPackage, 'tw.reh.wuwa.gacha');
+    final genshin = byId[GameVersionId.genshin]!;
+    expect(genshin.windowsAppId, '{50C50DF7-CB14-4D51-9618-0E5116DDA065}');
+    expect(genshin.windowsExeName, 'genshin_impact_wish_gacha_analyzer.exe');
+    expect(genshin.playPackage, 'tw.reh.genshin.gacha');
+  });
+
   test('every version icon is bundled', () async {
     for (final v in kGameVersions) {
       final data = await rootBundle.load(v.iconAsset);
