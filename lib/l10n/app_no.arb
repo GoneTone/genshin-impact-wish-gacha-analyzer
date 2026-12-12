@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Versjoner for andre spill",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "Flere spill kan bli støttet i fremtiden...",
+  "gameNameWuwa": "Wuthering Waves Convene-analyse",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Alle spillversjoner",
+  "gameVersionsSubtitle": "Gacha-analyseverktøy for ulike spill fra samme utvikler. Hver app har sine egne data.",
+  "gameVersionsCurrent": "Brukes nå",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "I bruk",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Andre versjoner",
+  "gameVersionsDeviceNote": "Installasjonsstatus gjelder denne enheten",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Installert",
+  "gameVersionsNotInstalled": "Ikke installert",
+  "gameVersionsOpen": "Åpne",
+  "gameVersionsOpenFailed": "Kunne ikke åpnes. Appen kan ha blitt avinstallert.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Se versjonene våre for andre spill – last dem ned eller åpne dem direkte.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "Flere spill kan bli støttet i fremtiden...",
   "contributorsTitle": "Bidragsytere",
   "contributorsSubtitle": "En spesiell takk til alle som har bidratt til utviklingen av denne programvaren!",
   "contributorsProjectLeader": "Prosjektansvarlig",
