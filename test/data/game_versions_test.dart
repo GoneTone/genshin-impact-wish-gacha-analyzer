@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -52,6 +54,27 @@ void main() {
     expect(genshin.windowsAppId, '{50C50DF7-CB14-4D51-9618-0E5116DDA065}');
     expect(genshin.windowsExeName, 'genshin_impact_wish_gacha_analyzer.exe');
     expect(genshin.playPackage, 'tw.reh.genshin.gacha');
+  });
+
+  test('Android whitelist and package queries match the version list', () {
+    final kotlin = File(
+      'android/app/src/main/kotlin/tw/reh/genshin/gacha/SisterAppsChannel.kt',
+    ).readAsStringSync();
+    final allowed = RegExp(
+      r'ALLOWED = setOf\(([^)]*)\)',
+    ).firstMatch(kotlin)!.group(1)!;
+    expect(
+      RegExp(r'"([^"]+)"').allMatches(allowed).map((m) => m.group(1)).toSet(),
+      kGameVersions.map((v) => v.playPackage).toSet(),
+    );
+
+    final manifest = File(
+      'android/app/src/main/AndroidManifest.xml',
+    ).readAsStringSync();
+    final queried = RegExp(
+      r'<package android:name="([^"]+)"',
+    ).allMatches(manifest).map((m) => m.group(1)).toSet();
+    expect(queried, containsAll(otherGameVersions.map((v) => v.playPackage)));
   });
 
   test('every version icon is bundled', () async {

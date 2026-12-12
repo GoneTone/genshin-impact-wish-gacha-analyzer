@@ -129,6 +129,7 @@ class _GameVersionCard extends ConsumerWidget {
     final Widget? chip = isCurrent
         ? _StatusChip(
             icon: Icons.circle,
+            iconSize: 8,
             label: l.gameVersionsInUse,
             color: tokens.accentPrimary,
             trailing: 'v${ref.watch(appVersionProvider)}',
@@ -248,11 +249,15 @@ class _StatusChip extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.color,
+    this.iconSize = 14,
     this.trailing,
   });
 
   /// 前置符號。
   final IconData icon;
+
+  /// 前置符號大小（圓點要比勾勾、橫線小才看起來一致）。
+  final double iconSize;
 
   /// 狀態文字。
   final String label;
@@ -274,7 +279,7 @@ class _StatusChip extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: icon == Icons.circle ? 8 : 14, color: color),
+            Icon(icon, size: iconSize, color: color),
             const SizedBox(width: AppSpacing.xs),
             Text(label, style: style?.copyWith(color: color)),
           ],

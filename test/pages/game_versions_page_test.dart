@@ -57,11 +57,12 @@ void main() {
 
   setUp(() => apps = _FakeApps());
 
-  /// 以 [size]、[textScale] 掛上英文語系的 [GameVersionsPage]。
+  /// 以 [size]、[textScale] 掛上英文語系的 [GameVersionsPage]；給 [showPage] 時由它切換頁面是否顯示。
   Future<void> pump(
     WidgetTester tester, {
     Size size = const Size(1280, 800),
     double textScale = 1,
+    ValueNotifier<bool>? showPage,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -83,7 +84,15 @@ void main() {
             ).copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
-          home: const Scaffold(body: GameVersionsPage()),
+          home: Scaffold(
+            body: showPage == null
+                ? const GameVersionsPage()
+                : ValueListenableBuilder<bool>(
+                    valueListenable: showPage,
+                    builder: (_, show, _) =>
+                        show ? const GameVersionsPage() : const SizedBox(),
+                  ),
+          ),
         ),
       ),
     );
@@ -184,6 +193,35 @@ void main() {
     apps.pendingOpen!.complete(false);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('leaving the page while detection is pending drops the result', (
+    tester,
+  ) async {
+    final pending = Completer<bool>();
+    apps.nextInstalled = () => pending.future;
+    final showPage = ValueNotifier(true);
+    addTearDown(showPage.dispose);
+    await pump(tester, showPage: showPage);
+    showPage.value = false;
+    await tester.pump();
+    pending.complete(true);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    apps.nextInstalled = () async => false;
+    showPage.value = true;
+    await tester.pumpAndSettle();
+    expect(apps.checks, 2);
+    expect(find.text('Not installed'), findsOneWidget);
+  });
+
+  testWidgets('status chip dot is smaller than the state icons', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(tester.widget<Icon>(find.byIcon(Icons.circle)).size, 8);
+    expect(tester.widget<Icon>(find.byIcon(Icons.check)).size, 14);
   });
 
   testWidgets('resume re-detects without flashing not installed', (

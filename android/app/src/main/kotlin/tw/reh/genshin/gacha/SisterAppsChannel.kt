@@ -18,7 +18,7 @@ class SisterAppsChannel(private val activity: Activity, messenger: BinaryMesseng
     companion object {
         const val CHANNEL = "tw.reh.genshin.gacha/sister_apps"
         private const val TAG = "app.gameVersions"
-        /** 與 Dart 端 `kGameVersions` 的套件名稱一致。 */
+        /** 與 Dart 端 `kGameVersions` 的套件名稱一致（test/data/game_versions_test.dart 會核對）。 */
         private val ALLOWED = setOf("tw.reh.wuwa.gacha", "tw.reh.genshin.gacha")
     }
 
