@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Εκδόσεις για άλλα παιχνίδια",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "Ίσως υποστηριχθούν περισσότερα παιχνίδια στο μέλλον...",
+  "gameNameWuwa": "Αναλυτής Convene για Wuthering Waves",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Όλες οι εκδόσεις παιχνιδιών",
+  "gameVersionsSubtitle": "Εργαλεία ανάλυσης gacha για διάφορα παιχνίδια από τον ίδιο προγραμματιστή. Κάθε εφαρμογή κρατά τα δικά της δεδομένα.",
+  "gameVersionsCurrent": "Σε χρήση τώρα",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "Σε χρήση",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Άλλες εκδόσεις",
+  "gameVersionsDeviceNote": "Η κατάσταση εγκατάστασης αφορά αυτή τη συσκευή",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Εγκατεστημένη",
+  "gameVersionsNotInstalled": "Μη εγκατεστημένη",
+  "gameVersionsOpen": "Άνοιγμα",
+  "gameVersionsOpenFailed": "Δεν ήταν δυνατό το άνοιγμα. Ίσως έχει απεγκατασταθεί.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Δείτε τις εκδόσεις μας για άλλα παιχνίδια: κατεβάστε τες ή ανοίξτε τες απευθείας.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "Ίσως υποστηριχθούν περισσότερα παιχνίδια στο μέλλον...",
   "contributorsTitle": "Συντελεστές",
   "contributorsSubtitle": "Ευχαριστούμε θερμά όλους όσοι συνέβαλαν στην ανάπτυξη αυτού του λογισμικού!",
   "contributorsProjectLeader": "Υπεύθυνος έργου",
