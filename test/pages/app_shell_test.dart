@@ -29,6 +29,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/state/review_prompt.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/settings.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/windows_update.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/last_updated_label.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/team_links_bar.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/uid_indicator.dart';
@@ -1613,6 +1614,33 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('page:/games'), findsOneWidget);
       expect(find.byType(Drawer), findsNothing);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+    testWidgets('phone: drawer header is framed only on /games', (
+      tester,
+    ) async {
+      await pump(tester, const Size(360, 800));
+      final accent = Theme.of(
+        tester.element(find.byType(AppShell)),
+      ).gacha.accentPrimary;
+      final framed = find.descendant(
+        of: find.byKey(drawerEntry),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Container &&
+              w.decoration is BoxDecoration &&
+              ((w.decoration! as BoxDecoration).border as Border?)?.top.color ==
+                  accent,
+        ),
+      );
+      await tester.tap(drawerButton(tester));
+      await tester.pumpAndSettle();
+      expect(framed, findsNothing);
+      await tester.tap(find.byKey(drawerEntry));
+      await tester.pumpAndSettle();
+      await tester.tap(drawerButton(tester));
+      await tester.pumpAndSettle();
+      expect(framed, findsOneWidget);
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
     for (final (name, size, locale, alias) in [

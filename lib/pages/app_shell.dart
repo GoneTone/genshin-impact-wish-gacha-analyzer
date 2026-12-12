@@ -212,6 +212,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                   header: _DrawerHeader(
                     version: version,
                     l: l,
+                    selected: location == '/games',
                     onTap: () {
                       Scaffold.of(drawerContext).closeDrawer();
                       context.go('/games');
@@ -728,6 +729,7 @@ class _DrawerHeader extends StatelessWidget {
   const _DrawerHeader({
     required this.version,
     required this.l,
+    required this.selected,
     required this.onTap,
   });
 
@@ -737,12 +739,16 @@ class _DrawerHeader extends StatelessWidget {
   /// 當前 i18n 字串實例。
   final AppLocalizations l;
 
+  /// 目前是否在所有遊戲版本頁（顯示金框）。
+  final bool selected;
+
   /// 點擊整塊時的回呼（前往所有遊戲版本頁）。
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).gacha;
+    final radius = BorderRadius.circular(AppRadius.md);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -751,36 +757,55 @@ class _DrawerHeader extends StatelessWidget {
           label: '${l.appName} v$version\n${l.gameVersionsTitle}',
           excludeSemantics: true,
           onTap: onTap,
-          child: InkWell(
-            key: const ValueKey('shell.drawerGameVersionsEntry'),
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.m),
-              child: Row(
-                children: [
-                  const _AppIcon(),
-                  const SizedBox(width: AppSpacing.m),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l.appName,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        Text(
-                          'v$version',
-                          style: TextStyle(
-                            color: tokens.textMuted,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.s,
+              vertical: AppSpacing.xs,
+            ),
+            child: InkWell(
+              key: const ValueKey('shell.drawerGameVersionsEntry'),
+              borderRadius: radius,
+              onTap: onTap,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.xs,
+                  vertical: AppSpacing.s,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: radius,
+                  color: selected
+                      ? tokens.accentPrimary.withValues(alpha: 0.12)
+                      : null,
+                  border: Border.all(
+                    color: selected ? tokens.accentPrimary : Colors.transparent,
                   ),
-                  const SizedBox(width: AppSpacing.s),
-                  Icon(Icons.swap_horiz, color: tokens.textSecondary),
-                ],
+                ),
+                child: Row(
+                  children: [
+                    const _AppIcon(),
+                    const SizedBox(width: AppSpacing.m),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l.appName,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          Text(
+                            'v$version',
+                            style: TextStyle(
+                              color: tokens.textMuted,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.s),
+                    Icon(Icons.swap_horiz, color: tokens.textSecondary),
+                  ],
+                ),
               ),
             ),
           ),
