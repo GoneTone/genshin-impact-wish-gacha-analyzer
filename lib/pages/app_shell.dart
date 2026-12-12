@@ -672,7 +672,7 @@ class _TitleEntry extends StatelessWidget {
     final radius = BorderRadius.circular(AppRadius.md);
     return Semantics(
       button: true,
-      label: l.gameVersionsTitle,
+      label: '${l.appName} v$version\n${l.gameVersionsTitle}',
       excludeSemantics: true,
       onTap: onTap,
       child: Tooltip(
@@ -748,7 +748,7 @@ class _DrawerHeader extends StatelessWidget {
       children: [
         Semantics(
           button: true,
-          label: '${l.appName} v$version, ${l.gameVersionsTitle}',
+          label: '${l.appName} v$version\n${l.gameVersionsTitle}',
           excludeSemantics: true,
           onTap: onTap,
           child: InkWell(

@@ -1584,7 +1584,7 @@ void main() {
       expect(
         tester.getSemantics(find.byKey(entry)),
         isSemantics(
-          label: l.gameVersionsTitle,
+          label: '${l.appName} v1.8.1\n${l.gameVersionsTitle}',
           isButton: true,
           hasTapAction: true,
         ),
@@ -1598,6 +1598,17 @@ void main() {
       await pump(tester, const Size(360, 800));
       await tester.tap(drawerButton(tester));
       await tester.pumpAndSettle();
+      final handle = tester.ensureSemantics();
+      final l = AppLocalizations.of(tester.element(find.byType(AppShell)))!;
+      expect(
+        tester.getSemantics(find.byKey(drawerEntry)),
+        isSemantics(
+          label: '${l.appName} v1.8.1\n${l.gameVersionsTitle}',
+          isButton: true,
+          hasTapAction: true,
+        ),
+      );
+      handle.dispose();
       await tester.tap(find.byKey(drawerEntry));
       await tester.pumpAndSettle();
       expect(find.text('page:/games'), findsOneWidget);

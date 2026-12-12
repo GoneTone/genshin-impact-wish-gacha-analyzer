@@ -230,11 +230,13 @@ class _GameVersionCard extends ConsumerWidget {
 
   /// 開啟 [version]；失敗時提示並重新偵測安裝狀態。
   Future<void> _open(BuildContext context, WidgetRef ref) async {
-    final message = AppLocalizations.of(context)!.gameVersionsOpenFailed;
-    final messenger = ScaffoldMessenger.of(context);
     final ok = await ref.read(sisterAppsProvider).open(version);
-    if (ok) return;
-    messenger.showSnackBar(SnackBar(content: Text(message)));
+    if (ok || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context)!.gameVersionsOpenFailed),
+      ),
+    );
     ref.invalidate(gameInstalledProvider(version));
   }
 }

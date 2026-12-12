@@ -26,6 +26,9 @@ class _FakeApps extends SisterApps {
   /// [open] 的回傳值。
   bool openResult = true;
 
+  /// 設定時 [open] 改等這個 Completer（模擬啟動還沒回來）。
+  Completer<bool>? pendingOpen;
+
   /// 偵測次數。
   int checks = 0;
 
@@ -41,7 +44,7 @@ class _FakeApps extends SisterApps {
   @override
   Future<bool> open(GameVersion v) async {
     opened.add(v);
-    return openResult;
+    return pendingOpen?.future ?? openResult;
   }
 }
 
@@ -168,6 +171,19 @@ void main() {
     );
     expect(apps.checks, before + 1);
     expect(find.text('Not installed'), findsOneWidget);
+  });
+
+  testWidgets('leaving the page while open is pending does not throw', (
+    tester,
+  ) async {
+    await pump(tester);
+    apps.pendingOpen = Completer<bool>();
+    await tester.tap(find.byKey(_openKey));
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox());
+    apps.pendingOpen!.complete(false);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('resume re-detects without flashing not installed', (
