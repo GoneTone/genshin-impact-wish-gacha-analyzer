@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Verze pro jiné hry",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "V budoucnu mohou přibýt další hry...",
+  "gameNameWuwa": "Analyzátor přivolání Wuthering Waves",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Všechny verze her",
+  "gameVersionsSubtitle": "Nástroje pro analýzu gacha pro různé hry od stejného vývojáře. Každá aplikace má vlastní data.",
+  "gameVersionsCurrent": "Právě používaná",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "Používá se",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Další verze",
+  "gameVersionsDeviceNote": "Stav instalace na tomto zařízení",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Nainstalováno",
+  "gameVersionsNotInstalled": "Nenainstalováno",
+  "gameVersionsOpen": "Otevřít",
+  "gameVersionsOpenFailed": "Nepodařilo se otevřít. Aplikace mohla být odinstalována.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Prohlédněte si naše verze pro další hry: stáhněte je nebo je rovnou otevřete.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "V budoucnu mohou přibýt další hry...",
   "contributorsTitle": "Přispěvatelé",
   "contributorsSubtitle": "Zvláštní poděkování následujícím partnerům, kteří přispěli k vývoji tohoto softwaru!",
   "contributorsProjectLeader": "Moderátor projektu",
