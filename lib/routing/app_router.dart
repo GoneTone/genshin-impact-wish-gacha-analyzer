@@ -5,6 +5,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/pages/app_shell.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/pages/banner_page.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/pages/overview_page.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/pages/contributors_page.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/pages/game_versions_page.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/pages/settings_page.dart';
 
 /// 建立並回傳 app 的 [GoRouter]，定義所有頁面路由。
@@ -23,6 +24,10 @@ GoRouter buildAppRouter() => GoRouter(
         GoRoute(
           path: '/contributors',
           pageBuilder: (_, _) => _fade(const ContributorsPage()),
+        ),
+        GoRoute(
+          path: '/games',
+          pageBuilder: (_, _) => _fade(const GameVersionsPage()),
         ),
         GoRoute(
           path: '/settings',
