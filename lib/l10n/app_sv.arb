@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Versioner för andra spel",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "Fler spel kan komma att stödjas i framtiden...",
+  "gameNameWuwa": "Wuthering Waves Convene Gacha Analyzer",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Alla spelversioner",
+  "gameVersionsSubtitle": "Gacha-analysverktyg för olika spel från samma utvecklare. Varje app har sina egna data.",
+  "gameVersionsCurrent": "Används nu",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "Används",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Andra versioner",
+  "gameVersionsDeviceNote": "Installationsstatus gäller den här enheten",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Installerad",
+  "gameVersionsNotInstalled": "Inte installerad",
+  "gameVersionsOpen": "Öppna",
+  "gameVersionsOpenFailed": "Kunde inte öppnas. Appen kan ha avinstallerats.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Se våra versioner för andra spel – ladda ned dem eller öppna dem direkt.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "Fler spel kan komma att stödjas i framtiden...",
   "contributorsTitle": "Bidragsgivare",
   "contributorsSubtitle": "Ett särskilt tack till följande personer som har bidragit till utvecklingen av programmet!",
   "contributorsProjectLeader": "Projektansvarig",
