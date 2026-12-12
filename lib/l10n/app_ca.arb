@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Versions per a altres jocs",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "En el futur potser s'admetran més jocs...",
+  "gameNameWuwa": "Analitzador de convocacions de Wuthering Waves",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Analitzador de Wish Gacha de Genshin Impact",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Totes les versions de jocs",
+  "gameVersionsSubtitle": "Eines d'anàlisi de gacha per a diversos jocs, del mateix desenvolupador. Cada app desa les seves pròpies dades.",
+  "gameVersionsCurrent": "En ús actualment",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "En ús",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Altres versions",
+  "gameVersionsDeviceNote": "Estat d'instal·lació en aquest dispositiu",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Instal·lada",
+  "gameVersionsNotInstalled": "No instal·lada",
+  "gameVersionsOpen": "Obre",
+  "gameVersionsOpenFailed": "No s'ha pogut obrir. Potser s'ha desinstal·lat.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Consulta les nostres versions per a altres jocs: baixa-les o obre-les directament.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "En el futur potser s'admetran més jocs...",
   "contributorsTitle": "Col·laboradors",
   "contributorsSubtitle": "Moltes gràcies a tots els col·laboradors que han contribuït al desenvolupament d'aquest programari!",
   "contributorsProjectLeader": "Moderador del projecte",
