@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "他のゲーム向けバージョン",
-  "settingsOtherGamesWutheringWaves": "鳴潮",
-  "settingsOtherGamesFuture": "今後、対応ゲームが増える可能性があります...",
+  "gameNameWuwa": "鳴潮集音分析ツール",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "原神祈願分析ツール",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "すべてのゲームバージョン",
+  "gameVersionsSubtitle": "同じ開発者が制作した各ゲームのガチャ分析ツールです。データはそれぞれ独立しています。",
+  "gameVersionsCurrent": "使用中のアプリ",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "使用中",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "その他のバージョン",
+  "gameVersionsDeviceNote": "インストール状況はこのデバイスでの状態です",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "インストール済み",
+  "gameVersionsNotInstalled": "未インストール",
+  "gameVersionsOpen": "開く",
+  "gameVersionsOpenFailed": "開けませんでした。アンインストールされた可能性があります。",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "他のゲーム向けバージョンを確認し、ダウンロードまたは直接開けます。",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "今後、対応ゲームが増える可能性があります...",
   "contributorsTitle": "貢献者一覧",
   "contributorsSubtitle": "このソフトウェアに貢献してくださった皆様に感謝します！",
   "contributorsProjectLeader": "プロジェクトマネージャー",
