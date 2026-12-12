@@ -8,7 +8,8 @@
 
 int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
                       _In_ wchar_t *command_line, _In_ int show_command) {
-  if (HandOffToRunningInstance()) {
+  std::string single_instance_fallback;
+  if (HandOffToRunningInstance(&single_instance_fallback)) {
     return EXIT_SUCCESS;
   }
 
@@ -26,6 +27,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
 
   std::vector<std::string> command_line_arguments =
       GetCommandLineArguments();
+  if (!single_instance_fallback.empty()) {
+    command_line_arguments.push_back("--single-instance-fallback=" +
+                                     single_instance_fallback);
+  }
 
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 

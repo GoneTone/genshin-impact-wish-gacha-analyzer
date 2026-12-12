@@ -19,7 +19,8 @@ constexpr const wchar_t kMutexNamePrefix[] =
 constexpr DWORD kMaxPathChars = 32768;
 
 constexpr ULONGLONG kHiddenWaitMs = 10000;
-constexpr DWORD kHiddenPollMs = 100;
+constexpr ULONGLONG kNoWindowGraceMs = 1500;
+constexpr DWORD kPollMs = 100;
 
 // 轉成長路徑並轉小寫，讓大小寫不同或 8.3 短路徑啟動的同一個 exe 得到同一把鍵。
 std::wstring NormalizePath(const std::wstring& path) {
@@ -34,11 +35,12 @@ std::wstring NormalizePath(const std::wstring& path) {
   return result;
 }
 
-std::wstring CurrentExeKey() {
+// 自己與對方都用同一支 API 取路徑，subst 磁碟、junction 等啟動方式才會得到一致的鍵。
+std::wstring ImageKey(HANDLE process) {
   std::vector<wchar_t> buffer(kMaxPathChars);
-  DWORD length =
-      ::GetModuleFileNameW(nullptr, buffer.data(), kMaxPathChars);
-  if (length == 0 || length >= kMaxPathChars) {
+  DWORD length = kMaxPathChars;
+  if (!::QueryFullProcessImageNameW(process, 0, buffer.data(), &length) ||
+      length == 0) {
     return L"";
   }
   return NormalizePath(std::wstring(buffer.data(), length));
@@ -50,14 +52,9 @@ std::wstring ProcessExeKey(DWORD pid) {
   if (process == nullptr) {
     return L"";
   }
-  std::vector<wchar_t> buffer(kMaxPathChars);
-  DWORD length = kMaxPathChars;
-  BOOL ok = ::QueryFullProcessImageNameW(process, 0, buffer.data(), &length);
+  std::wstring key = ImageKey(process);
   ::CloseHandle(process);
-  if (!ok || length == 0) {
-    return L"";
-  }
-  return NormalizePath(std::wstring(buffer.data(), length));
+  return key;
 }
 
 // FNV-1a 64 位元；mutex 名稱有長度上限，不能直接放完整路徑。
@@ -78,7 +75,7 @@ struct FindContext {
   HWND found;
 };
 
-BOOL CALLBACK FindRunnerWindow(HWND hwnd, LPARAM lparam) {
+BOOL CALLBACK FindRunnerWindowProc(HWND hwnd, LPARAM lparam) {
   auto* context = reinterpret_cast<FindContext*>(lparam);
   wchar_t class_name[64];
   if (::GetClassNameW(hwnd, class_name, 64) == 0 ||
@@ -102,10 +99,34 @@ BOOL CALLBACK FindRunnerWindow(HWND hwnd, LPARAM lparam) {
   return FALSE;
 }
 
+HWND FindRunnerWindow(const std::wstring& exe_key) {
+  FindContext context{&exe_key, ::GetCurrentProcessId(), nullptr};
+  ::EnumWindows(FindRunnerWindowProc, reinterpret_cast<LPARAM>(&context));
+  return context.found;
+}
+
 }  // namespace
 
-bool HandOffToRunningInstance() {
-  const std::wstring exe_key = CurrentExeKey();
+UINT SingleInstanceActivateMessage() {
+  static const UINT message =
+      ::RegisterWindowMessageW(L"FlutterRunnerSingleInstanceActivate");
+  return message;
+}
+
+void AllowSingleInstanceActivation(HWND hwnd) {
+  ::ChangeWindowMessageFilterEx(hwnd, SingleInstanceActivateMessage(),
+                                MSGFLT_ALLOW, nullptr);
+}
+
+void ActivateRunnerWindow(HWND hwnd) {
+  if (::IsIconic(hwnd)) {
+    ::ShowWindow(hwnd, SW_RESTORE);
+  }
+  ::SetForegroundWindow(hwnd);
+}
+
+bool HandOffToRunningInstance(std::string* fallback_reason) {
+  const std::wstring exe_key = ImageKey(::GetCurrentProcess());
   if (exe_key.empty()) {
     return false;
   }
@@ -123,25 +144,35 @@ bool HandOffToRunningInstance() {
     return false;
   }
 
-  FindContext context{&exe_key, ::GetCurrentProcessId(), nullptr};
-  ::EnumWindows(FindRunnerWindow, reinterpret_cast<LPARAM>(&context));
-  if (context.found == nullptr) {
-    // 例如軟體內更新時舊版正在關閉：照常啟動，不能讓 App 打不開。
-    return false;
+  // 首份建立 mutex 後要再過一下才建立視窗（同時連點兩次時常落在這段），先給一段寬限；
+  // 仍找不到多半是舊的那份正在關閉（例如軟體內更新），照常啟動，不能讓 App 打不開。
+  HWND window = nullptr;
+  const ULONGLONG grace_deadline = ::GetTickCount64() + kNoWindowGraceMs;
+  while ((window = FindRunnerWindow(exe_key)) == nullptr) {
+    if (::GetTickCount64() >= grace_deadline) {
+      *fallback_reason = "no-window";
+      return false;
+    }
+    ::Sleep(kPollMs);
   }
   // 隱藏可能是首份還在還原視窗狀態（強制顯示會破壞最大化還原），也可能是關閉中或啟動卡住，
   // 所以只等它自己顯示；視窗消失或等太久就照常啟動。
-  const ULONGLONG deadline = ::GetTickCount64() + kHiddenWaitMs;
-  while (!::IsWindowVisible(context.found)) {
-    if (!::IsWindow(context.found) || ::GetTickCount64() >= deadline) {
+  const ULONGLONG hidden_deadline = ::GetTickCount64() + kHiddenWaitMs;
+  while (!::IsWindowVisible(window)) {
+    if (!::IsWindow(window)) {
+      *fallback_reason = "window-gone";
       return false;
     }
-    ::Sleep(kHiddenPollMs);
+    if (::GetTickCount64() >= hidden_deadline) {
+      *fallback_reason = "hidden-timeout";
+      return false;
+    }
+    ::Sleep(kPollMs);
   }
-  if (::IsIconic(context.found)) {
-    ::ShowWindow(context.found, SW_RESTORE);
-  }
-  ::SetForegroundWindow(context.found);
+  DWORD window_pid = 0;
+  ::GetWindowThreadProcessId(window, &window_pid);
+  ::AllowSetForegroundWindow(window_pid);
+  ::PostMessageW(window, SingleInstanceActivateMessage(), 0, 0);
   if (mutex != nullptr) {
     ::CloseHandle(mutex);
   }
