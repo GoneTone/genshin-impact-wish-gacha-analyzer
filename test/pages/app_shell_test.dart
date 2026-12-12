@@ -219,6 +219,7 @@ void main() {
             GoRoute(path: '/banner/:type', builder: (_, s) => page(s)),
             GoRoute(path: '/contributors', builder: (_, s) => page(s)),
             GoRoute(path: '/settings', builder: (_, s) => page(s)),
+            GoRoute(path: '/games', builder: (_, s) => page(s)),
           ],
         ),
       ],
@@ -1541,6 +1542,79 @@ void main() {
         await pump(tester, size, body: longList);
         expect(await shellBuildsDuringSlowDrag(tester), 0);
       }, variant: TargetPlatformVariant.only(platform));
+    }
+  });
+
+  group('game versions entry', () {
+    const entry = ValueKey('shell.gameVersionsEntry');
+    const drawerEntry = ValueKey('shell.drawerGameVersionsEntry');
+
+    /// 側欄「綜合」文字是否以選取色顯示。
+    bool overviewSelected(WidgetTester tester, AppLocalizations l) {
+      final text = tester.widget<Text>(find.text(l.navOverview));
+      final primary = Theme.of(
+        tester.element(find.byType(AppShell)),
+      ).colorScheme.primary;
+      return text.style?.color == primary;
+    }
+
+    testWidgets('desktop: tapping the app name opens /games', (tester) async {
+      final l = await pump(tester, const Size(1280, 800));
+      expect(overviewSelected(tester, l), isTrue);
+      await tester.tap(find.byKey(entry));
+      await tester.pumpAndSettle();
+      expect(find.text('page:/games'), findsOneWidget);
+      expect(overviewSelected(tester, l), isFalse);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets('desktop: entry has a tooltip and button semantics', (
+      tester,
+    ) async {
+      final l = await pump(tester, const Size(1280, 800));
+      expect(
+        find.ancestor(
+          of: find.byKey(entry),
+          matching: find.byWidgetPredicate(
+            (w) => w is Tooltip && w.message == l.gameVersionsTitle,
+          ),
+        ),
+        findsOneWidget,
+      );
+      final handle = tester.ensureSemantics();
+      expect(
+        tester.getSemantics(find.byKey(entry)),
+        isSemantics(
+          label: l.gameVersionsTitle,
+          isButton: true,
+          hasTapAction: true,
+        ),
+      );
+      handle.dispose();
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets('phone: drawer header closes the drawer and opens /games', (
+      tester,
+    ) async {
+      await pump(tester, const Size(360, 800));
+      await tester.tap(drawerButton(tester));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(drawerEntry));
+      await tester.pumpAndSettle();
+      expect(find.text('page:/games'), findsOneWidget);
+      expect(find.byType(Drawer), findsNothing);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+    for (final (name, size, locale, alias) in [
+      ('640 en', const Size(640, 450), const Locale('en'), null),
+      ('800 zh alias', const Size(800, 450), const Locale('zh'), '主帳號別名'),
+    ]) {
+      testWidgets('narrow desktop entry does not overflow ($name)', (
+        tester,
+      ) async {
+        await pump(tester, size, locale: locale, alias: alias);
+        expect(find.byKey(entry), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
     }
   });
 }

@@ -209,7 +209,14 @@ class _AppShellState extends ConsumerState<AppShell> {
                   collapsedNoLabel: false,
                   width: double.infinity,
                   onNavigate: Scaffold.of(drawerContext).closeDrawer,
-                  header: _DrawerHeader(version: version, l: l),
+                  header: _DrawerHeader(
+                    version: version,
+                    l: l,
+                    onTap: () {
+                      Scaffold.of(drawerContext).closeDrawer();
+                      context.go('/games');
+                    },
+                  ),
                   footer: phoneOrientation == null
                       ? null
                       : const Padding(
@@ -241,20 +248,11 @@ class _AppShellState extends ConsumerState<AppShell> {
               // 手機排版的 App 圖示、名稱和版本號放在抽屜頂部，標題列只留操作。
               title: compact
                   ? null
-                  : Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const _AppIcon(),
-                        const SizedBox(width: AppSpacing.s),
-                        // 視窗可縮到 600～799 寬仍是桌面排版，帳號標示一長就會擠到標題。
-                        Flexible(
-                          child: Text(
-                            '${l.appName} v$version',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
+                  : _TitleEntry(
+                      version: version,
+                      l: l,
+                      selected: location == '/games',
+                      onTap: () => context.go('/games'),
                     ),
               actions: compact
                   ? [
@@ -418,13 +416,15 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   /// 依 [path] 計算當前選中的 rail 索引。
   ///
-  /// 設定頁與貢獻者頁回傳 [_RailSelection.none]，其餘路徑對應 gacha/odes 索引。
+  /// 設定頁、貢獻者頁與所有遊戲版本頁回傳 [_RailSelection.none]，其餘路徑對應 gacha/odes 索引。
   _RailSelection _resolveRailSelection(
     String path, {
     required bool isSettings,
     required bool isContributors,
   }) {
-    if (isSettings || isContributors) return _RailSelection.none;
+    if (isSettings || isContributors || path == '/games') {
+      return _RailSelection.none;
+    }
     if (path == '/') return const _RailSelection(topIndex: 0);
     if (path.startsWith('/banner/')) {
       final type = path.substring('/banner/'.length);
@@ -644,10 +644,15 @@ class _AppIcon extends StatelessWidget {
   );
 }
 
-/// 抽屜頂部：App 圖示、名稱與版本號（手機排版標題列不放這些）。
-class _DrawerHeader extends StatelessWidget {
-  /// 建立 [_DrawerHeader]。
-  const _DrawerHeader({required this.version, required this.l});
+/// 桌面標題列的 App 圖示、名稱與版本號；整塊可點，前往所有遊戲版本頁。
+class _TitleEntry extends StatelessWidget {
+  /// 建立 [_TitleEntry]。
+  const _TitleEntry({
+    required this.version,
+    required this.l,
+    required this.selected,
+    required this.onTap,
+  });
 
   /// App 版本號。
   final String version;
@@ -655,34 +660,129 @@ class _DrawerHeader extends StatelessWidget {
   /// 當前 i18n 字串實例。
   final AppLocalizations l;
 
+  /// 目前是否在所有遊戲版本頁。
+  final bool selected;
+
+  /// 點擊回呼。
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).gacha;
+    final radius = BorderRadius.circular(AppRadius.md);
+    return Semantics(
+      button: true,
+      label: l.gameVersionsTitle,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Tooltip(
+        message: l.gameVersionsTitle,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            key: const ValueKey('shell.gameVersionsEntry'),
+            borderRadius: radius,
+            onTap: onTap,
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.s,
+                vertical: AppSpacing.xs,
+              ),
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                color: selected
+                    ? tokens.accentPrimary.withValues(alpha: 0.12)
+                    : null,
+                border: Border.all(
+                  color: selected ? tokens.accentPrimary : Colors.transparent,
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const _AppIcon(),
+                  const SizedBox(width: AppSpacing.s),
+                  // 視窗可縮到 600～799 寬仍是桌面排版，帳號標示一長就會擠到標題。
+                  Flexible(
+                    child: Text(
+                      '${l.appName} v$version',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.s),
+                  Icon(Icons.swap_horiz, size: 18, color: tokens.textSecondary),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 抽屜頂部：App 圖示、名稱與版本號（手機排版標題列不放這些）。
+class _DrawerHeader extends StatelessWidget {
+  /// 建立 [_DrawerHeader]。
+  const _DrawerHeader({
+    required this.version,
+    required this.l,
+    required this.onTap,
+  });
+
+  /// App 版本號。
+  final String version;
+
+  /// 當前 i18n 字串實例。
+  final AppLocalizations l;
+
+  /// 點擊整塊時的回呼（前往所有遊戲版本頁）。
+  final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).gacha;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.all(AppSpacing.m),
-          child: Row(
-            children: [
-              const _AppIcon(),
-              const SizedBox(width: AppSpacing.m),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.appName,
-                      style: Theme.of(context).textTheme.titleMedium,
+        Semantics(
+          button: true,
+          label: '${l.appName} v$version, ${l.gameVersionsTitle}',
+          excludeSemantics: true,
+          onTap: onTap,
+          child: InkWell(
+            key: const ValueKey('shell.drawerGameVersionsEntry'),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.m),
+              child: Row(
+                children: [
+                  const _AppIcon(),
+                  const SizedBox(width: AppSpacing.m),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.appName,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        Text(
+                          'v$version',
+                          style: TextStyle(
+                            color: tokens.textMuted,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                     ),
-                    Text(
-                      'v$version',
-                      style: TextStyle(color: tokens.textMuted, fontSize: 12),
-                    ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(width: AppSpacing.s),
+                  Icon(Icons.swap_horiz, color: tokens.textSecondary),
+                ],
               ),
-            ],
+            ),
           ),
         ),
         Divider(height: 1, color: tokens.borderSubtle),
