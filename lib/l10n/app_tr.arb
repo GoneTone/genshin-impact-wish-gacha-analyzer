@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Diğer Oyunlar İçin Sürümler",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "Gelecekte daha fazla oyun desteklenebilir...",
+  "gameNameWuwa": "Wuthering Waves Çağrı Analizcisi",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Dilek Analizcisi",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Tüm Oyun Sürümleri",
+  "gameVersionsSubtitle": "Aynı geliştiricinin farklı oyunlar için gacha analiz araçları. Her uygulamanın verileri ayrıdır.",
+  "gameVersionsCurrent": "Şu anda kullanılan",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "Kullanımda",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Diğer sürümler",
+  "gameVersionsDeviceNote": "Yükleme durumu bu cihaz içindir",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Yüklü",
+  "gameVersionsNotInstalled": "Yüklü değil",
+  "gameVersionsOpen": "Aç",
+  "gameVersionsOpenFailed": "Açılamadı. Kaldırılmış olabilir.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Diğer oyunlar için sürümlerimize göz atın: indirin veya doğrudan açın.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "Gelecekte daha fazla oyun desteklenebilir...",
   "contributorsTitle": "Katkıda Bulunanlar",
   "contributorsSubtitle": "Bu yazılımın geliştirilmesine katkıda bulunan aşağıdaki ortaklara özel teşekkürler!",
   "contributorsProjectLeader": "Proje yöneticisi",
