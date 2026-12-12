@@ -18,6 +18,9 @@ constexpr const wchar_t kMutexNamePrefix[] =
 
 constexpr DWORD kMaxPathChars = 32768;
 
+constexpr ULONGLONG kHiddenWaitMs = 10000;
+constexpr DWORD kHiddenPollMs = 100;
+
 // 轉成長路徑並轉小寫，讓大小寫不同或 8.3 短路徑啟動的同一個 exe 得到同一把鍵。
 std::wstring NormalizePath(const std::wstring& path) {
   std::vector<wchar_t> buffer(kMaxPathChars);
@@ -114,12 +117,10 @@ bool HandOffToRunningInstance() {
   const bool already_running =
       (mutex != nullptr && error == ERROR_ALREADY_EXISTS) ||
       (mutex == nullptr && error == ERROR_ACCESS_DENIED);
+  // 只要照常啟動，handle 就刻意不關、持有到行程結束由系統釋放：舊的那份結束後由這份接手，
+  // 之後再開仍會被擋下。
   if (!already_running) {
-    // 第一份：handle 刻意不關，持有到行程結束由系統釋放。
     return false;
-  }
-  if (mutex != nullptr) {
-    ::CloseHandle(mutex);
   }
 
   FindContext context{&exe_key, ::GetCurrentProcessId(), nullptr};
@@ -128,12 +129,21 @@ bool HandOffToRunningInstance() {
     // 例如軟體內更新時舊版正在關閉：照常啟動，不能讓 App 打不開。
     return false;
   }
-  // 尚未顯示代表首份還在還原視窗狀態，強制顯示會破壞最大化還原，交給它自己顯示。
-  if (::IsWindowVisible(context.found)) {
-    if (::IsIconic(context.found)) {
-      ::ShowWindow(context.found, SW_RESTORE);
+  // 隱藏可能是首份還在還原視窗狀態（強制顯示會破壞最大化還原），也可能是關閉中或啟動卡住，
+  // 所以只等它自己顯示；視窗消失或等太久就照常啟動。
+  const ULONGLONG deadline = ::GetTickCount64() + kHiddenWaitMs;
+  while (!::IsWindowVisible(context.found)) {
+    if (!::IsWindow(context.found) || ::GetTickCount64() >= deadline) {
+      return false;
     }
-    ::SetForegroundWindow(context.found);
+    ::Sleep(kHiddenPollMs);
+  }
+  if (::IsIconic(context.found)) {
+    ::ShowWindow(context.found, SW_RESTORE);
+  }
+  ::SetForegroundWindow(context.found);
+  if (mutex != nullptr) {
+    ::CloseHandle(mutex);
   }
   return true;
 }
