@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Versões para outros jogos",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "Mais jogos poderão ser suportados no futuro...",
+  "gameNameWuwa": "Analisador de Invocações de Wuthering Waves",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Analisador de Orações de Genshin Impact",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Todas as versões de jogos",
+  "gameVersionsSubtitle": "Ferramentas de análise de gacha para vários jogos, do mesmo programador. Cada app guarda os seus próprios dados.",
+  "gameVersionsCurrent": "Em utilização agora",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "Em utilização",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Outras versões",
+  "gameVersionsDeviceNote": "Estado de instalação neste dispositivo",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Instalada",
+  "gameVersionsNotInstalled": "Não instalada",
+  "gameVersionsOpen": "Abrir",
+  "gameVersionsOpenFailed": "Não foi possível abrir. Pode ter sido desinstalada.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Veja as nossas versões para outros jogos: transfira-as ou abra-as diretamente.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "Mais jogos poderão ser suportados no futuro...",
   "contributorsTitle": "Colaboradores",
   "contributorsSubtitle": "Um agradecimento especial a todos os que contribuíram para o desenvolvimento deste software!",
   "contributorsProjectLeader": "Responsável do projeto",
