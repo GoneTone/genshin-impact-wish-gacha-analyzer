@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "إصدارات لألعاب أخرى",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "قد ندعم ألعابًا أخرى مستقبلًا...",
+  "gameNameWuwa": "محلل استدعاءات Wuthering Waves",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "محلل سحوبات Genshin Impact Wish",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "جميع إصدارات الألعاب",
+  "gameVersionsSubtitle": "أدوات تحليل الجاتشا لألعاب مختلفة من المطوّر نفسه، ولكل تطبيق بياناته المستقلة.",
+  "gameVersionsCurrent": "المستخدم حاليًا",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "قيد الاستخدام",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "إصدارات أخرى",
+  "gameVersionsDeviceNote": "حالة التثبيت خاصة بهذا الجهاز",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "مثبّت",
+  "gameVersionsNotInstalled": "غير مثبّت",
+  "gameVersionsOpen": "فتح",
+  "gameVersionsOpenFailed": "تعذّر الفتح. ربما أُلغي تثبيته.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "اطّلع على إصداراتنا للألعاب الأخرى: نزّلها أو افتحها مباشرةً.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "قد ندعم ألعابًا أخرى مستقبلًا...",
   "contributorsTitle": "المساهمون",
   "contributorsSubtitle": "شكر خاص للشركاء التالين الذين ساهموا في تطوير هذا البرنامج!",
   "contributorsProjectLeader": "مشرف المشروع",
