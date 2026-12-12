@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Phiên bản cho các trò chơi khác",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "Có thể sẽ hỗ trợ thêm trò chơi trong tương lai...",
+  "gameNameWuwa": "Trình phân tích triệu hồi Wuthering Waves",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Tất cả phiên bản trò chơi",
+  "gameVersionsSubtitle": "Công cụ phân tích gacha cho nhiều trò chơi của cùng một nhà phát triển. Mỗi ứng dụng lưu dữ liệu riêng.",
+  "gameVersionsCurrent": "Đang sử dụng",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "Đang dùng",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Phiên bản khác",
+  "gameVersionsDeviceNote": "Trạng thái cài đặt trên thiết bị này",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Đã cài đặt",
+  "gameVersionsNotInstalled": "Chưa cài đặt",
+  "gameVersionsOpen": "Mở",
+  "gameVersionsOpenFailed": "Không mở được. Có thể ứng dụng đã bị gỡ cài đặt.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Xem các phiên bản cho trò chơi khác của chúng tôi: tải về hoặc mở trực tiếp.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "Có thể sẽ hỗ trợ thêm trò chơi trong tương lai...",
   "contributorsTitle": "Danh sách đóng góp",
   "contributorsSubtitle": "Cảm ơn các cộng tác viên đã đóng góp cho phần mềm này!",
   "contributorsProjectLeader": "Trưởng dự án",
