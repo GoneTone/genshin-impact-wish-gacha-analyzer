@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Wersje dla innych gier",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "W przyszłości mogą dojść kolejne gry...",
+  "gameNameWuwa": "Analizator przywołań Wuthering Waves",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Wszystkie wersje gier",
+  "gameVersionsSubtitle": "Narzędzia do analizy gacha dla różnych gier od tego samego twórcy. Każda aplikacja ma własne dane.",
+  "gameVersionsCurrent": "Obecnie używana",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "W użyciu",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Inne wersje",
+  "gameVersionsDeviceNote": "Stan instalacji na tym urządzeniu",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Zainstalowana",
+  "gameVersionsNotInstalled": "Niezainstalowana",
+  "gameVersionsOpen": "Otwórz",
+  "gameVersionsOpenFailed": "Nie udało się otworzyć. Aplikacja mogła zostać odinstalowana.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Zobacz nasze wersje dla innych gier: pobierz je lub otwórz od razu.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "W przyszłości mogą dojść kolejne gry...",
   "contributorsTitle": "Współtwórcy",
   "contributorsSubtitle": "Szczególne podziękowania dla poniższych osób, które przyczyniły się do rozwoju tego oprogramowania!",
   "contributorsProjectLeader": "Moderator projektu",
