@@ -501,9 +501,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "其他游戏版本",
-  "settingsOtherGamesWutheringWaves": "鸣潮",
-  "settingsOtherGamesFuture": "未来可能新增更多游戏...",
+  "gameNameWuwa": "鸣潮唤取卡池分析",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "原神祈愿卡池分析",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "所有游戏版本",
+  "gameVersionsSubtitle": "同一位开发者制作的各游戏卡池分析工具，数据各自独立。",
+  "gameVersionsCurrent": "当前使用中",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "使用中",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "其他版本",
+  "gameVersionsDeviceNote": "安装状态以这台设备为准",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "已安装",
+  "gameVersionsNotInstalled": "未安装",
+  "gameVersionsOpen": "打开",
+  "gameVersionsOpenFailed": "无法打开，可能已被卸载。",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "查看我们开发的其他游戏版本，可下载或直接打开。",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "未来可能新增更多游戏...",
   "contributorsTitle": "贡献名单",
   "contributorsSubtitle": "感谢以下为此软件贡献的伙伴！",
   "contributorsProjectLeader": "项目负责人",
