@@ -21,19 +21,37 @@ Future<void> _defaultStartDetached(String exePath) => Process.start(
   workingDirectory: File(exePath).parent.path,
 );
 
+/// 其他遊戲版本在這台裝置上的安裝狀態。
+class InstallStatus {
+  /// 建立 [InstallStatus]。
+  const InstallStatus({required this.installed, this.version});
+
+  /// 沒有安裝。
+  static const notInstalled = InstallStatus(installed: false);
+
+  /// 是否已安裝。
+  final bool installed;
+
+  /// 已安裝的版本號；沒有安裝或讀不到時為 null。
+  final String? version;
+}
+
 /// 偵測與開啟同一位開發者的其他遊戲版本（只接受 [kGameVersions] 裡的項目）。
 ///
 /// Android 經 Kotlin `SisterAppsChannel`（套件白名單）；Windows 讀 Inno Setup 安裝位置並
-/// 確認 exe 存在。所有失敗都記 log 並回 false，不往外丟。
+/// 確認 exe 存在。所有失敗都記 log 並視為沒有安裝／開啟失敗，不往外丟。
 class SisterApps {
   /// 建立 [SisterApps]；Windows 相關函式可替換，供測試使用。
   SisterApps({
     required this.isAndroid,
     String? Function(String appId) readInstallLocation =
         windows_update.readInstallLocation,
+    String? Function(String appId) readInstallVersion =
+        windows_update.readInstallVersion,
     bool Function(String path) fileExists = _defaultFileExists,
     Future<void> Function(String exePath) startDetached = _defaultStartDetached,
   }) : _readInstallLocation = readInstallLocation,
+       _readInstallVersion = readInstallVersion,
        _fileExists = fileExists,
        _startDetached = startDetached;
 
@@ -49,19 +67,51 @@ class SisterApps {
   /// 讀 Inno Setup 安裝位置。
   final String? Function(String appId) _readInstallLocation;
 
+  /// 讀 Inno Setup 安裝的版本號。
+  final String? Function(String appId) _readInstallVersion;
+
   /// 檢查檔案是否存在。
   final bool Function(String path) _fileExists;
 
   /// detached 啟動 exe。
   final Future<void> Function(String exePath) _startDetached;
 
-  /// [v] 是否安裝在這台裝置上。
-  Future<bool> isInstalled(GameVersion v) async {
-    final installed = isAndroid
-        ? await _invoke('isInstalled', v)
-        : _windowsExe(v) != null;
-    _log.info('install check ${_target(v)} installed=$installed');
-    return installed;
+  /// [v] 在這台裝置上的安裝狀態與版本號。
+  Future<InstallStatus> installStatus(GameVersion v) async {
+    final status = isAndroid
+        ? await _androidStatus(v)
+        : _windowsExe(v) == null
+        ? InstallStatus.notInstalled
+        : InstallStatus(
+            installed: true,
+            version: _readInstallVersion(v.windowsAppId),
+          );
+    _log.info(
+      'install check ${_target(v)} installed=${status.installed} '
+      'version=${status.version}',
+    );
+    return status;
+  }
+
+  /// 經 Kotlin 端取得 [v] 的安裝狀態；失敗時記 warning 並視為沒有安裝。
+  Future<InstallStatus> _androidStatus(GameVersion v) async {
+    try {
+      final result = await _channel.invokeMapMethod<String, Object?>(
+        'installStatus',
+        {'package': v.playPackage},
+      );
+      if (result?['installed'] != true) return InstallStatus.notInstalled;
+      final version = result?['version'];
+      return InstallStatus(
+        installed: true,
+        version: version is String && version.isNotEmpty ? version : null,
+      );
+    } on PlatformException catch (e, st) {
+      _log.warning('installStatus failed package=${v.playPackage}', e, st);
+    } on MissingPluginException {
+      _log.warning('installStatus unavailable: no platform implementation');
+    }
+    return InstallStatus.notInstalled;
   }
 
   /// 開啟已安裝的 [v]；沒有安裝或啟動失敗時回 false。

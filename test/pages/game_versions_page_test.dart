@@ -23,6 +23,9 @@ class _FakeApps extends SisterApps {
   /// 下一次偵測要回傳的結果（每次偵測都會呼叫一次）。
   Future<bool> Function() nextInstalled = () async => true;
 
+  /// 已安裝時回報的版本號。
+  String? installedVersion;
+
   /// [open] 的回傳值。
   bool openResult = true;
 
@@ -36,9 +39,13 @@ class _FakeApps extends SisterApps {
   final opened = <GameVersion>[];
 
   @override
-  Future<bool> isInstalled(GameVersion v) {
+  Future<InstallStatus> installStatus(GameVersion v) async {
     checks++;
-    return nextInstalled();
+    final installed = await nextInstalled();
+    return InstallStatus(
+      installed: installed,
+      version: installed ? installedVersion : null,
+    );
   }
 
   @override
@@ -122,6 +129,24 @@ void main() {
     await tester.tap(find.byKey(_openKey));
     await tester.pumpAndSettle();
     expect(apps.opened.single.id, GameVersionId.wuwa);
+  });
+
+  testWidgets('installed sibling shows its version after the chip', (
+    tester,
+  ) async {
+    apps.installedVersion = '1.9.0';
+    await pump(tester);
+    expect(find.text('Installed'), findsOneWidget);
+    expect(find.text('v1.9.0'), findsOneWidget);
+  });
+
+  testWidgets('installed sibling without version shows only the chip', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(find.text('Installed'), findsOneWidget);
+    // 只有目前使用中那張卡片帶版本號。
+    expect(find.textContaining(RegExp(r'^v\d')), findsOneWidget);
   });
 
   testWidgets('not installed sibling shows chip and no open button', (

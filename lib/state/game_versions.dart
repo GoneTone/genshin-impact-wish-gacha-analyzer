@@ -9,8 +9,8 @@ final sisterAppsProvider = Provider<SisterApps>(
   (ref) => SisterApps(isAndroid: ref.watch(isAndroidProvider)),
 );
 
-/// 遊戲版本是否安裝在這台裝置上；invalidate 即重新偵測。
-final gameInstalledProvider = FutureProvider.autoDispose
-    .family<bool, GameVersion>(
-      (ref, v) => ref.watch(sisterAppsProvider).isInstalled(v),
+/// 遊戲版本在這台裝置上的安裝狀態與版本號；invalidate 即重新偵測。
+final gameInstallStatusProvider = FutureProvider.autoDispose
+    .family<InstallStatus, GameVersion>(
+      (ref, v) => ref.watch(sisterAppsProvider).installStatus(v),
     );

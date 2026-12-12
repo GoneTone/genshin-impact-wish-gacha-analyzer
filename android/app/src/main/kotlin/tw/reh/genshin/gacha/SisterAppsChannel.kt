@@ -3,6 +3,8 @@ package tw.reh.genshin.gacha
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.util.Log
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
@@ -25,11 +27,15 @@ class SisterAppsChannel(private val activity: Activity, messenger: BinaryMesseng
     private val channel = MethodChannel(messenger, CHANNEL).also { it.setMethodCallHandler(this) }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
-        val intent = call.argument<String>("package")
-            ?.takeIf { it in ALLOWED }
-            ?.let { activity.packageManager.getLaunchIntentForPackage(it) }
+        val pkg = call.argument<String>("package")?.takeIf { it in ALLOWED }
+        val intent = pkg?.let { activity.packageManager.getLaunchIntentForPackage(it) }
         when (call.method) {
-            "isInstalled" -> result.success(intent != null)
+            "installStatus" -> result.success(
+                mapOf(
+                    "installed" to (intent != null),
+                    "version" to pkg?.takeIf { intent != null }?.let(::versionName),
+                ),
+            )
             "launch" -> {
                 if (intent == null) {
                     result.success(false)
@@ -45,6 +51,21 @@ class SisterAppsChannel(private val activity: Activity, messenger: BinaryMesseng
             }
             else -> result.notImplemented()
         }
+    }
+
+    /** [pkg] 的 versionName；讀不到時回 null（不影響是否已安裝的判斷）。 */
+    private fun versionName(pkg: String): String? = try {
+        val pm = activity.packageManager
+        val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            pm.getPackageInfo(pkg, PackageManager.PackageInfoFlags.of(0))
+        } else {
+            @Suppress("DEPRECATION")
+            pm.getPackageInfo(pkg, 0)
+        }
+        info.versionName
+    } catch (e: PackageManager.NameNotFoundException) {
+        Log.w(TAG, "versionName not found package=$pkg", e)
+        null
     }
 
     /** 解除 channel handler。 */

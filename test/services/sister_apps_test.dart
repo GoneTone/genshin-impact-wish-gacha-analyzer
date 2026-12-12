@@ -17,9 +17,10 @@ void main() {
     late List<String> checked;
     late List<String> started;
 
-    /// 建立 Windows 版 [SisterApps]：登錄檔回 [location]、[exists] 決定 exe 是否存在。
+    /// 建立 Windows 版 [SisterApps]：登錄檔回 [location] 與 [version]、[exists] 決定 exe 是否存在。
     SisterApps windows({
       String? location,
+      String? version,
       bool exists = true,
       Object? startError,
     }) {
@@ -29,6 +30,8 @@ void main() {
         isAndroid: false,
         readInstallLocation: (appId) =>
             appId == genshin.windowsAppId ? location : null,
+        readInstallVersion: (appId) =>
+            appId == genshin.windowsAppId ? version : null,
         fileExists: (path) {
           checked.add(path);
           return exists;
@@ -40,26 +43,41 @@ void main() {
       );
     }
 
-    test('installed when registry has location and exe exists', () async {
-      final apps = windows(location: 'C:\\Apps\\Genshin\\');
-      expect(await apps.isInstalled(genshin), isTrue);
+    test('installed with the registry version when the exe exists', () async {
+      final apps = windows(location: 'C:\\Apps\\Genshin\\', version: '1.9.0');
+      final status = await apps.installStatus(genshin);
+      expect(status.installed, isTrue);
+      expect(status.version, '1.9.0');
       expect(checked, ['C:\\Apps\\Genshin\\$exe']);
+    });
+
+    test('installed without version when registry has none', () async {
+      final apps = windows(location: 'C:\\Apps\\Genshin\\');
+      final status = await apps.installStatus(genshin);
+      expect(status.installed, isTrue);
+      expect(status.version, isNull);
     });
 
     test('location without trailing backslash still joins', () async {
       final apps = windows(location: 'C:\\Apps\\Genshin');
-      expect(await apps.isInstalled(genshin), isTrue);
+      expect((await apps.installStatus(genshin)).installed, isTrue);
       expect(checked, ['C:\\Apps\\Genshin\\$exe']);
     });
 
     test('not installed when exe is missing', () async {
-      final apps = windows(location: 'C:\\Apps\\Genshin\\', exists: false);
-      expect(await apps.isInstalled(genshin), isFalse);
+      final apps = windows(
+        location: 'C:\\Apps\\Genshin\\',
+        version: '1.9.0',
+        exists: false,
+      );
+      final status = await apps.installStatus(genshin);
+      expect(status.installed, isFalse);
+      expect(status.version, isNull);
     });
 
     test('not installed when registry has no entry', () async {
       final apps = windows();
-      expect(await apps.isInstalled(genshin), isFalse);
+      expect((await apps.installStatus(genshin)).installed, isFalse);
       expect(checked, isEmpty);
     });
 
@@ -101,16 +119,36 @@ void main() {
 
     tearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
-    test('asks the channel with the play package', () async {
-      respond((_) => true);
-      expect(await SisterApps(isAndroid: true).isInstalled(genshin), isTrue);
-      expect(calls.single.method, 'isInstalled');
-      expect(calls.single.arguments, {'package': 'tw.reh.genshin.gacha'});
+    test(
+      'asks the channel with the play package and reads the version',
+      () async {
+        respond((_) => {'installed': true, 'version': '1.9.1-rc.8'});
+        final status = await SisterApps(isAndroid: true).installStatus(genshin);
+        expect(status.installed, isTrue);
+        expect(status.version, '1.9.1-rc.8');
+        expect(calls.single.method, 'installStatus');
+        expect(calls.single.arguments, {'package': 'tw.reh.genshin.gacha'});
+      },
+    );
+
+    test('installed without version name', () async {
+      respond((_) => {'installed': true, 'version': null});
+      final status = await SisterApps(isAndroid: true).installStatus(genshin);
+      expect(status.installed, isTrue);
+      expect(status.version, isNull);
+    });
+
+    test('not installed from the channel', () async {
+      respond((_) => {'installed': false});
+      final status = await SisterApps(isAndroid: true).installStatus(genshin);
+      expect(status.installed, isFalse);
+      expect(status.version, isNull);
     });
 
     test('channel error counts as not installed', () async {
       respond((_) => throw PlatformException(code: 'boom'));
-      expect(await SisterApps(isAndroid: true).isInstalled(genshin), isFalse);
+      final status = await SisterApps(isAndroid: true).installStatus(genshin);
+      expect(status.installed, isFalse);
     });
 
     test('open calls launch with the play package', () async {

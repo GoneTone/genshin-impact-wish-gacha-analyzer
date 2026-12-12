@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/app_info.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/data/game_versions.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/services/sister_apps.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/game_versions.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/layout.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
@@ -31,7 +32,7 @@ class _GameVersionsPageState extends ConsumerState<GameVersionsPage> {
     _lifecycle = AppLifecycleListener(
       onResume: () {
         for (final v in otherGameVersions) {
-          ref.invalidate(gameInstalledProvider(v));
+          ref.invalidate(gameInstallStatusProvider(v));
         }
       },
     );
@@ -119,10 +120,10 @@ class _GameVersionCard extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final tokens = theme.gacha;
-    final installed = isCurrent
+    final status = isCurrent
         ? null
-        : ref.watch(gameInstalledProvider(version)).value;
-    final canOpen = installed == true;
+        : ref.watch(gameInstallStatusProvider(version)).value;
+    final canOpen = status?.installed == true;
     final bottomOpen = phoneOrientationOf(context) == PhoneOrientation.portrait;
     final id = version.id.name;
 
@@ -134,13 +135,14 @@ class _GameVersionCard extends ConsumerWidget {
             color: tokens.accentPrimary,
             trailing: 'v${ref.watch(appVersionProvider)}',
           )
-        : switch (installed) {
-            true => _StatusChip(
+        : switch (status) {
+            InstallStatus(installed: true, :final version) => _StatusChip(
               icon: Icons.check,
               label: l.gameVersionsInstalled,
               color: tokens.stateSuccess,
+              trailing: version == null ? null : 'v$version',
             ),
-            false => _StatusChip(
+            InstallStatus() => _StatusChip(
               icon: Icons.remove,
               label: l.gameVersionsNotInstalled,
               color: tokens.textMuted,
@@ -238,7 +240,7 @@ class _GameVersionCard extends ConsumerWidget {
         content: Text(AppLocalizations.of(context)!.gameVersionsOpenFailed),
       ),
     );
-    ref.invalidate(gameInstalledProvider(version));
+    ref.invalidate(gameInstallStatusProvider(version));
   }
 }
 
