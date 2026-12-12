@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Versions for Other Games",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "More games may be supported in the future...",
+  "gameNameWuwa": "Wuthering Waves Convene Gacha Analyzer",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "All Game Versions",
+  "gameVersionsSubtitle": "Gacha analyzers for different games by the same developer. Each app keeps its own data.",
+  "gameVersionsCurrent": "Currently in use",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "In use",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Other versions",
+  "gameVersionsDeviceNote": "Install status is for this device",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Installed",
+  "gameVersionsNotInstalled": "Not installed",
+  "gameVersionsOpen": "Open",
+  "gameVersionsOpenFailed": "Couldn't open it. It may have been uninstalled.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "See our versions for other games. Download them or open them directly.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "More games may be supported in the future...",
   "contributorsTitle": "Contributors",
   "contributorsSubtitle": "Special thanks to the following partners who have contributed to the development of this software!",
   "contributorsProjectLeader": "Project moderator",
