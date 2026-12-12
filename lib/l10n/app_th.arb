@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "เวอร์ชันสำหรับเกมอื่น ๆ",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "อาจมีการรองรับเกมเพิ่มเติมในอนาคต...",
+  "gameNameWuwa": "ตัววิเคราะห์การอัญเชิญ Wuthering Waves",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "เวอร์ชันเกมทั้งหมด",
+  "gameVersionsSubtitle": "เครื่องมือวิเคราะห์กาชาสำหรับเกมต่าง ๆ จากผู้พัฒนาคนเดียวกัน แต่ละแอปเก็บข้อมูลแยกกัน",
+  "gameVersionsCurrent": "กำลังใช้งานอยู่",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "ใช้งานอยู่",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "เวอร์ชันอื่น",
+  "gameVersionsDeviceNote": "สถานะการติดตั้งเป็นของอุปกรณ์เครื่องนี้",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "ติดตั้งแล้ว",
+  "gameVersionsNotInstalled": "ยังไม่ได้ติดตั้ง",
+  "gameVersionsOpen": "เปิด",
+  "gameVersionsOpenFailed": "เปิดไม่ได้ อาจถูกถอนการติดตั้งไปแล้ว",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "ดูเวอร์ชันสำหรับเกมอื่นของเรา ดาวน์โหลดหรือเปิดได้ทันที",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "อาจมีการรองรับเกมเพิ่มเติมในอนาคต...",
   "contributorsTitle": "รายชื่อผู้ให้การสนับสนุน",
   "contributorsSubtitle": "ขอขอบคุณเป็นพิเศษสำหรับผู้ที่มีส่วนช่วยเหลือต่อไปนี้ที่มีส่วนร่วมในการพัฒนาซอฟต์แวร์นี้!",
   "contributorsProjectLeader": "หัวหน้าโปรเจค",
