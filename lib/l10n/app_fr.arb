@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Versions pour d'autres jeux",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "D'autres jeux pourraient être pris en charge à l'avenir...",
+  "gameNameWuwa": "Wuthering Waves – Analyseur de Convier",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Analyse des vœux Genshin Impact",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Toutes les versions de jeux",
+  "gameVersionsSubtitle": "Outils d'analyse de gacha pour différents jeux, par le même développeur. Chaque app garde ses propres données.",
+  "gameVersionsCurrent": "Actuellement utilisée",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "Utilisée",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Autres versions",
+  "gameVersionsDeviceNote": "État d'installation pour cet appareil",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Installée",
+  "gameVersionsNotInstalled": "Non installée",
+  "gameVersionsOpen": "Ouvrir",
+  "gameVersionsOpenFailed": "Impossible de l'ouvrir. Elle a peut-être été désinstallée.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Découvrez nos versions pour d'autres jeux, à télécharger ou à ouvrir directement.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "D'autres jeux pourraient être pris en charge à l'avenir...",
   "contributorsTitle": "Contributeurs",
   "contributorsSubtitle": "Remerciements particuliers aux partenaires suivants qui ont contribué au développement de ce logiciel!",
   "contributorsProjectLeader": "Chef de projet",
