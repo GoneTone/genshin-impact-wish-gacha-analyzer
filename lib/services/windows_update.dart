@@ -371,7 +371,17 @@ typedef _RegGetValueDart =
 /// 讀取 Inno Setup 解除安裝項目 `<appId>_is1` 的 `InstallLocation`（HKLM、64 位元檢視）。
 ///
 /// 原樣回傳登錄檔字串（Inno 寫入時通常帶結尾 `\`）；非 Windows、讀不到或空字串時回 null。
-String? readInstallLocation(String appId) {
+String? readInstallLocation(String appId) =>
+    _readUninstallValue(appId, 'InstallLocation');
+
+/// 讀取 Inno Setup 解除安裝項目 `<appId>_is1` 的 `DisplayVersion`（安裝的版本號）。
+///
+/// 非 Windows、讀不到或空字串時回 null。
+String? readInstallVersion(String appId) =>
+    _readUninstallValue(appId, 'DisplayVersion');
+
+/// 讀取 Inno Setup 解除安裝項目 `<appId>_is1` 的字串值 [name]（HKLM、64 位元檢視）。
+String? _readUninstallValue(String appId, String name) {
   if (!Platform.isWindows) return null;
   const hkeyLocalMachine = 0x80000002;
   const rrfRtRegSz = 0x00000002;
@@ -379,7 +389,7 @@ String? readInstallLocation(String appId) {
   final subKey =
       'SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\${appId}_is1'
           .toNativeUtf16();
-  final valueName = 'InstallLocation'.toNativeUtf16();
+  final valueName = name.toNativeUtf16();
   final dataBytes = calloc<Uint32>();
   Pointer<Uint16> data = nullptr;
   try {
@@ -397,19 +407,21 @@ String? readInstallLocation(String appId) {
     );
     var status = read(nullptr);
     if (status != 0) {
-      _installLog.info('install location not found status=$status');
+      _installLog.info('uninstall value not found name=$name status=$status');
       return null;
     }
     data = calloc<Uint16>(dataBytes.value ~/ 2 + 1);
     status = read(data.cast());
     if (status != 0) {
-      _installLog.warning('install location read failed status=$status');
+      _installLog.warning(
+        'uninstall value read failed name=$name status=$status',
+      );
       return null;
     }
     final value = data.cast<Utf16>().toDartString();
     return value.isEmpty ? null : value;
   } on Object catch (e, st) {
-    _installLog.warning('install location lookup failed', e, st);
+    _installLog.warning('uninstall value lookup failed name=$name', e, st);
     return null;
   } finally {
     calloc

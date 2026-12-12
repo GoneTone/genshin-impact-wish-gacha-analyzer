@@ -67,6 +67,8 @@
         <!-- 「開啟原神」按鈕與是否安裝的判斷：已知版本直接宣告；沒見過的版本靠有桌面圖示的 App
              比對套件名稱開頭（genshin_game_package.dart），不需要 QUERY_ALL_PACKAGES。 -->
         <package android:name="com.miHoYo.GenshinImpact"/>
+        <!-- 「所有遊戲版本」頁偵測與開啟同一位開發者的其他 App（SisterAppsChannel）。 -->
+        <package android:name="tw.reh.wuwa.gacha"/>
         <intent>
             <action android:name="android.intent.action.MAIN"/>
             <category android:name="android.intent.category.LAUNCHER"/>

@@ -67,6 +67,7 @@ flutter:
   generate: true
   assets:
     - assets/icons/
+    - assets/game_versions/
     - assets/banners/
     - assets/platforms/
 
