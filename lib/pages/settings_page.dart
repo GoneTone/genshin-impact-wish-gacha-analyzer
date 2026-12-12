@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:logging/logging.dart';
 
@@ -56,7 +57,6 @@ import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/platform_pick
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/dialogs/share_progress_dialog.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/distribution_legend.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/game_dir_picker.dart';
-import 'package:genshin_impact_wish_gacha_analyzer/widgets/other_game_versions.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/page_header.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/translator_text.dart';
 
@@ -438,7 +438,22 @@ class _AboutContent extends ConsumerWidget {
             ),
           ],
         ),
-        const OtherGameVersions(),
+        const SizedBox(height: AppSpacing.l),
+        const Divider(height: 1),
+        const SizedBox(height: AppSpacing.l),
+        OutlinedButton.icon(
+          key: const ValueKey('settings.gameVersionsButton'),
+          onPressed: () => context.go('/games'),
+          icon: const Icon(Icons.swap_horiz, size: 18),
+          label: Text(l.gameVersionsTitle),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          l.gameVersionsSettingsHint,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.gacha.textMuted,
+          ),
+        ),
       ],
     );
   }
