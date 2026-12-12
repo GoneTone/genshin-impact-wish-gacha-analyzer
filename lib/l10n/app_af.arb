@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Weergawes vir ander speletjies",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "Meer speletjies word dalk in die toekoms ondersteun...",
+  "gameNameWuwa": "Wuthering Waves Convene-ontleder",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Alle speletjieweergawes",
+  "gameVersionsSubtitle": "Gacha-ontledingshulpmiddels vir verskillende speletjies deur dieselfde ontwikkelaar. Elke app hou sy eie data.",
+  "gameVersionsCurrent": "Tans in gebruik",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "In gebruik",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Ander weergawes",
+  "gameVersionsDeviceNote": "Installeerstatus geld vir hierdie toestel",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Geïnstalleer",
+  "gameVersionsNotInstalled": "Nie geïnstalleer nie",
+  "gameVersionsOpen": "Maak oop",
+  "gameVersionsOpenFailed": "Kon nie oopmaak nie. Dit is dalk gedeïnstalleer.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Sien ons weergawes vir ander speletjies: laai af of maak direk oop.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "Meer speletjies word dalk in die toekoms ondersteun...",
   "contributorsTitle": "Bydraers",
   "contributorsSubtitle": "Besondere dank aan die volgende vennote wat tot die ontwikkeling van hierdie sagteware bygedra het!",
   "contributorsProjectLeader": "Projekmoderator",
