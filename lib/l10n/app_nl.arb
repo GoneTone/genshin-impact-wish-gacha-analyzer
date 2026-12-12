@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Versies voor andere games",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "Mogelijk volgen er in de toekomst meer games...",
+  "gameNameWuwa": "Wuthering Waves Convene Gacha Analyzer",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Alle gameversies",
+  "gameVersionsSubtitle": "Gacha-analysetools voor verschillende games, van dezelfde ontwikkelaar. Elke app bewaart zijn eigen gegevens.",
+  "gameVersionsCurrent": "Momenteel in gebruik",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "In gebruik",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Andere versies",
+  "gameVersionsDeviceNote": "Installatiestatus geldt voor dit apparaat",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Geïnstalleerd",
+  "gameVersionsNotInstalled": "Niet geïnstalleerd",
+  "gameVersionsOpen": "Openen",
+  "gameVersionsOpenFailed": "Kan niet worden geopend. De app is mogelijk verwijderd.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Bekijk onze versies voor andere games: download ze of open ze direct.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "Mogelijk volgen er in de toekomst meer games...",
   "contributorsTitle": "Bijdragers",
   "contributorsSubtitle": "Speciale dank aan de volgende partners die hebben bijgedragen aan de ontwikkeling van deze software!",
   "contributorsProjectLeader": "Projectmoderator",
