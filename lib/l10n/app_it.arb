@@ -505,9 +505,41 @@
       }
     }
   },
-  "settingsOtherGamesTitle": "Versioni per altri giochi",
-  "settingsOtherGamesWutheringWaves": "Wuthering Waves",
-  "settingsOtherGamesFuture": "In futuro potrebbero essere supportati altri giochi...",
+  "gameNameWuwa": "Wuthering Waves – Analizzatore convocazioni",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Analizzatore dei Desideri di Genshin Impact",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "Tutte le versioni dei giochi",
+  "gameVersionsSubtitle": "Strumenti di analisi gacha per vari giochi, dello stesso sviluppatore. Ogni app conserva i propri dati.",
+  "gameVersionsCurrent": "Attualmente in uso",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "In uso",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Altre versioni",
+  "gameVersionsDeviceNote": "Stato di installazione su questo dispositivo",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Installata",
+  "gameVersionsNotInstalled": "Non installata",
+  "gameVersionsOpen": "Apri",
+  "gameVersionsOpenFailed": "Impossibile aprirla. Potrebbe essere stata disinstallata.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "Scopri le nostre versioni per altri giochi: scaricale o aprile direttamente.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "In futuro potrebbero essere supportati altri giochi...",
   "contributorsTitle": "Collaboratori",
   "contributorsSubtitle": "Un ringraziamento speciale a tutti coloro che hanno contribuito allo sviluppo di questo software!",
   "contributorsProjectLeader": "Responsabile del progetto",
