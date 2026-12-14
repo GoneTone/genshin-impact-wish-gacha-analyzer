@@ -154,9 +154,11 @@ pub fn apply(addr: &str) -> Result<SysProxyGuard> {
 /// 只有 registry 仍指向 `target` 才動 registry：有備份檔就照備份還原，沒有（舊版當掉）就關閉代理。
 /// registry 已不指向我們時代表使用者或其他工具改過，保留現況、只刪備份檔。
 pub fn cleanup_stale(target: &str) -> Result<bool> {
-    let state = read_state().context("讀取代理設定失敗")?;
+    // 先讀備份再讀 registry：guard drop 是先還原 registry 才刪檔，這個順序下讀到「沒有備份」時
+    // registry 必定已不指向我們，不會在取消逾時的清理與 guard drop 交錯時誤把剛還原的代理關掉。
     let path = backup_path().ok();
     let backup = path.as_deref().and_then(read_backup);
+    let state = read_state().context("讀取代理設定失敗")?;
     let changed = match decide_stale(&state, backup, target) {
         StaleAction::Restore(saved) => {
             write_state(saved.enable, saved.server.as_deref()).context("還原代理設定失敗")?;
@@ -170,7 +172,7 @@ pub fn cleanup_stale(target: &str) -> Result<bool> {
         }
         StaleAction::DropBackupOnly | StaleAction::Nothing => false,
     };
-    // 解不開的備份檔也一併刪掉，免得每次啟動都卡著。
+    // 各情況都刪檔（已還原、registry 已被改過、或檔案解不開），免得每次啟動都卡著。
     if let Some(p) = &path {
         remove_backup(p)?;
     }
