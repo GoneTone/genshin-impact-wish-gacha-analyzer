@@ -37,7 +37,7 @@ dependencies:
   super_clipboard: ^0.9.1
   synchronized: ^3.6.1+1
   googleapis: ^19.0.0
-  googleapis_auth: ^2.3.7
+  googleapis_auth: ^2.4.0
   flutter_secure_storage: ^10.3.4
   win32: ^5.15.0
   win32_registry: ^2.1.0
