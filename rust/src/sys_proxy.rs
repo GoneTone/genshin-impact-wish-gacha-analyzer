@@ -1,4 +1,5 @@
 use anyhow::{Context, Result};
+use std::path::Path;
 use windows::core::HSTRING;
 use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_SUCCESS};
 use windows::Win32::Networking::WinInet::{
@@ -11,11 +12,103 @@ use windows::Win32::System::Registry::{
 
 const REG_PATH: &str = r"Software\Microsoft\Windows\CurrentVersion\Internet Settings";
 
+/// 擷取期間保存原代理設定的備份檔名，位於 `ca::data_dir()` 底下。
+const BACKUP_FILE_NAME: &str = "proxy_backup.txt";
+
 /// 代理程式狀態快照，用於恢復原始設定。
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SavedProxyState {
     pub enable: u32,
     pub server: Option<String>,
+}
+
+/// 啟動清理時對殘留代理設定要採取的動作。
+#[derive(Debug, PartialEq, Eq)]
+enum StaleAction {
+    /// registry 仍指向我們，照備份還原。
+    Restore(SavedProxyState),
+    /// registry 仍指向我們但沒有備份（舊版當掉），關閉代理。
+    Disable,
+    /// 有備份但 registry 已被改過，保留現況、只刪備份檔。
+    DropBackupOnly,
+    /// 無事可做。
+    Nothing,
+}
+
+/// 把代理狀態編成備份檔內容：`enable=<n>`，`server` 有值時再加一行 `server=<值>`。
+fn encode_backup(state: &SavedProxyState) -> String {
+    match &state.server {
+        Some(server) => format!("enable={}\nserver={server}\n", state.enable),
+        None => format!("enable={}\n", state.enable),
+    }
+}
+
+/// 解析備份檔內容；格式不符回 `None`。
+fn decode_backup(text: &str) -> Option<SavedProxyState> {
+    let mut lines = text.lines();
+    let enable = lines.next()?.strip_prefix("enable=")?.parse().ok()?;
+    let server = match lines.next() {
+        Some(line) => Some(line.strip_prefix("server=")?.to_owned()),
+        None => None,
+    };
+    if lines.next().is_some() {
+        return None;
+    }
+    Some(SavedProxyState { enable, server })
+}
+
+/// 把代理狀態寫入備份檔。
+fn write_backup(path: &Path, state: &SavedProxyState) -> Result<()> {
+    std::fs::write(path, encode_backup(state))
+        .with_context(|| format!("failed to write proxy backup: {}", path.display()))
+}
+
+/// 讀取備份檔；不存在或格式不符都回 `None`。
+fn read_backup(path: &Path) -> Option<SavedProxyState> {
+    decode_backup(&std::fs::read_to_string(path).ok()?)
+}
+
+/// 刪除備份檔；檔案本來就不存在視為成功。
+fn remove_backup(path: &Path) -> Result<()> {
+    match std::fs::remove_file(path) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e)
+            .with_context(|| format!("failed to remove proxy backup: {}", path.display())),
+        _ => Ok(()),
+    }
+}
+
+/// 代理是否啟用且指向 `target`。
+fn points_to(state: &SavedProxyState, target: &str) -> bool {
+    state.enable == 1 && state.server.as_deref() == Some(target)
+}
+
+/// 決定擷取開始時要存成「原設定」的狀態；現況已指向我們時不能把自己存進去。
+fn state_to_save(
+    current: SavedProxyState,
+    existing_backup: Option<SavedProxyState>,
+    target: &str,
+) -> SavedProxyState {
+    if !points_to(&current, target) {
+        return current;
+    }
+    existing_backup.unwrap_or(SavedProxyState {
+        enable: 0,
+        server: None,
+    })
+}
+
+/// 依 registry 現況與備份檔決定啟動清理的動作。
+fn decide_stale(
+    current: &SavedProxyState,
+    backup: Option<SavedProxyState>,
+    target: &str,
+) -> StaleAction {
+    match (points_to(current, target), backup) {
+        (true, Some(saved)) => StaleAction::Restore(saved),
+        (true, None) => StaleAction::Disable,
+        (false, Some(_)) => StaleAction::DropBackupOnly,
+        (false, None) => StaleAction::Nothing,
+    }
 }
 
 /// 啟用全系統 proxy 指向 `addr`，回傳 RAII guard，drop 時自動還原到啟動前狀態。
@@ -270,4 +363,130 @@ fn read_string(hkey: windows::Win32::System::Registry::HKEY, name: &str) -> Resu
         wide.pop();
     }
     String::from_utf16(&wide).context("REG_SZ UTF-16 解碼失敗")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const T: &str = "127.0.0.1:18080";
+
+    /// 建立測試用的代理狀態。
+    fn s(enable: u32, server: Option<&str>) -> SavedProxyState {
+        SavedProxyState {
+            enable,
+            server: server.map(str::to_owned),
+        }
+    }
+
+    #[test]
+    fn backup_roundtrip_enabled() {
+        let st = s(1, Some("127.0.0.1:7890"));
+        assert_eq!(encode_backup(&st), "enable=1\nserver=127.0.0.1:7890\n");
+        assert_eq!(decode_backup(&encode_backup(&st)), Some(st));
+    }
+
+    #[test]
+    fn backup_roundtrip_no_server() {
+        let st = s(0, None);
+        assert_eq!(encode_backup(&st), "enable=0\n");
+        assert_eq!(decode_backup(&encode_backup(&st)), Some(st));
+    }
+
+    #[test]
+    fn backup_roundtrip_disabled_with_server() {
+        let st = s(0, Some("127.0.0.1:7890"));
+        assert_eq!(decode_backup(&encode_backup(&st)), Some(st));
+    }
+
+    #[test]
+    fn backup_roundtrip_server_with_equals() {
+        let st = s(1, Some("http=1.2.3.4:80;https=1.2.3.4:443"));
+        assert_eq!(decode_backup(&encode_backup(&st)), Some(st));
+    }
+
+    #[test]
+    fn decode_accepts_crlf() {
+        assert_eq!(
+            decode_backup("enable=1\r\nserver=a:1\r\n"),
+            Some(s(1, Some("a:1")))
+        );
+    }
+
+    #[test]
+    fn decode_rejects_malformed() {
+        for bad in [
+            "",
+            "enable=x\n",
+            "server=a:1\n",
+            "enable=1\nfoo=bar\n",
+            "enable=1\nserver=a\nextra\n",
+        ] {
+            assert_eq!(decode_backup(bad), None, "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn backup_file_write_read_remove() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join(BACKUP_FILE_NAME);
+        assert_eq!(read_backup(&p), None);
+        write_backup(&p, &s(1, Some("a:1"))).unwrap();
+        assert_eq!(read_backup(&p), Some(s(1, Some("a:1"))));
+        remove_backup(&p).unwrap();
+        assert!(!p.exists());
+        remove_backup(&p).unwrap();
+    }
+
+    #[test]
+    fn read_backup_malformed_file_is_none() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join(BACKUP_FILE_NAME);
+        std::fs::write(&p, "garbage").unwrap();
+        assert_eq!(read_backup(&p), None);
+    }
+
+    #[test]
+    fn state_to_save_keeps_foreign_state() {
+        assert_eq!(state_to_save(s(1, Some("a:1")), None, T), s(1, Some("a:1")));
+    }
+
+    #[test]
+    fn state_to_save_reuses_existing_backup_when_already_ours() {
+        assert_eq!(
+            state_to_save(s(1, Some(T)), Some(s(1, Some("a:1"))), T),
+            s(1, Some("a:1"))
+        );
+    }
+
+    #[test]
+    fn state_to_save_falls_back_to_disabled_when_already_ours() {
+        assert_eq!(state_to_save(s(1, Some(T)), None, T), s(0, None));
+    }
+
+    #[test]
+    fn stale_ours_with_backup_restores() {
+        assert_eq!(
+            decide_stale(&s(1, Some(T)), Some(s(1, Some("a:1"))), T),
+            StaleAction::Restore(s(1, Some("a:1")))
+        );
+    }
+
+    #[test]
+    fn stale_backup_but_not_ours_drops_backup_only() {
+        assert_eq!(
+            decide_stale(&s(1, Some("b:2")), Some(s(1, Some("a:1"))), T),
+            StaleAction::DropBackupOnly
+        );
+    }
+
+    #[test]
+    fn stale_ours_without_backup_disables() {
+        assert_eq!(decide_stale(&s(1, Some(T)), None, T), StaleAction::Disable);
+    }
+
+    #[test]
+    fn stale_nothing() {
+        assert_eq!(decide_stale(&s(0, Some(T)), None, T), StaleAction::Nothing);
+    }
 }
