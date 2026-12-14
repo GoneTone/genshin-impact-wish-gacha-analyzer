@@ -44,10 +44,18 @@ fn encode_backup(state: &SavedProxyState) -> String {
     }
 }
 
-/// 解析備份檔內容；格式不符回 `None`。
+/// 解析備份檔內容；格式不符（含沒有結尾換行的截斷檔、`enable` 不是 0 或 1）回 `None`。
 fn decode_backup(text: &str) -> Option<SavedProxyState> {
+    if !text.ends_with('\n') {
+        return None;
+    }
     let mut lines = text.lines();
-    let enable = lines.next()?.strip_prefix("enable=")?.parse().ok()?;
+    let enable = lines
+        .next()?
+        .strip_prefix("enable=")?
+        .parse()
+        .ok()
+        .filter(|n| *n <= 1)?;
     let server = match lines.next() {
         Some(line) => Some(line.strip_prefix("server=")?.to_owned()),
         None => None,
@@ -58,8 +66,12 @@ fn decode_backup(text: &str) -> Option<SavedProxyState> {
     Some(SavedProxyState { enable, server })
 }
 
-/// 把代理狀態寫入備份檔。
+/// 把代理狀態寫入備份檔，上層資料夾不存在時建立。
 fn write_backup(path: &Path, state: &SavedProxyState) -> Result<()> {
+    if let Some(dir) = path.parent() {
+        std::fs::create_dir_all(dir)
+            .with_context(|| format!("failed to create proxy backup dir: {}", dir.display()))?;
+    }
     std::fs::write(path, encode_backup(state))
         .with_context(|| format!("failed to write proxy backup: {}", path.display()))
 }
@@ -99,15 +111,15 @@ fn state_to_save(
     })
 }
 
-/// 依 registry 現況與備份檔決定啟動清理的動作。
+/// 依 registry 現況與備份檔決定啟動清理的動作；備份本身指向我們時視同沒有備份。
 fn decide_stale(
     current: &SavedProxyState,
     backup: Option<SavedProxyState>,
     target: &str,
 ) -> StaleAction {
     match (points_to(current, target), backup) {
-        (true, Some(saved)) => StaleAction::Restore(saved),
-        (true, None) => StaleAction::Disable,
+        (true, Some(saved)) if !points_to(&saved, target) => StaleAction::Restore(saved),
+        (true, _) => StaleAction::Disable,
         (false, Some(_)) => StaleAction::DropBackupOnly,
         (false, None) => StaleAction::Nothing,
     }
@@ -132,7 +144,12 @@ pub fn apply(addr: &str) -> Result<SysProxyGuard> {
             None
         }
     };
-    write_state(1, Some(addr)).context("寫入代理設定失敗")?;
+    if let Err(e) = write_state(1, Some(addr)) {
+        if let Some(p) = &backup_path {
+            let _ = remove_backup(p);
+        }
+        return Err(e).context("寫入代理設定失敗");
+    }
     if let Err(e) = broadcast_change() {
         // Best-effort rollback so we don't leave a stale proxy setting.
         if write_state(saved.enable, saved.server.as_deref()).is_ok() {
@@ -173,8 +190,11 @@ pub fn cleanup_stale(target: &str) -> Result<bool> {
         StaleAction::DropBackupOnly | StaleAction::Nothing => false,
     };
     // 各情況都刪檔（已還原、registry 已被改過、或檔案解不開），免得每次啟動都卡著。
+    // 刪檔失敗不影響已完成的還原，只記 warning；下次啟動會再刪一次。
     if let Some(p) = &path {
-        remove_backup(p)?;
+        if let Err(e) = remove_backup(p) {
+            warn!(target: "proxy", error = %format!("{e:#}"), "proxy backup remove failed during stale cleanup");
+        }
     }
     Ok(changed)
 }
@@ -476,6 +496,9 @@ mod tests {
             "server=a:1\n",
             "enable=1\nfoo=bar\n",
             "enable=1\nserver=a\nextra\n",
+            "enable=1\nserver=127.0.0",
+            "enable=1",
+            "enable=7\n",
         ] {
             assert_eq!(decode_backup(bad), None, "{bad:?}");
         }
@@ -538,6 +561,22 @@ mod tests {
     #[test]
     fn stale_ours_without_backup_disables() {
         assert_eq!(decide_stale(&s(1, Some(T)), None, T), StaleAction::Disable);
+    }
+
+    #[test]
+    fn stale_backup_pointing_at_us_disables() {
+        assert_eq!(
+            decide_stale(&s(1, Some(T)), Some(s(1, Some(T))), T),
+            StaleAction::Disable
+        );
+    }
+
+    #[test]
+    fn write_backup_creates_missing_parent_dir() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("nested").join(BACKUP_FILE_NAME);
+        write_backup(&p, &s(0, None)).unwrap();
+        assert_eq!(read_backup(&p), Some(s(0, None)));
     }
 
     #[test]
