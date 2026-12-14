@@ -925,6 +925,7 @@ class GachaRepository extends Notifier<GachaState> {
 
     final mergedBanners = <String, List<GachaRecord>>{};
     final failed = <String>[];
+    final retentionGaps = <String>[];
     var totalNew = 0;
 
     for (final t in gachaTypes) {
@@ -933,30 +934,33 @@ class GachaRepository extends Notifier<GachaState> {
         GachaCategory.odes => GachaEndpoint.odes,
       };
       try {
-        final merged = await fetcher.fetchBannerWithMerge(
-          url: gachaUrl,
-          gachaType: t.gachaType,
-          endpoint: endpoint,
-          existing: existing.banners[t.gachaType] ?? const [],
-          primer: probe.primerPages[t.gachaType],
-          client: client,
-          onProgress: (p) {
-            if (!ref.mounted) return;
-            state = state.copyWith(
-              progress: FetchingBanner(
-                gachaType: t.gachaType,
-                displayName: t.nameKey,
-                pageIndex: p.pageIndex,
-                newRecordsSoFar: p.newRecordsSoFar,
-              ),
+        final (records: merged, :retentionGap) = await fetcher
+            .fetchBannerWithMerge(
+              url: gachaUrl,
+              gachaType: t.gachaType,
+              endpoint: endpoint,
+              existing: existing.banners[t.gachaType] ?? const [],
+              lastSynced: existing.lastUpdated,
+              primer: probe.primerPages[t.gachaType],
+              client: client,
+              onProgress: (p) {
+                if (!ref.mounted) return;
+                state = state.copyWith(
+                  progress: FetchingBanner(
+                    gachaType: t.gachaType,
+                    displayName: t.nameKey,
+                    pageIndex: p.pageIndex,
+                    newRecordsSoFar: p.newRecordsSoFar,
+                  ),
+                );
+              },
             );
-          },
-        );
         if (!ref.mounted) return;
         final newCount =
             merged.length - (existing.banners[t.gachaType]?.length ?? 0);
         totalNew += newCount < 0 ? 0 : newCount;
         mergedBanners[t.gachaType] = merged;
+        if (retentionGap) retentionGaps.add(t.nameKey);
       } on AuthExpiredException {
         rethrow;
       } on http.ClientException {
@@ -1022,6 +1026,7 @@ class GachaRepository extends Notifier<GachaState> {
         hoYoWikiImagesDownloaded: hoYoWikiImagesDownloaded,
         wirelessDebuggingLeftOn: _wirelessLeftOn,
         fromRecordUpdate: true,
+        retentionGapBanners: retentionGaps,
       ),
     );
   }

@@ -1429,6 +1429,15 @@
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
+  "progressRetentionGapHint": "⚠ Înregistrările nu au fost descărcate de peste 6 luni: {names}. Jocul păstrează doar înregistrările din ultimele 6 luni, așa că pot lipsi înregistrări din perioada intermediară.",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "progressCredentialReady": "URL-ul Wish History a fost obținut. Descărcarea Wish History începe când reveniți în această aplicație.",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"

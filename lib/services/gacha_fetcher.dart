@@ -154,11 +154,16 @@ class GachaFetcher {
 
   /// 對指定 banner 走完分頁 + merge：existing 是該 banner 的舊 desc list
   /// primer 若不為 null 則作為第一頁（避免 UID 探測重抓）
-  Future<List<GachaRecord>> fetchBannerWithMerge({
+  ///
+  /// 回傳合併後的記錄，以及這個卡池是否可能有官方已查不到的缺口（見
+  /// [hasRetentionGap]，[lastSynced] 為該帳號上次同步時間）。
+  Future<({List<GachaRecord> records, bool retentionGap})>
+  fetchBannerWithMerge({
     required GachaUrl url,
     required String gachaType,
     required GachaEndpoint endpoint,
     required List<GachaRecord> existing,
+    required DateTime lastSynced,
     required FetchedPage? primer,
     required void Function(FetchProgress) onProgress,
     required http.Client client,
@@ -171,6 +176,7 @@ class GachaFetcher {
     var endId = '0';
     var isFirstPage = true;
     var pageIndex = 1;
+    var reachedExisting = false;
 
     while (true) {
       final FetchedPage page;
@@ -207,7 +213,10 @@ class GachaFetcher {
         ),
       );
 
-      if (hitOld) break;
+      if (hitOld) {
+        reachedExisting = true;
+        break;
+      }
       if (page.length < _pageSize) break;
       endId = page.records.last.id;
       pageIndex++;
@@ -240,7 +249,25 @@ class GachaFetcher {
         );
       }
     }
-    return mergeBannerRecords(normalizedExisting, fresh);
+    final retentionGap = hasRetentionGap(
+      fresh: fresh,
+      existing: existing,
+      reachedExisting: reachedExisting,
+      lastSynced: lastSynced,
+      now: DateTime.now(),
+    );
+    if (retentionGap) {
+      _log.warning(
+        'banner=$gachaType retention gap: last sync ${lastSynced.toUtc()} '
+        'older than ${kOfficialRecordRetention.inDays}d and pagination never '
+        'reached existing records (fresh=${fresh.length} '
+        'existing=${existing.length})',
+      );
+    }
+    return (
+      records: mergeBannerRecords(normalizedExisting, fresh),
+      retentionGap: retentionGap,
+    );
   }
 
   /// 字串字典序比對；id 等長 19 字元 → 字典序 = 數值序

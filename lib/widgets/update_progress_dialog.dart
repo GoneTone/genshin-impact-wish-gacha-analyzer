@@ -384,6 +384,7 @@ class _Body extends StatelessWidget {
         :final hoyoWikiEntriesRefreshed,
         :final hoyoWikiStaleItemsPruned,
         :final wirelessDebuggingLeftOn,
+        :final retentionGapBanners,
       ) =>
         Column(
           mainAxisSize: MainAxisSize.min,
@@ -425,6 +426,15 @@ class _Body extends StatelessWidget {
                   failedBanners.map(resolveBannerName).join('、'),
                 ),
                 style: TextStyle(color: tokens.stateDanger),
+              ),
+            ],
+            if (retentionGapBanners.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.s),
+              Text(
+                l.progressRetentionGapHint(
+                  retentionGapBanners.map(resolveBannerName).join('、'),
+                ),
+                style: TextStyle(color: tokens.stateWarning),
               ),
             ],
             if (wirelessDebuggingLeftOn) ...[

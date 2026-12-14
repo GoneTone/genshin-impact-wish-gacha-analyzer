@@ -1429,6 +1429,15 @@
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
+  "progressRetentionGapHint": "⚠ Rekordy nie były pobierane od ponad 6 miesięcy: {names}. Gra przechowuje tylko rekordy z ostatnich 6 miesięcy, więc może brakować rekordów z okresu pomiędzy.",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "progressCredentialReady": "Uzyskano adres URL Wish History. Pobieranie Wish History rozpocznie się po powrocie do tej aplikacji.",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"

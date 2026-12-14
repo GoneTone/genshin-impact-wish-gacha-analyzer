@@ -346,4 +346,73 @@ void main() {
     ]);
     expect(out[4].gachaType, '400');
   });
+
+  group('hasRetentionGap', () {
+    final now = DateTime.utc(2026, 12, 14);
+    final oldSync = DateTime.utc(2026, 3, 1);
+    final fresh = [_off(10, DateTime(2026, 11, 1))];
+    final existing = [_off(1, DateTime(2026, 2, 1))];
+
+    test('沒碰到本機記錄且上次同步超過保留期 → true', () {
+      expect(
+        hasRetentionGap(
+          fresh: fresh,
+          existing: existing,
+          reachedExisting: false,
+          lastSynced: oldSync,
+          now: now,
+        ),
+        isTrue,
+      );
+    });
+
+    test('分頁有碰到本機記錄 → false', () {
+      expect(
+        hasRetentionGap(
+          fresh: fresh,
+          existing: existing,
+          reachedExisting: true,
+          lastSynced: oldSync,
+          now: now,
+        ),
+        isFalse,
+      );
+    });
+
+    test('上次同步仍在保留期內（池子久未抽後再抽）→ false', () {
+      expect(
+        hasRetentionGap(
+          fresh: fresh,
+          existing: existing,
+          reachedExisting: false,
+          lastSynced: DateTime.utc(2026, 9, 1),
+          now: now,
+        ),
+        isFalse,
+      );
+    });
+
+    test('沒抓到新記錄或本機無記錄 → false', () {
+      expect(
+        hasRetentionGap(
+          fresh: const [],
+          existing: existing,
+          reachedExisting: false,
+          lastSynced: oldSync,
+          now: now,
+        ),
+        isFalse,
+      );
+      expect(
+        hasRetentionGap(
+          fresh: fresh,
+          existing: const [],
+          reachedExisting: false,
+          lastSynced: oldSync,
+          now: now,
+        ),
+        isFalse,
+      );
+    });
+  });
 }
