@@ -1,5 +1,6 @@
 use anyhow::{Context, Result};
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use tracing::warn;
 use windows::core::HSTRING;
 use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_SUCCESS};
 use windows::Win32::Networking::WinInet::{
@@ -71,8 +72,9 @@ fn read_backup(path: &Path) -> Option<SavedProxyState> {
 /// 刪除備份檔；檔案本來就不存在視為成功。
 fn remove_backup(path: &Path) -> Result<()> {
     match std::fs::remove_file(path) {
-        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e)
-            .with_context(|| format!("failed to remove proxy backup: {}", path.display())),
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
+            Err(e).with_context(|| format!("failed to remove proxy backup: {}", path.display()))
+        }
         _ => Ok(()),
     }
 }
@@ -113,48 +115,99 @@ fn decide_stale(
 
 /// 啟用全系統 proxy 指向 `addr`，回傳 RAII guard，drop 時自動還原到啟動前狀態。
 ///
+/// 改 registry 前先把原設定寫進備份檔（`proxy_backup.txt`），擷取中途當掉時，下次啟動的
+/// `cleanup_stale` 能照備份還原。備份檔寫不進去只記 warning、照常擷取，當掉時退回「關閉代理」。
 /// 若任何步驟失敗會先嘗試回復到原本的 proxy 設定再傳播錯誤；
 /// 但若 `write_state` 之後的廣播失敗且 rollback 也失敗，
 /// registry 可能殘留本程式寫入的代理設定——此種極端情況依賴啟動時的 `cleanup_stale` 自我修復。
 pub fn apply(addr: &str) -> Result<SysProxyGuard> {
-    let saved = read_state().context("讀取原有代理設定失敗")?;
+    let current = read_state().context("讀取原有代理設定失敗")?;
+    let path = backup_path();
+    let existing = path.as_deref().ok().and_then(read_backup);
+    let saved = state_to_save(current, existing, addr);
+    let backup_path = match path.and_then(|p| write_backup(&p, &saved).map(|()| p)) {
+        Ok(p) => Some(p),
+        Err(e) => {
+            warn!(target: "proxy", error = %format!("{e:#}"), "proxy backup write failed; crash recovery will fall back to disabling the proxy");
+            None
+        }
+    };
     write_state(1, Some(addr)).context("寫入代理設定失敗")?;
     if let Err(e) = broadcast_change() {
         // Best-effort rollback so we don't leave a stale proxy setting.
-        let _ = write_state(saved.enable, saved.server.as_deref());
+        if write_state(saved.enable, saved.server.as_deref()).is_ok() {
+            if let Some(p) = &backup_path {
+                let _ = remove_backup(p);
+            }
+        }
         let _ = broadcast_change();
         return Err(e).context("廣播代理設定變更失敗");
     }
-    Ok(SysProxyGuard { saved: Some(saved) })
+    Ok(SysProxyGuard {
+        saved: Some(saved),
+        backup_path,
+    })
 }
 
-/// 若目前代理指向 `target`，則清除代理設定並廣播；否則不動作。
+/// 啟動時清理擷取中途當掉留下的代理設定，回傳是否動到 registry。
 ///
-/// 此函式用於程式崩潰後的殘留設定清理。
+/// 只有 registry 仍指向 `target` 才動 registry：有備份檔就照備份還原，沒有（舊版當掉）就關閉代理。
+/// registry 已不指向我們時代表使用者或其他工具改過，保留現況、只刪備份檔。
 pub fn cleanup_stale(target: &str) -> Result<bool> {
     let state = read_state().context("讀取代理設定失敗")?;
-    if state.enable == 1 && state.server.as_deref() == Some(target) {
-        write_state(0, None).context("清除代理設定失敗")?;
-        broadcast_change().context("廣播代理設定變更失敗")?;
-        Ok(true)
-    } else {
-        Ok(false)
+    let path = backup_path().ok();
+    let backup = path.as_deref().and_then(read_backup);
+    let changed = match decide_stale(&state, backup, target) {
+        StaleAction::Restore(saved) => {
+            write_state(saved.enable, saved.server.as_deref()).context("還原代理設定失敗")?;
+            broadcast_change().context("廣播代理設定變更失敗")?;
+            true
+        }
+        StaleAction::Disable => {
+            write_state(0, None).context("清除代理設定失敗")?;
+            broadcast_change().context("廣播代理設定變更失敗")?;
+            true
+        }
+        StaleAction::DropBackupOnly | StaleAction::Nothing => false,
+    };
+    // 解不開的備份檔也一併刪掉，免得每次啟動都卡著。
+    if let Some(p) = &path {
+        remove_backup(p)?;
     }
+    Ok(changed)
 }
 
-/// RAII guard：drop 時自動將代理設定恢復到 `saved` 的狀態。
+/// RAII guard：drop 時自動將代理設定恢復到 `saved` 的狀態，成功才刪備份檔。
 pub struct SysProxyGuard {
+    /// 擷取前的代理設定。
     saved: Option<SavedProxyState>,
+    /// 備份檔路徑；寫入失敗時為 `None`。
+    backup_path: Option<PathBuf>,
 }
 
 impl Drop for SysProxyGuard {
     fn drop(&mut self) {
         if let Some(saved) = self.saved.take() {
-            // Drop 不能 propagate 錯誤，以 let _ = 靜默忽略。
-            let _ = write_state(saved.enable, saved.server.as_deref());
+            match write_state(saved.enable, saved.server.as_deref()) {
+                Ok(()) => {
+                    if let Some(p) = &self.backup_path {
+                        if let Err(e) = remove_backup(p) {
+                            warn!(target: "proxy", error = %format!("{e:#}"), "proxy backup remove failed after restore");
+                        }
+                    }
+                }
+                Err(e) => {
+                    warn!(target: "proxy", error = %format!("{e:#}"), "proxy restore on capture stop failed; keeping backup for next startup");
+                }
+            }
             let _ = broadcast_change();
         }
     }
+}
+
+/// 備份檔的完整路徑。
+fn backup_path() -> Result<PathBuf> {
+    Ok(crate::ca::data_dir()?.join(BACKUP_FILE_NAME))
 }
 
 // ── 內部 helpers ───────────────────────────────────────────────────────────
