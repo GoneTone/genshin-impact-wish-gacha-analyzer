@@ -1429,6 +1429,15 @@
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
+  "progressRetentionGapHint": "⚠ Záznamy nebyly staženy déle než 6 měsíců: {names}. Hra uchovává záznamy jen za posledních 6 měsíců, takže záznamy z mezidobí mohou chybět.",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "progressCredentialReady": "URL Wish History bylo získáno. Stahování Wish History začne po návratu do této aplikace.",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"

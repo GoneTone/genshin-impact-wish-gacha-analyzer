@@ -1429,6 +1429,15 @@
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
+  "progressRetentionGapHint": "⚠ Records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "progressCredentialReady": "Got the Wish History URL. Fetching your Wish History starts when you return to this app.",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"

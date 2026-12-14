@@ -122,6 +122,7 @@ class UpdateCompleted extends UpdateProgress {
     this.hoyoWikiStaleItemsPruned = 0,
     this.wirelessDebuggingLeftOn = false,
     this.fromRecordUpdate = false,
+    this.retentionGapBanners = const [],
   });
 
   /// 本次更新新增的總紀錄數（update 流程用；import 流程為 0）。
@@ -153,6 +154,9 @@ class UpdateCompleted extends UpdateProgress {
 
   /// 是否來自「更新祈願紀錄」流程；匯入、更新物品資料、重抓圖片等流程為 false。
   final bool fromRecordUpdate;
+
+  /// 超過官方保留期未抓取、中間可能缺少記錄的 banner 名稱 key 列表（見 `hasRetentionGap`）。
+  final List<String> retentionGapBanners;
 }
 
 /// 更新失敗。

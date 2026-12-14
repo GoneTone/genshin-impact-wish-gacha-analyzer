@@ -1425,6 +1425,15 @@
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
+  "progressRetentionGapHint": "⚠ {names}超过 6 个月没有抓取记录。官方只保留 6 个月内的记录，中间这段期间可能缺少记录。",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "progressCredentialReady": "已获取祈愿记录网址，回到本 App 后就会开始抓取祈愿记录。",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"

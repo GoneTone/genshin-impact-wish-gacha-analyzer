@@ -1429,6 +1429,15 @@
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
+  "progressRetentionGapHint": "⚠ {names}: 6개월 넘게 기록을 가져오지 않았습니다. 공식 기록은 최근 6개월분만 보관되므로 그 사이의 기록이 누락되었을 수 있습니다.",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "progressCredentialReady": "기원 히스토리 URL을 가져왔습니다. 이 앱으로 돌아오면 기원 히스토리 가져오기를 시작합니다.",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"

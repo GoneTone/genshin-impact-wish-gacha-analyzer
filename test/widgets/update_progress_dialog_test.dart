@@ -200,4 +200,36 @@ void _registerOpenTests() {
     expect(find.byType(UpdateProgressDialog), findsNothing);
     expect(find.text('open'), findsOneWidget);
   });
+
+  group('保留期缺口提示', () {
+    testWidgets('retentionGapBanners 非空 → 顯示缺口提示並列出卡池名稱', (tester) async {
+      await _pumpDialog(
+        tester,
+        progress: UpdateCompleted(
+          totalNewRecords: 3,
+          failedBanners: const [],
+          updatedAt: DateTime.utc(2026),
+          hoYoWikiImagesDownloaded: 0,
+          retentionGapBanners: const [
+            'gachaTypeCharacter',
+            'gachaTypeStandard',
+          ],
+        ),
+      );
+      expect(find.textContaining('角色活動祈願、常駐祈願超過 6 個月沒有抓取記錄'), findsOneWidget);
+    });
+
+    testWidgets('retentionGapBanners 為空 → 不顯示缺口提示', (tester) async {
+      await _pumpDialog(
+        tester,
+        progress: UpdateCompleted(
+          totalNewRecords: 3,
+          failedBanners: const [],
+          updatedAt: DateTime.utc(2026),
+          hoYoWikiImagesDownloaded: 0,
+        ),
+      );
+      expect(find.textContaining('6 個月'), findsNothing);
+    });
+  });
 }

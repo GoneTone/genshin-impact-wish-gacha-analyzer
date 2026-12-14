@@ -1429,6 +1429,15 @@
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
+  "progressRetentionGapHint": "⚠ Записи не загружались более 6 месяцев: {names}. Игра хранит записи только за последние 6 месяцев, поэтому записи за промежуточный период могут отсутствовать.",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "progressCredentialReady": "URL Журнала Молитв получен. Загрузка истории молитв начнётся, когда вы вернётесь в приложение.",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"

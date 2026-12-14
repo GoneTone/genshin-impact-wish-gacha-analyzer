@@ -1067,6 +1067,11 @@
   "@progressLogConnectionLost": {"description": "Warning shown while the wireless debugging connection is lost and reconnecting"},
   "progressWirelessLeftOnHint": "無線偵錯仍是開啟的，可以到系統設定自行關閉。",
   "@progressWirelessLeftOnHint": {"description": "Completion hint when wireless debugging could not be turned off by the app"},
+  "progressRetentionGapHint": "⚠ {names}超過 6 個月沒有抓取記錄。官方只保留 6 個月內的記錄，中間這段期間可能缺少記錄。",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": { "names": { "type": "String" } }
+  },
   "progressCredentialReady": "已取得祈願記錄網址，回到本 App 後就會開始抓取祈願記錄。",
   "@progressCredentialReady": {"description": "Android waiting dialog text when the URL was found while the app was in the background"},
   "actionRedetectGame": "重新偵測",

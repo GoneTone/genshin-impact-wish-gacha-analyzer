@@ -1429,6 +1429,15 @@
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
+  "progressRetentionGapHint": "⚠ لم يتم جلب السجلات منذ أكثر من 6 أشهر: {names}. تحتفظ اللعبة بسجلات آخر 6 أشهر فقط، لذا قد تكون بعض سجلات الفترة الفاصلة مفقودة.",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "progressCredentialReady": "تم الحصول على رابط Wish History. سيبدأ جلب Wish History عند عودتك إلى هذا التطبيق.",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"

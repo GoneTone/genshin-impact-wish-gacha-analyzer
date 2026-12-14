@@ -173,6 +173,7 @@ void main() {
         gachaType: '301',
         endpoint: GachaEndpoint.gacha,
         existing: const [],
+        lastSynced: DateTime.utc(1970),
         primer: null,
         onProgress: (_) {},
         client: client,
@@ -193,6 +194,7 @@ void main() {
         gachaType: '2000',
         endpoint: GachaEndpoint.odes,
         existing: const [],
+        lastSynced: DateTime.utc(1970),
         primer: null,
         onProgress: (_) {},
         client: client,
@@ -216,15 +218,17 @@ void main() {
           lang: '',
         ),
       ];
-      final merged = await fetcher.fetchBannerWithMerge(
-        url: GachaUrl.parse(_baseUrl),
-        gachaType: '2000',
-        endpoint: GachaEndpoint.odes,
-        existing: existing,
-        primer: null,
-        onProgress: (_) {},
-        client: client,
-      );
+      final (records: merged, retentionGap: _) = await fetcher
+          .fetchBannerWithMerge(
+            url: GachaUrl.parse(_baseUrl),
+            gachaType: '2000',
+            endpoint: GachaEndpoint.odes,
+            existing: existing,
+            lastSynced: DateTime.utc(1970),
+            primer: null,
+            onProgress: (_) {},
+            client: client,
+          );
       expect(merged, hasLength(1));
       expect(merged.first.lang, 'zh-tw');
     });
@@ -244,19 +248,73 @@ void main() {
           lang: '',
         ),
       ];
-      final merged = await fetcher.fetchBannerWithMerge(
-        url: GachaUrl.parse(
-          'https://example.com/gacha_info/api/getBeyondGachaLog'
-          '?authkey=AAA&gacha_type=2000&end_id=0',
-        ),
-        gachaType: '2000',
-        endpoint: GachaEndpoint.odes,
-        existing: existing,
-        primer: null,
-        onProgress: (_) {},
-        client: client,
-      );
+      final (records: merged, retentionGap: _) = await fetcher
+          .fetchBannerWithMerge(
+            url: GachaUrl.parse(
+              'https://example.com/gacha_info/api/getBeyondGachaLog'
+              '?authkey=AAA&gacha_type=2000&end_id=0',
+            ),
+            gachaType: '2000',
+            endpoint: GachaEndpoint.odes,
+            existing: existing,
+            lastSynced: DateTime.utc(1970),
+            primer: null,
+            onProgress: (_) {},
+            client: client,
+          );
       expect(merged.first.lang, '');
+    });
+
+    group('保留期缺口', () {
+      const existingId = '1000000000000000050';
+      final existing = [
+        GachaRecord(
+          id: existingId,
+          uid: '801057625',
+          gachaType: '301',
+          name: 'x',
+          itemType: '武器',
+          rankType: 3,
+          time: DateTime(2025, 1, 1),
+          lang: 'zh-tw',
+        ),
+      ];
+
+      /// 以單頁回應 [ids] 跑一次抓取，回傳結果。
+      Future<({List<GachaRecord> records, bool retentionGap})> run(
+        List<String> ids,
+      ) {
+        final client = MockClient(
+          (req) async => req.url.queryParameters['end_id'] == '0'
+              ? _ok([for (final id in ids) _record(id: id, type: '301')])
+              : _ok(const []),
+        );
+        return GachaFetcher(rateLimit: Duration.zero).fetchBannerWithMerge(
+          url: GachaUrl.parse(_baseUrl),
+          gachaType: '301',
+          endpoint: GachaEndpoint.gacha,
+          existing: existing,
+          lastSynced: DateTime.utc(2025, 1, 2),
+          primer: null,
+          onProgress: (_) {},
+          client: client,
+        );
+      }
+
+      test('分頁抓完都沒碰到本機記錄 → 回報缺口、舊記錄保留', () async {
+        final result = await run([
+          '1000000000000000900',
+          '1000000000000000800',
+        ]);
+        expect(result.retentionGap, isTrue);
+        expect(result.records.map((r) => r.id), contains(existingId));
+        expect(result.records, hasLength(3));
+      });
+
+      test('分頁碰到本機記錄 → 不回報缺口', () async {
+        final result = await run(['1000000000000000900', existingId]);
+        expect(result.retentionGap, isFalse);
+      });
     });
 
     group('替代記錄（第三方匯入）', () {
@@ -293,16 +351,19 @@ void main() {
           endIds.add(endId);
           return _ok(pagesByEndId[endId] ?? const []);
         });
-        final merged = await GachaFetcher(rateLimit: Duration.zero)
-            .fetchBannerWithMerge(
-              url: GachaUrl.parse(_baseUrl),
-              gachaType: '301',
-              endpoint: GachaEndpoint.gacha,
-              existing: existing,
-              primer: null,
-              onProgress: (_) {},
-              client: client,
-            );
+        final (
+          records: merged,
+          retentionGap: _,
+        ) = await GachaFetcher(rateLimit: Duration.zero).fetchBannerWithMerge(
+          url: GachaUrl.parse(_baseUrl),
+          gachaType: '301',
+          endpoint: GachaEndpoint.gacha,
+          existing: existing,
+          lastSynced: DateTime.utc(1970),
+          primer: null,
+          onProgress: (_) {},
+          client: client,
+        );
         return (merged, endIds);
       }
 

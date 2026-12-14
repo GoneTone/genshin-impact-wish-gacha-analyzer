@@ -1429,6 +1429,15 @@
   "@progressWirelessLeftOnHint": {
     "description": "Completion hint when wireless debugging could not be turned off by the app"
   },
+  "progressRetentionGapHint": "⚠ Registri non recuperati da più di 6 mesi: {names}. Il gioco conserva solo i registri degli ultimi 6 mesi, quindi potrebbero mancare registri del periodo intermedio.",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "progressCredentialReady": "URL della Cronologia desideri ottenuto. Il recupero della tua Cronologia desideri inizia quando torni in questa app.",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"

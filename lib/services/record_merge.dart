@@ -68,6 +68,29 @@ int wallClockSecond(DateTime time) =>
         100 +
     time.second;
 
+/// 官方記錄 API 回傳的保留期（官方只提供約 6 個月內的記錄）。
+// shortcut: 以 180 天近似官方「6 個月」，官方公布確切天數時再校正。
+const kOfficialRecordRetention = Duration(days: 180);
+
+/// 判斷本次抓取與舊存檔之間，是否可能有一段官方已查不到的記錄缺口。
+///
+/// 同時成立才算：本次有抓到新記錄（[fresh]）、本機已有記錄（[existing]）、
+/// 分頁一路抓到最後都沒碰到本機已有的記錄（[reachedExisting] 為 false），且上次
+/// 同步 [lastSynced] 早於本次可查範圍起點（[now] − 保留期）。只看「沒碰到本機記錄」
+/// 會誤報「池子久未抽、近期才又抽」：上次同步若仍在保留期內，中間其實已被涵蓋。
+/// 保留期內沒抽（[fresh] 為空）時資料上無從判斷，回 false。
+bool hasRetentionGap({
+  required List<GachaRecord> fresh,
+  required List<GachaRecord> existing,
+  required bool reachedExisting,
+  required DateTime lastSynced,
+  required DateTime now,
+}) =>
+    fresh.isNotEmpty &&
+    existing.isNotEmpty &&
+    !reachedExisting &&
+    lastSynced.isBefore(now.subtract(kOfficialRecordRetention));
+
 /// 卡池內的排序：`time` 由新到舊（依牆鐘秒），同一秒依 `id` 由大到小。
 int compareRecordsNewestFirst(GachaRecord a, GachaRecord b) {
   final byTime = wallClockSecond(b.time).compareTo(wallClockSecond(a.time));
