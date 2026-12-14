@@ -260,7 +260,9 @@ begin
   CaParentDir := ExpandConstant('{userappdata}\genshin_impact_wish_gacha_analyzer');
   if not DelTree(CaParentDir + '\ca', True, True, True) then
     Log('uninstall: DelTree failed for ' + CaParentDir + '\ca');
-  // 上層資料夾只放 ca；空了才移除，RemoveDir 遇到非空資料夾會直接失敗。
+  // 擷取中途當掉留下的代理備份檔（rust/src/sys_proxy.rs 的 BACKUP_FILE_NAME）。
+  DeleteFile(CaParentDir + '\proxy_backup.txt');
+  // 上層資料夾只放 ca 與 proxy_backup.txt；空了才移除，RemoveDir 遇到非空資料夾會直接失敗。
   RemoveDir(CaParentDir);
 end;
 

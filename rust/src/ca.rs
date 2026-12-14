@@ -13,13 +13,17 @@ use tracing::{debug, warn};
 pub const EXPECTED_CN: &str = "Genshin Impact Wish Gacha Analyzer Root CA";
 pub const EXPECTED_ORG: &str = "GoneTone";
 
+/// 回傳 Rust 端自管的資料夾路徑 `%APPDATA%\genshin_impact_wish_gacha_analyzer\`，不會建立資料夾（由寫檔端自行建立）。
+/// 裡面只放 `ca\` 與代理備份檔 `proxy_backup.txt`；解除安裝程式（`installer.iss` 的 `RemoveCaArtifacts`）會刪這兩項，改路徑時要同步。
+pub fn data_dir() -> Result<PathBuf> {
+    let appdata = std::env::var("APPDATA").context("APPDATA environment variable not set")?;
+    Ok(PathBuf::from(appdata).join("genshin_impact_wish_gacha_analyzer"))
+}
+
 /// Returns `%APPDATA%\genshin_impact_wish_gacha_analyzer\ca\`, creating it if missing.
 /// The uninstaller (`RemoveCaArtifacts` in `scripts/build_installer/installer.iss`) deletes this folder; keep the path in sync.
 pub fn ca_dir() -> Result<PathBuf> {
-    let appdata = std::env::var("APPDATA").context("APPDATA environment variable not set")?;
-    let dir = PathBuf::from(appdata)
-        .join("genshin_impact_wish_gacha_analyzer")
-        .join("ca");
+    let dir = data_dir()?.join("ca");
     fs::create_dir_all(&dir)
         .with_context(|| format!("Failed to create CA directory: {}", dir.display()))?;
     Ok(dir)
