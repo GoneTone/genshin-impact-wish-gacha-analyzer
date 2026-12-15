@@ -8,6 +8,8 @@ import 'package:go_router/go_router.dart';
 import 'package:logging/logging.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:window_manager/window_manager.dart'
+    show WindowCloseRequestedEvent;
 
 import 'package:genshin_impact_wish_gacha_analyzer/app_info.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
@@ -89,16 +91,8 @@ Future<void> main(List<String> args) async {
       }
 
       if (Platform.isWindows) {
-        try {
-          final cleaned = await rust_capture.cleanupStaleProxy();
-          if (cleaned) {
-            Logger(
-              'app.startup',
-            ).info('cleanup_stale_proxy: stale proxy detected and reset');
-          }
-        } catch (e, st) {
-          Logger('app.startup').warning('cleanup_stale_proxy failed', e, st);
-        }
+        await _cleanupStaleProxy(Logger('app.startup'));
+        _restoreProxyOnWindowClose();
       }
 
       final gachaDir = Directory('${supportDir.path}/gacha_data');
@@ -134,6 +128,48 @@ Future<void> main(List<String> args) async {
       );
     },
   );
+}
+
+/// 還原擷取殘留的系統代理（只在 Windows 呼叫），結果記在 [log] 底下，失敗只記 warning 不拋；
+/// [cleanup] 供測試替換 Rust 呼叫。
+Future<void> _cleanupStaleProxy(
+  Logger log, {
+  Future<bool> Function() cleanup = rust_capture.cleanupStaleProxy,
+}) async {
+  try {
+    if (await cleanup()) {
+      log.info('cleanup_stale_proxy: stale proxy detected and reset');
+    }
+  } catch (e, st) {
+    log.warning('cleanup_stale_proxy failed', e, st);
+  }
+}
+
+/// 主視窗要關閉時先還原系統代理：擷取中的代理還原器存在 Rust static 裡，程序結束時不會執行，
+/// 不在這裡還原就要等下次開 App 才會清掉。
+///
+/// 不用 `AppLifecycleListener.onExitRequested`：引擎只在「最後一個頂層視窗」關閉時才問，
+/// 但外掛建立的隱藏 GDI+ 視窗也算頂層視窗，那條路永遠不會被呼叫。
+void _restoreProxyOnWindowClose() {
+  WindowStateKeeper.mainWindow?.addListener((event) async {
+    if (event case WindowCloseRequestedEvent(:final request)) {
+      // 標題列 ✕／Alt+F4 可延後，還原完才放行；強制關閉時 defer 回 null，只能盡量還原。
+      final decision = request.defer();
+      await restoreProxyBeforeClose(allowClose: decision?.accept);
+    }
+  });
+}
+
+/// 還原系統代理後呼叫 [allowClose] 放行關閉，還原失敗也照樣放行；[cleanup] 供測試替換 Rust 呼叫。
+@visibleForTesting
+Future<void> restoreProxyBeforeClose({
+  void Function()? allowClose,
+  Future<bool> Function() cleanup = rust_capture.cleanupStaleProxy,
+}) async {
+  final log = Logger('app.exit');
+  log.info('window close requested');
+  await _cleanupStaleProxy(log, cleanup: cleanup);
+  allowClose?.call();
 }
 
 /// 訂閱 Rust 端的 log stream，將每條 log 轉發到 Dart logging；只在 Windows 呼叫。
