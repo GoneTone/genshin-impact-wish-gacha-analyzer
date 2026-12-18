@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "S'ha obtingut l'URL de Wish History. L'obtenció del teu Wish History comença quan tornis a aquesta aplicació.",
+  "progressCredentialReady": "S'ha obtingut l'URL de Wish History. Preparant l'obtenció del teu Wish History...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

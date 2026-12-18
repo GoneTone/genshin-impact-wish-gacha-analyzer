@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "URL-адресу Wish History отримано. Завантаження історії розпочнеться, коли ви повернетеся до застосунку.",
+  "progressCredentialReady": "URL-адресу Wish History отримано. Підготовка до завантаження історії...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

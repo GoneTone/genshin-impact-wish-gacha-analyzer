@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "ได้ URL ประวัติการอธิษฐานแล้ว จะเริ่มดึงประวัติการอธิษฐานเมื่อคุณกลับมาที่แอปนี้",
+  "progressCredentialReady": "ได้ URL ประวัติการอธิษฐานแล้ว กำลังเตรียมดึงประวัติการอธิษฐาน...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

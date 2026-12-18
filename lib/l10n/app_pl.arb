@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "Uzyskano adres URL Wish History. Pobieranie Wish History rozpocznie się po powrocie do tej aplikacji.",
+  "progressCredentialReady": "Uzyskano adres URL Wish History. Przygotowywanie pobierania Wish History...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

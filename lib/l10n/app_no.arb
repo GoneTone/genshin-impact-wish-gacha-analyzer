@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "Fant URL-en til Wish History. Hentingen av Wish History starter når du går tilbake til denne appen.",
+  "progressCredentialReady": "Fant URL-en til Wish History. Gjør klar til å hente Wish History...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

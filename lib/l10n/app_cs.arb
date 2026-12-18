@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "URL Wish History bylo získáno. Stahování Wish History začne po návratu do této aplikace.",
+  "progressCredentialReady": "URL Wish History bylo získáno. Připravuje se stahování Wish History...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

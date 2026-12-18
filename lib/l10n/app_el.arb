@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "Βρέθηκε το URL ιστορικού ευχών. Η λήψη του ιστορικού ευχών θα ξεκινήσει όταν επιστρέψετε σε αυτή την εφαρμογή.",
+  "progressCredentialReady": "Βρέθηκε το URL ιστορικού ευχών. Προετοιμασία λήψης του ιστορικού ευχών...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
