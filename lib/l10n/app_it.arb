@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "URL della Cronologia desideri ottenuto. Il recupero della tua Cronologia desideri inizia quando torni in questa app.",
+  "progressCredentialReady": "URL della Cronologia desideri ottenuto. Preparazione del recupero della tua Cronologia desideri...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
