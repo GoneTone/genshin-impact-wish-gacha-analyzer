@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "기원 히스토리 URL을 가져왔습니다. 이 앱으로 돌아오면 기원 히스토리 가져오기를 시작합니다.",
+  "progressCredentialReady": "기원 히스토리 URL을 가져왔습니다. 기원 히스토리 가져오기를 준비하고 있습니다...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
