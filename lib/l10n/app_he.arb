@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "כתובת ה-URL של Wish History התקבלה. אחזור Wish History יתחיל כשתחזרו לאפליקציה.",
+  "progressCredentialReady": "כתובת ה-URL של Wish History התקבלה. מתכוננים לאחזר את Wish History...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
