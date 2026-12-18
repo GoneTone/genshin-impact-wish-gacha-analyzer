@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "Wensgeskiedenis-URL gekry. Die haal van jou wensgeskiedenis begin sodra jy na hierdie app terugkeer.",
+  "progressCredentialReady": "Wensgeskiedenis-URL gekry. Maak gereed om jou wensgeskiedenis te haal...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
