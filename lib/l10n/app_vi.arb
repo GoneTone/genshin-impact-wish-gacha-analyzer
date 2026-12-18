@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "Đã lấy được URL Lịch Sử Cầu Nguyện. Việc tải Lịch Sử Cầu Nguyện sẽ bắt đầu khi bạn quay lại ứng dụng này.",
+  "progressCredentialReady": "Đã lấy được URL Lịch Sử Cầu Nguyện. Đang chuẩn bị tải Lịch Sử Cầu Nguyện...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
