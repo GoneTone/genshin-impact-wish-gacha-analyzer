@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "URL:en till Wish History har tagits emot. Hämtningen av din Wish History startar när du går tillbaka till appen.",
+  "progressCredentialReady": "URL:en till Wish History har tagits emot. Förbereder hämtningen av din Wish History...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
