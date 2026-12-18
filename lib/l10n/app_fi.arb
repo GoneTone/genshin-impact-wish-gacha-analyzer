@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "Toivomushistorian URL-osoite löytyi. Toivomushistorian haku alkaa, kun palaat tähän sovellukseen.",
+  "progressCredentialReady": "Toivomushistorian URL-osoite löytyi. Valmistellaan toivomushistorian hakua...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
