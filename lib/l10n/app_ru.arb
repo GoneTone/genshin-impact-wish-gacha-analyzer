@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "URL Журнала Молитв получен. Загрузка истории молитв начнётся, когда вы вернётесь в приложение.",
+  "progressCredentialReady": "URL Журнала Молитв получен. Подготовка к загрузке истории молитв...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
