@@ -1434,7 +1434,7 @@
       }
     }
   },
-  "progressCredentialReady": "已获取祈愿记录网址，回到本 App 后就会开始抓取祈愿记录。",
+  "progressCredentialReady": "已获取祈愿记录网址，准备抓取祈愿记录...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
