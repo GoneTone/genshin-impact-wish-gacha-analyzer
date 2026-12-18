@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "URL за Wish History је добијен. Преузимање историје почиње када се вратите у ову апликацију.",
+  "progressCredentialReady": "URL за Wish History је добијен. Припрема преузимања историје...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
