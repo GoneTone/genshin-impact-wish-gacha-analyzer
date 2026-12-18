@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "祈願履歴の URL を取得しました。アプリに戻ると祈願履歴の取得を開始します。",
+  "progressCredentialReady": "祈願履歴の URL を取得しました。祈願履歴の取得を準備しています...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

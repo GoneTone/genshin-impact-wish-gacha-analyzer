@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "URL del historial de Gachapón obtenida. La descarga del historial de Gachapón empezará cuando vuelvas a esta app.",
+  "progressCredentialReady": "URL del historial de Gachapón obtenida. Preparando la descarga del historial de Gachapón...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

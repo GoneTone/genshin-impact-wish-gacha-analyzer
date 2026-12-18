@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "Dilek Geçmişi URL'si alındı. Bu uygulamaya döndüğünüzde Dilek Geçmişiniz alınmaya başlayacak.",
+  "progressCredentialReady": "Dilek Geçmişi URL'si alındı. Dilek Geçmişiniz alınmaya hazırlanıyor...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

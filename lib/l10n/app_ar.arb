@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "تم الحصول على رابط Wish History. سيبدأ جلب Wish History عند عودتك إلى هذا التطبيق.",
+  "progressCredentialReady": "تم الحصول على رابط Wish History. جارٍ التحضير لجلب Wish History...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

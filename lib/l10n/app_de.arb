@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "URL des Gebetsverlaufs erhalten. Der Abruf deines Gebetsverlaufs startet, sobald du zu dieser App zurückkehrst.",
+  "progressCredentialReady": "URL des Gebetsverlaufs erhalten. Abruf deines Gebetsverlaufs wird vorbereitet...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "URL-ul Wish History a fost obținut. Descărcarea Wish History începe când reveniți în această aplicație.",
+  "progressCredentialReady": "URL-ul Wish History a fost obținut. Se pregătește descărcarea Wish History...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

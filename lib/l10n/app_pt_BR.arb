@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "URL do Histórico de Orações obtido. A busca do seu Histórico de Orações começa quando você voltar para este app.",
+  "progressCredentialReady": "URL do Histórico de Orações obtido. Preparando a busca do seu Histórico de Orações...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

@@ -1072,7 +1072,7 @@
     "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
   },
-  "progressCredentialReady": "已取得祈願記錄網址，回到本 App 後就會開始抓取祈願記錄。",
+  "progressCredentialReady": "已取得祈願記錄網址，準備抓取祈願記錄...",
   "@progressCredentialReady": {"description": "Android waiting dialog text when the URL was found while the app was in the background"},
   "actionRedetectGame": "重新偵測",
   "@actionRedetectGame": {"description": "Button that checks again whether Genshin Impact is installed"},

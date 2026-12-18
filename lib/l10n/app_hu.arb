@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "Megvan a kívánságelőzmények URL-je. A kívánságelőzmények lekérése akkor indul, amikor visszatér az alkalmazásba.",
+  "progressCredentialReady": "Megvan a kívánságelőzmények URL-je. A kívánságelőzmények lekérésének előkészítése...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "URL de l'historique des vœux obtenue. La récupération de votre historique des vœux commencera à votre retour dans cette application.",
+  "progressCredentialReady": "URL de l'historique des vœux obtenue. Préparation de la récupération de votre historique des vœux...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },

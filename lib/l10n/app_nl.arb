@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "Wensgeschiedenis-URL opgehaald. Het ophalen van je wensgeschiedenis begint zodra je terugkeert naar deze app.",
+  "progressCredentialReady": "Wensgeschiedenis-URL opgehaald. Het ophalen van je wensgeschiedenis wordt voorbereid...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
