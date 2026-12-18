@@ -1438,7 +1438,7 @@
       }
     }
   },
-  "progressCredentialReady": "Got the Wish History URL. Fetching your Wish History starts when you return to this app.",
+  "progressCredentialReady": "Got the Wish History URL. Getting ready to fetch your Wish History...",
   "@progressCredentialReady": {
     "description": "Android waiting dialog text when the URL was found while the app was in the background"
   },
