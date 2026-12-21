@@ -980,18 +980,11 @@ void main() {
         tester.platformDispatcher.textScaleFactorTestValue = 1.3;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await pump(tester, const Size(360, 800), page, locale: locale);
-        if (name != 'banner') {
-          await scrollToEnd(tester);
-        } else {
-          // 表格與 Pager 在畫面外、按需才建構，首屏不會有任何溢出。
-          expectNoException(tester);
+        if (name == 'banner') {
           expect(find.byType(PityCard), findsNWidgets(2));
-          await tester.scrollUntilVisible(
-            find.byType(ItemTypeChartCard),
-            200,
-            scrollable: find.byType(Scrollable).first,
-          );
         }
+        // 卡池頁也要捲到底：記錄列表的篩選下拉選單在長語系、大字級時最容易溢出。
+        await scrollToEnd(tester);
       }, variant: TargetPlatformVariant.only(TargetPlatform.android));
     }
   }

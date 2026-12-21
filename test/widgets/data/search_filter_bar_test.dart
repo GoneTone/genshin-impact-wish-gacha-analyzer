@@ -256,4 +256,87 @@ void main() {
       });
     }
   });
+
+  group('dropdown width', () {
+    /// 寬 [width] 的篩選列，選取 5★ 與第一個類型，讓按鈕顯示較長的選項。
+    Widget bar(double width, Locale locale) => MaterialApp(
+      theme: buildDarkTheme(),
+      locale: locale,
+      localizationsDelegates: appLocalizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(
+        body: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: width,
+            child: SearchFilterBar(
+              state: const RecordFilterState(
+                filter: RecordFilter(rarity: RarityFilter.fiveStar),
+                sort: null,
+              ),
+              availableItemTypes: const [kItemKindCharacter, kItemKindWeapon],
+              onFilterChanged: (_) {},
+              onClear: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    // 手機直向 360 扣掉兩側 12 的頁面內距；長語系在 1.3 倍字級時選項比整列還寬。
+    for (final locale in AppLocalizations.supportedLocales) {
+      testWidgets('dropdowns stay inside a 336 bar at 1.3x text ($locale)', (
+        tester,
+      ) async {
+        tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await tester.pumpWidget(bar(336, locale));
+        expect(tester.takeException(), isNull);
+        for (final type in [
+          find.byType(DropdownButton<RarityFilter>),
+          find.byType(DropdownButton<String?>),
+        ]) {
+          expect(tester.getSize(type).width, lessThanOrEqualTo(336));
+        }
+      });
+    }
+
+    testWidgets('a dropdown that fits keeps its natural width', (tester) async {
+      await tester.pumpWidget(bar(900, const Locale('zh')));
+      // 放得下時不撐滿整列，維持原本依選項決定的寬度。
+      expect(
+        tester.getSize(find.byType(DropdownButton<RarityFilter>)).width,
+        lessThan(300),
+      );
+    });
+
+    testWidgets('the selected label is centred on the arrow', (tester) async {
+      await tester.pumpWidget(bar(900, const Locale('zh')));
+      final button = find.byType(DropdownButton<RarityFilter>);
+      final label = find.descendant(of: button, matching: find.text('只看 5★'));
+      final arrow = find.descendant(
+        of: button,
+        matching: find.byIcon(Icons.arrow_drop_down),
+      );
+      // 文字要維持一行的自然高度再置中；被撐成整個按鈕高時字會畫在頂端，比箭頭高。
+      expect(tester.getSize(label).height, lessThan(kMinInteractiveDimension));
+      expect(
+        tester.getCenter(label).dy,
+        closeTo(tester.getCenter(arrow).dy, 0.5),
+      );
+    });
+
+    testWidgets('the open menu still lists the full labels', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpWidget(bar(336, const Locale('de')));
+      await tester.tap(find.byType(DropdownButton<RarityFilter>));
+      await tester.pumpAndSettle();
+      final l = await AppLocalizations.delegate.load(const Locale('de'));
+      final full = l.filterRarityRankOnly(l.rarityStar(4));
+      final menuText = tester.widget<Text>(find.text(full).last);
+      expect(menuText.overflow, isNot(TextOverflow.ellipsis));
+      expect(tester.takeException(), isNull);
+    });
+  });
 }

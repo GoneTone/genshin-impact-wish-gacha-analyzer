@@ -111,43 +111,30 @@ class _SearchFilterBarState extends State<SearchFilterBar>
               onChanged: _onQueryChanged,
             ),
           ),
-          DropdownButton<RarityFilter>(
+          _dropdown<RarityFilter>(
+            maxWidth: constraints.maxWidth,
             value: widget.state.filter.rarity,
             onChanged: (v) {
               if (v != null) {
                 widget.onFilterChanged(widget.state.filter.copyWith(rarity: v));
               }
             },
-            items: [
-              DropdownMenuItem(
-                value: RarityFilter.all,
-                child: Text(l.filterRarityAll),
-              ),
-              DropdownMenuItem(
-                value: RarityFilter.fiveStar,
-                child: Text(l.filterRarityRankOnly(l.rarityStar(5))),
-              ),
-              DropdownMenuItem(
-                value: RarityFilter.fourStar,
-                child: Text(l.filterRarityRankOnly(l.rarityStar(4))),
-              ),
+            options: [
+              (RarityFilter.all, l.filterRarityAll),
+              (RarityFilter.fiveStar, l.filterRarityRankOnly(l.rarityStar(5))),
+              (RarityFilter.fourStar, l.filterRarityRankOnly(l.rarityStar(4))),
             ],
           ),
-          DropdownButton<String?>(
+          _dropdown<String?>(
+            maxWidth: constraints.maxWidth,
             value: widget.state.filter.itemType,
             onChanged: (v) {
               widget.onFilterChanged(widget.state.filter.copyWith(itemType: v));
             },
-            items: [
-              DropdownMenuItem<String?>(
-                value: null,
-                child: Text(l.filterKindAll),
-              ),
+            options: [
+              (null, l.filterKindAll),
               for (final t in widget.availableItemTypes)
-                DropdownMenuItem<String?>(
-                  value: t,
-                  child: Text(itemTypeKeyLabel(t, l)),
-                ),
+                (t, itemTypeKeyLabel(t, l)),
             ],
           ),
           if (widget.state.filter.hasAny)
@@ -161,6 +148,38 @@ class _SearchFilterBarState extends State<SearchFilterBar>
       ),
     );
   }
+
+  /// 篩選下拉選單，[options] 為（值, 顯示文字）。
+  ///
+  /// 寬度依選項決定但不超過 [maxWidth]（整列寬）：長語系在大字級時選項會比手機整列還寬，
+  /// 這時按鈕上的已選項目以「…」截斷，展開的清單仍顯示完整文字。
+  Widget _dropdown<T>({
+    required double maxWidth,
+    required T value,
+    required ValueChanged<T?> onChanged,
+    required List<(T, String)> options,
+  }) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: maxWidth),
+    child: IntrinsicWidth(
+      child: DropdownButton<T>(
+        isExpanded: true,
+        value: value,
+        onChanged: onChanged,
+        // 包 DropdownMenuItem 才會和原本一樣垂直置中；直接放 Text 會被撐成整個按鈕高、字貼在頂端。
+        selectedItemBuilder: (context) => [
+          for (final (v, label) in options)
+            DropdownMenuItem<T>(
+              value: v,
+              child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
+        ],
+        items: [
+          for (final (v, label) in options)
+            DropdownMenuItem<T>(value: v, child: Text(label)),
+        ],
+      ),
+    ),
+  );
 
   /// 小於此可用寬度時搜尋欄佔滿整行（和記錄卡片列同一個門檻）。
   static const double _narrowWidth = 600;
