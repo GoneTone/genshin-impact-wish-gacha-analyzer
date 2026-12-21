@@ -408,6 +408,82 @@ void main() {
       );
     });
 
+    /// 以 [size] 的畫面開啟帶 [desc] 說明的詳情，回傳說明的 [Html]。
+    Future<Finder> pumpDescAt(
+      WidgetTester tester,
+      Size size,
+      String desc,
+    ) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      final notifier = container.read(hoyowikiIndexProvider.notifier);
+      await seedIndex(
+        tester,
+        notifier,
+        name: 'X',
+        id: 'x1',
+        fetched: HoYoWikiEntryFetched(
+          iconUrl: 'https://cdn.hoyolab.com/x_icon.png',
+          page: HoYoWikiPageData(gallery: null, desc: desc, tags: const []),
+        ),
+      );
+      await tester.runAsync(() async {
+        await _touchFile(tempDir, 'x1_icon.png');
+      });
+      await pumpDialog(tester, _rec(name: 'X', gachaType: '301'));
+      expect(tester.takeException(), isNull);
+      return find.byType(Html);
+    }
+
+    /// 說明文字一行的高度（bodyMedium 字級 × 1.2 行高）。
+    double descLine(WidgetTester tester, Finder html) =>
+        Theme.of(tester.element(html)).textTheme.bodyMedium!.fontSize! * 1.2;
+
+    for (final (name, size, platform, capped) in [
+      ('phone portrait', const Size(360, 740), TargetPlatform.android, true),
+      ('narrow desktop', const Size(900, 800), TargetPlatform.windows, true),
+      ('phone landscape', const Size(740, 360), TargetPlatform.android, false),
+      ('desktop', const Size(1280, 800), TargetPlatform.windows, false),
+    ]) {
+      testWidgets(
+        'long desc is ${capped ? '' : 'not '}capped at four lines ($name)',
+        (tester) async {
+          final html = await pumpDescAt(
+            tester,
+            size,
+            '<p>${'Long description text. ' * 60}</p>',
+          );
+          final fourLines = descLine(tester, html) * 4;
+          if (capped) {
+            final box = tester.getSize(
+              find.ancestor(of: html, matching: find.byType(Scrollbar)).first,
+            );
+            expect(box.height, closeTo(fourLines, 0.5));
+          } else {
+            expect(tester.getSize(html).height, greaterThan(fourLines * 2));
+          }
+        },
+        variant: TargetPlatformVariant.only(platform),
+      );
+    }
+
+    testWidgets('short desc box shrinks to its text (phone portrait)', (
+      tester,
+    ) async {
+      final html = await pumpDescAt(
+        tester,
+        const Size(360, 740),
+        '<p>Short.</p>',
+      );
+      final box = tester.getSize(
+        find.ancestor(of: html, matching: find.byType(Scrollbar)).first,
+      );
+      expect(box.height, tester.getSize(html).height);
+      expect(box.height, lessThan(descLine(tester, html) * 2));
+      expect(find.byIcon(Icons.expand_more), findsNothing);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
     testWidgets('tags 3 個 → Wrap 內 3 個 Chip 顯示 label 文字', (tester) async {
       final notifier = container.read(hoyowikiIndexProvider.notifier);
       await seedIndex(

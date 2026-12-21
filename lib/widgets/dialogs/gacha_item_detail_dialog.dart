@@ -78,6 +78,12 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
   /// 水平滑動換圖的放手門檻：速度（dp/s）。
   static const double _swipeVelocity = 300;
 
+  /// 標題區說明文字的行高倍數（flutter_html 的 lineHeight）。
+  static const double _descLineHeight = 1.2;
+
+  /// 單欄時說明框的高度（行數，含底部漸層蓋住的部分）；超過時說明自帶捲動，把高度留給圖片。
+  static const int _descMaxLines = 4;
+
   /// 當前選中 chip 的 index；點 chip 或左右滑動時 setState 更新；超出範圍由 `clampedIndex` 收斂。
   int _selectedIndex = 0;
 
@@ -658,7 +664,12 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
                 // 用 2px 微距（小於最小 token AppSpacing.xs=4），名稱與說明貼得更近。
                 const SizedBox(height: 2),
                 _detailHtmlBlock(
-                  maxHeight: 120,
+                  maxHeight:
+                      MediaQuery.textScalerOf(
+                        context,
+                      ).scale(theme.textTheme.bodyMedium?.fontSize ?? 14) *
+                      _descLineHeight *
+                      _descMaxLines,
                   constrainHeight: !twoColumn,
                   // 壓低環境 DefaultTextStyle 的行高：flutter_html 以繼承的環境
                   // 行高當作區塊最小高度。單欄時標題區放在 dialog title，環境行高
@@ -677,7 +688,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
                             fontSize: FontSize(
                               theme.textTheme.bodyMedium?.fontSize ?? 14,
                             ),
-                            lineHeight: LineHeight.number(1.2),
+                            lineHeight: LineHeight.number(_descLineHeight),
                             color: tokens.textSecondary,
                             margin: Margins.zero,
                             padding: HtmlPaddings.zero,
