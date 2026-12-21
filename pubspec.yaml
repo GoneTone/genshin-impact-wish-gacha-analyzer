@@ -46,7 +46,7 @@ dependencies:
   in_app_update: ^5.0.0
   excel_community: 2.6.2
   material_ui: ^1.12.0
-  cupertino_ui: ^1.1.7
+  cupertino_ui: ^1.1.8
   in_app_review: ^2.0.12
   flutter_html_svg: ^3.0.0
   flutter_html_table: ^3.0.0
