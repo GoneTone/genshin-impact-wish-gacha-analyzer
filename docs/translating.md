@@ -34,9 +34,9 @@ Not sure where a text appears? Search for its name in the Traditional Chinese or
 ## Correct a translation
 
 1. Sign in to GitHub and open the file of your language in [`lib/l10n`](../lib/l10n).
-2. Press the pencil icon at the top right. The first time, GitHub asks you to make your own copy: press **Fork this repository**.
+2. Press the pencil icon at the top right of the file content. The first time, GitHub asks you to make your own copy: press **Fork this repository**.
 3. Change the text, then press **Commit changes...** and **Propose changes**.
-4. Press **Create pull request**, write briefly what you changed, and press **Create pull request** again.
+4. Write briefly what you changed, then press **Create pull request**. If you do not see a place to write, press **Create pull request** once first.
 
 That's it! We will look at your changes and add them to the app. They appear in the next version.
 
@@ -147,9 +147,9 @@ App 裡的文字都放在 [`lib/l10n`](../lib/l10n) 資料夾，一個語言一�
 ## 修正翻譯
 
 1. 登入 GitHub，在 [`lib/l10n`](../lib/l10n) 開啟您要修改的語言檔案。
-2. 按右上角的鉛筆圖示。第一次修改時，GitHub 會請您先建立一份自己的副本，按 **Fork this repository** 即可。
+2. 按檔案內容右上方的鉛筆圖示。第一次修改時，GitHub 會請您先建立一份自己的副本，按 **Fork this repository** 即可。
 3. 改好文字後，按 **Commit changes...**，再按 **Propose changes**。
-4. 按 **Create pull request**，簡單寫一下改了什麼，再按一次 **Create pull request** 送出。
+4. 簡單寫一下改了什麼，再按 **Create pull request** 送出。如果沒看到可以填寫的欄位，請先按一次 **Create pull request**。
 
 這樣就完成了！我們確認後會把您的修改加進 App，下一個版本就看得到。
 
