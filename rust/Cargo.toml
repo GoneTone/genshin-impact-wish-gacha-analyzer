@@ -27,7 +27,7 @@ x509-parser = "0.18.1"
 tempfile = "3.27.0"
 
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.62", features = [
+windows = { version = "0.101", features = [
     "Win32_Security_Cryptography",
     "Win32_Networking_WinInet",
     "Win32_System_Registry",

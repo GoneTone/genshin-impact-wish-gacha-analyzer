@@ -19,10 +19,10 @@ dependencies:
   share_plus: ^12.0.2
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.4
-  http: ^1.6.0
+  http: ^1.7.0
   path_provider: ^2.1.6
   shared_preferences: ^2.5.6
-  fl_chart: ^1.3.1
+  fl_chart: ^1.3.2
   intl: ^0.20.2
   logging: ^1.3.0
   package_info_plus: ^9.0.1
@@ -37,21 +37,21 @@ dependencies:
   super_clipboard: ^0.9.1
   synchronized: ^3.6.1+1
   googleapis: ^19.0.0
-  googleapis_auth: ^2.3.7
+  googleapis_auth: ^2.4.0
   flutter_secure_storage: ^10.3.4
   win32: ^5.15.0
   win32_registry: ^2.1.0
   google_sign_in: ^7.2.0
-  google_mobile_ads: ^9.2.0
+  google_mobile_ads: ^9.3.0
   in_app_update: ^5.0.0
   excel_community: 2.6.2
   material_ui: ^1.12.0
-  cupertino_ui: ^1.1.7
+  cupertino_ui: ^1.1.8
   in_app_review: ^2.0.12
   flutter_html_svg: ^3.0.0
   flutter_html_table: ^3.0.0
-  markdown: ^7.3.1
-  flutter_svg: ^2.5.1
+  markdown: ^7.4.0
+  flutter_svg: ^2.6.0
 
 dev_dependencies:
   flutter_test:
