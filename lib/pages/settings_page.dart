@@ -1411,26 +1411,26 @@ class _PrivacySection extends ConsumerWidget {
               color: tokens.textSecondary,
             ),
           ),
-          const SizedBox(height: AppSpacing.s),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: OutlinedButton(
-              key: const ValueKey('settings.adPrivacyOptionsButton'),
-              onPressed: () =>
-                  ref.read(adsProvider.notifier).showPrivacyOptions(),
-              child: Text(l.settingsAdPrivacyOptions),
-            ),
-          ),
         ],
         const SizedBox(height: AppSpacing.s),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: OutlinedButton(
-            key: const ValueKey('settings.privacyPolicyButton'),
-            onPressed: () =>
-                openExternalUrl(Uri.parse(AppRepo.privacyPolicyUrl)),
-            child: Text(l.settingsPrivacyPolicy),
-          ),
+        Wrap(
+          spacing: AppSpacing.s,
+          runSpacing: AppSpacing.s,
+          children: [
+            if (showAdPrivacy)
+              OutlinedButton(
+                key: const ValueKey('settings.adPrivacyOptionsButton'),
+                onPressed: () =>
+                    ref.read(adsProvider.notifier).showPrivacyOptions(),
+                child: Text(l.settingsAdPrivacyOptions),
+              ),
+            OutlinedButton(
+              key: const ValueKey('settings.privacyPolicyButton'),
+              onPressed: () =>
+                  openExternalUrl(Uri.parse(AppRepo.privacyPolicyUrl)),
+              child: Text(l.settingsPrivacyPolicy),
+            ),
+          ],
         ),
       ],
     );
