@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "Omskakeling het misluk, data onveranderd. Kontroleer asseblief jou netwerk en probeer weer.",
   "settingsDataLanguageUnifyPartialFailed": "Rekeninge wat nie omgeskakel kon word nie: {failed}. Hul data is onveranderd. Kontroleer asseblief jou netwerk en probeer weer.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "Databestuur",
   "settingsGameDir": "Speletjie-gids",
   "@settingsGameDir": {
