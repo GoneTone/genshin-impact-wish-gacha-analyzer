@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "Umwandlung fehlgeschlagen, Daten unverändert. Prüfe deine Netzwerkverbindung und versuche es erneut.",
   "settingsDataLanguageUnifyPartialFailed": "Konten mit fehlgeschlagener Umwandlung: {failed}. Ihre Daten sind unverändert. Prüfe deine Netzwerkverbindung und versuche es erneut.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "Datenverwaltung",
   "settingsGameDir": "Spielordner",
   "@settingsGameDir": {
