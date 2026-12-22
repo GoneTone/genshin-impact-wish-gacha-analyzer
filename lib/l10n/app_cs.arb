@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "Převod selhal, data zůstala beze změny. Zkontrolujte připojení k síti a zkuste to znovu.",
   "settingsDataLanguageUnifyPartialFailed": "Účty, které se nepodařilo převést: {failed}. Jejich data zůstala beze změny. Zkontrolujte připojení k síti a zkuste to znovu.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "Správa dat",
   "settingsGameDir": "Složka hry",
   "@settingsGameDir": {
