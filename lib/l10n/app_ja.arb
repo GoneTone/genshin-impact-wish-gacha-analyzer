@@ -1402,7 +1402,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "ワイヤレス デバッグに接続できません。ペア設定が無効になった可能性があります。もう一度ペア設定してください。それでも接続できない場合、このデバイスは自動読み取りに対応していない可能性があります。代わりに URL を手動で入力してください。",
+  "logUnavailableAdbFailed": "ワイヤレス デバッグに接続できません。キャンセルして、もう一度更新してください。何度試しても接続できない場合は、ペア設定が無効になった可能性があります。もう一度ペア設定してください。それでも接続できない場合、このデバイスは自動読み取りに対応していない可能性があります。代わりに URL を手動で入力してください。",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },

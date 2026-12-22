@@ -1402,7 +1402,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "No s'ha pogut connectar a la depuració sense fil. Potser la vinculació ha caducat; torna a vincular el dispositiu. Si continua sense funcionar, és possible que aquest dispositiu no admeti la lectura automàtica. Introdueix l'URL manualment.",
+  "logUnavailableAdbFailed": "No s'ha pogut connectar a la depuració sense fil. Cancel·la i torna a actualitzar. Si continua fallant, potser la vinculació ha caducat; torna a vincular el dispositiu. Si continua sense funcionar, és possible que aquest dispositiu no admeti la lectura automàtica. Introdueix l'URL manualment.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },
