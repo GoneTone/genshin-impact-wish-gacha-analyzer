@@ -9,6 +9,7 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/app_info.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/data/app_repo.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/localization_metadata.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/pages/settings_page.dart';
@@ -22,6 +23,8 @@ import 'package:genshin_impact_wish_gacha_analyzer/state/hoyowiki_index.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/platform.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/settings.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/theme/tokens.dart';
+import '../helpers/fake_url_launcher.dart';
 import '../helpers/no_game_dir.dart';
 
 /// 空 [GachaCapture] 替身，避免測試啟動真實 MITM session。
@@ -234,5 +237,74 @@ void main() {
       await tester.pump();
       expect(fake.privacyOptionsCalls, 1);
     });
+  });
+
+  group('Privacy policy', () {
+    const buttonKey = ValueKey('settings.privacyPolicyButton');
+
+    for (final android in [true, false]) {
+      testWidgets('tapping opens the policy page (android=$android)', (
+        tester,
+      ) async {
+        final launcher = installFakeUrlLauncher();
+        await pumpSettingsPage(
+          tester,
+          extraOverrides: [isAndroidProvider.overrideWithValue(android)],
+        );
+        expect(find.text('Privacy policy'), findsOneWidget);
+        await tester.ensureVisible(find.byKey(buttonKey));
+        await tester.pump();
+        await tester.tap(find.byKey(buttonKey));
+        await tester.pump();
+        expect(launcher.launched, [AppRepo.privacyPolicyUrl]);
+      });
+    }
+
+    // 測試字型比實際字型寬，直向放不下兩顆按鈕，剛好驗證換行。
+    for (final (name, size, android, sameRow) in [
+      ('phone portrait', const Size(412, 915), true, false),
+      ('phone landscape', const Size(915, 412), true, true),
+      ('desktop', const Size(1280, 800), false, false),
+    ]) {
+      testWidgets('sits last in the card without overflow on $name', (
+        tester,
+      ) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await pumpSettingsPage(
+          tester,
+          extraOverrides: [
+            isAndroidProvider.overrideWithValue(android),
+            adsProvider.overrideWith(
+              () => _FakeAdsController(
+                const AdsState(privacyOptionsRequired: true),
+              ),
+            ),
+          ],
+        );
+        await tester.ensureVisible(find.byKey(buttonKey));
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+        final rect = tester.getRect(find.byKey(buttonKey));
+        final previous = tester.getRect(
+          find.byKey(
+            ValueKey(
+              android
+                  ? 'settings.adPrivacyOptionsButton'
+                  : 'settings.maskUidInUiSwitch',
+            ),
+          ),
+        );
+        if (sameRow) {
+          expect(rect.top, previous.top);
+          expect(rect.left, previous.right + AppSpacing.s);
+        } else {
+          expect(rect.top, previous.bottom + AppSpacing.s);
+          expect(rect.left, previous.left);
+        }
+        expect(rect.right, lessThanOrEqualTo(size.width));
+      });
+    }
   });
 }

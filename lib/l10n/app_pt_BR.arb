@@ -505,6 +505,10 @@
   "@settingsAdPrivacyOptionsHint": {
     "description": "One-line explanation shown above the ad privacy options button."
   },
+  "settingsPrivacyPolicy": "Política de Privacidade",
+  "@settingsPrivacyPolicy": {
+    "description": "Button label in Settings > Privacy that opens the app's privacy policy page in the browser."
+  },
   "settingsAbout": "Cerca de",
   "settingsAboutVersion": "Versão {version}",
   "@settingsAboutVersion": {
