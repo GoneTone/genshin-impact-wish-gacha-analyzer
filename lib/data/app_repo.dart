@@ -16,6 +16,10 @@ class AppRepo {
   /// GitHub 建立新 Issue 的頁面 URL（範本選擇頁，無範本時直接進空白 Issue）。
   static const String newIssueUrl = '$githubUrl/issues/new/choose';
 
+  /// 隱私權政策頁面 URL（與 Google Play 上填的網址相同）。
+  static const String privacyPolicyUrl =
+      '$githubUrl/blob/master/docs/privacy-policy.md';
+
   /// GitHub REST API base URL。
   static const String apiBase = 'https://api.github.com/repos/$owner/$repo';
 }

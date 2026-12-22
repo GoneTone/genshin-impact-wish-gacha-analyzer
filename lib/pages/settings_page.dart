@@ -1365,7 +1365,7 @@ Future<void> _shareOrReport(
   await showExportResultDialog(ctx, success: false, message: l.shareFailed);
 }
 
-/// 隱私設定區塊：「遮蔽介面 UID」開關，以及 Android 在需要時顯示的「廣告隱私權選項」。
+/// 隱私設定區塊：「遮蔽介面 UID」開關、廣告隱私權選項（Android 且需要時）與隱私權政策連結。
 class _PrivacySection extends ConsumerWidget {
   /// 建立 [_PrivacySection]。
   const _PrivacySection();
@@ -1398,27 +1398,38 @@ class _PrivacySection extends ConsumerWidget {
     final showAdPrivacy =
         ref.watch(isAndroidProvider) &&
         ref.watch(adsProvider.select((s) => s.privacyOptionsRequired));
-    if (!showAdPrivacy) return maskSwitch;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         maskSwitch,
-        const SizedBox(height: AppSpacing.s),
-        Text(
-          l.settingsAdPrivacyOptionsHint,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: tokens.textSecondary,
+        if (showAdPrivacy) ...[
+          const SizedBox(height: AppSpacing.s),
+          Text(
+            l.settingsAdPrivacyOptionsHint,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: tokens.textSecondary,
+            ),
           ),
-        ),
+          const SizedBox(height: AppSpacing.s),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(
+              key: const ValueKey('settings.adPrivacyOptionsButton'),
+              onPressed: () =>
+                  ref.read(adsProvider.notifier).showPrivacyOptions(),
+              child: Text(l.settingsAdPrivacyOptions),
+            ),
+          ),
+        ],
         const SizedBox(height: AppSpacing.s),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: OutlinedButton(
-            key: const ValueKey('settings.adPrivacyOptionsButton'),
+            key: const ValueKey('settings.privacyPolicyButton'),
             onPressed: () =>
-                ref.read(adsProvider.notifier).showPrivacyOptions(),
-            child: Text(l.settingsAdPrivacyOptions),
+                openExternalUrl(Uri.parse(AppRepo.privacyPolicyUrl)),
+            child: Text(l.settingsPrivacyPolicy),
           ),
         ),
       ],

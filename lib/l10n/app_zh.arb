@@ -347,6 +347,10 @@
   "@settingsAdPrivacyOptionsHint": {
     "description": "One-line explanation shown above the ad privacy options button."
   },
+  "settingsPrivacyPolicy": "隱私權政策",
+  "@settingsPrivacyPolicy": {
+    "description": "Button label in Settings > Privacy that opens the app's privacy policy page in the browser."
+  },
   "settingsAbout": "關於",
   "settingsAboutVersion": "版本 {version}",
   "@settingsAboutVersion": {
