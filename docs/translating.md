@@ -9,7 +9,7 @@ Just want to report a mistranslation? [Open an issue](https://github.com/GoneTon
 ## Before you start
 
 - **Use Traditional Chinese as your first reference, then English.** The app is written in Traditional Chinese. If you do not read Chinese, translate from English.
-- **Use the official in-game names** for pools, item types and other game terms. If the game is not available in your language, keep the English names.
+- **Use the official in-game names** for pools, item types and other game terms. The [glossary](術語表.md) lists them for each language (its explanations are in Chinese). If the game is not available in your language, keep the English names.
 - **Match the tone and punctuation** of the other texts in the same language.
 
 ## Where the texts are
@@ -122,7 +122,7 @@ Thank you for your help!
 ## 開始之前
 
 - **請優先參考繁體中文，其次為英文。** App 的原文是繁體中文，看不懂中文的話再參考英文。
-- **遊戲用語請用官方譯名。** 卡池、類型等名稱請和遊戲裡一致；遊戲沒有您的語言時，請保留英文名稱。
+- **遊戲用語請用官方譯名。** 卡池、類型等名稱在各語言的官方譯名，可以查[術語表](術語表.md)。遊戲沒有您的語言時，請保留英文名稱。
 - **語氣和標點**請和同語言的其他文字一致。
 
 ## 文字放在哪裡
