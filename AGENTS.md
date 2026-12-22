@@ -26,6 +26,8 @@
 
 任何一項失敗就先修，不要用 `--no-verify` 跳過 hooks。
 
+**例外**：只改 `.md` 文件與 `docs/` 圖片、沒有動到程式碼或 App 內資源的提交，不用跑以上三項。
+
 不要主動 git push。
 
 ## YAGNI 原則（You Ain't Gonna Need It）
