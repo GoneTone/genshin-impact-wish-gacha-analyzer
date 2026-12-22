@@ -1449,7 +1449,7 @@ In `test/state/gacha_repository_hoyowiki_test.dart`, add a new group that verifi
       SharedPreferences.setMockInitialValues({});
       final storage = GachaStorage(tempDir);
       await storage.save(BannerStorage(
-        uid: '801057625',
+        uid: '800000005',
         lastUpdated: DateTime.utc(2026, 5, 26),
         banners: {
           '301': [
@@ -1657,7 +1657,7 @@ Append to `test/state/gacha_repository_hoyowiki_test.dart`:
 
       final storage = GachaStorage(tempDir);
       await storage.save(BannerStorage(
-        uid: '801057625',
+        uid: '800000005',
         lastUpdated: DateTime.utc(2026, 5, 26),
         banners: {
           '301': [_rec(id: '1', name: 'Hu Tao', gachaType: '301')],
@@ -1737,7 +1737,7 @@ Append to `test/state/gacha_repository_hoyowiki_test.dart`:
 
       final storage = GachaStorage(tempDir);
       await storage.save(BannerStorage(
-        uid: '801057625',
+        uid: '800000005',
         lastUpdated: DateTime.utc(2026, 5, 26),
         banners: {
           '301': [

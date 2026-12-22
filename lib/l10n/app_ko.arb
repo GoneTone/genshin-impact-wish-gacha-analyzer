@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "변환에 실패했습니다. 데이터는 변경되지 않았습니다. 연결을 확인한 후 다시 시도해 주세요.",
+  "settingsDataLanguageUnifyPartialFailed": "변환하지 못한 계정: {failed}개. 해당 데이터는 변경되지 않았습니다. 연결을 확인한 후 다시 시도해 주세요.",
   "settingsDataManagement": "데이터 관리",
   "settingsGameDir": "게임 폴더",
   "@settingsGameDir": {

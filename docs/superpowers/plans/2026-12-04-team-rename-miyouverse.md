@@ -85,7 +85,7 @@ git commit -m "feat(team): rename team to MiYouverse Lab and move to miyouverse.
 
 - [ ] **Step 1: 縮圖並存成新資產**
 
-來源：`C:\Users\p2902\.t3\userdata\attachments\200a221e-bc01-49f5-a4f3-bf28d16840da-2509d31c-5d16-4995-86b9-5cff117883fc.png`（1020×382 RGBA）。用 Pillow 以 LANCZOS 等比縮到高 192（寬 `round(1020*192/382)` = 513），存為 `assets/banners/miyouverse_banner.png`（`optimize=True`）。
+來源：`C:\Users\<使用者>\.t3\userdata\attachments\200a221e-bc01-49f5-a4f3-bf28d16840da-2509d31c-5d16-4995-86b9-5cff117883fc.png`（1020×382 RGBA）。用 Pillow 以 LANCZOS 等比縮到高 192（寬 `round(1020*192/382)` = 513），存為 `assets/banners/miyouverse_banner.png`（`optimize=True`）。
 驗證：重新開檔斷言 `size == (513, 192)` 且 `mode == 'RGBA'`。
 
 - [ ] **Step 2: `git rm assets/banners/genshin_info_banner.png`**（`pubspec.yaml` 列的是整個 `assets/banners/` 目錄，不需改）

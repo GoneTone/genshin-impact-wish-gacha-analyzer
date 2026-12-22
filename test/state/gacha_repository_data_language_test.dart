@@ -718,10 +718,15 @@ void main() {
 
     await container.read(settingsProvider.notifier).setDataLanguage('en-us');
 
-    final result = await notifier.unifyDataLanguage();
-    // 全部 skip → 聚合為零
+    final first = notifier.unifyDataLanguage();
+    // 進行中再呼叫要丟例外，不能回零結果讓畫面顯示「完成 0 筆」。
+    await expectLater(notifier.unifyDataLanguage(), throwsStateError);
+    final result = await first;
+    // 全部 skip → 聚合為零，並回報全部失敗
     expect(result.total, 0);
     expect(result.converted, 0);
+    expect(result.accounts, 1);
+    expect(result.allFailed, isTrue);
     // 資料保留原狀
     expect(
       container

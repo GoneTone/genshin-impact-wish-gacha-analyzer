@@ -1427,7 +1427,7 @@ GachaRecord _rec({
   String lang = 'en-us',
 }) => GachaRecord(
   id: id,
-  uid: '801057625',
+  uid: '800000005',
   gachaType: gachaType,
   name: name,
   itemType: 'Character',
@@ -1451,7 +1451,7 @@ void main() {
     // (`debugRunHoyoWikiOnly`) 或在測試中模擬已有 byUid + 跑 public API。
     final storage = GachaStorage(tempDir);
     await storage.save(BannerStorage(
-      uid: '801057625',
+      uid: '800000005',
       lastUpdated: DateTime.utc(2026, 5, 23),
       banners: {
         '301': [_rec(id: '1', name: 'Hu Tao', gachaType: '301')],
@@ -2038,7 +2038,7 @@ GachaRecord _rec({
   int rankType = 5,
 }) => GachaRecord(
   id: '1',
-  uid: '801057625',
+  uid: '800000005',
   gachaType: gachaType,
   name: name,
   itemType: 'Character',

@@ -24,7 +24,7 @@ GachaRecord _rec({
   String lang = 'en-us',
 }) => GachaRecord(
   id: id,
-  uid: '801057625',
+  uid: '800000005',
   gachaType: gachaType,
   name: name,
   itemType: 'Character',
@@ -44,7 +44,7 @@ void main() {
     final storage = GachaStorage(tempDir);
     await storage.save(
       BannerStorage(
-        uid: '801057625',
+        uid: '800000005',
         lastUpdated: DateTime.utc(2026, 5, 23),
         banners: {
           '301': [_rec(id: '1', name: 'Hu Tao', gachaType: '301')],
@@ -535,7 +535,7 @@ void main() {
     final storage = GachaStorage(tempDir);
     await storage.save(
       BannerStorage(
-        uid: '801057625',
+        uid: '800000005',
         lastUpdated: DateTime.utc(2026, 5, 23),
         banners: {
           '301': [
@@ -686,7 +686,7 @@ void main() {
       final storage = GachaStorage(tempDir);
       await storage.save(
         BannerStorage(
-          uid: '801057625',
+          uid: '800000005',
           lastUpdated: DateTime.utc(2026, 5, 26),
           banners: {
             '301': [
@@ -813,7 +813,7 @@ void main() {
       final storage = GachaStorage(tempDir);
       await storage.save(
         BannerStorage(
-          uid: '801057625',
+          uid: '800000005',
           lastUpdated: DateTime.utc(2026, 5, 26),
           banners: {
             '301': [_rec(id: '1', name: 'Hu Tao', gachaType: '301')],
@@ -945,7 +945,7 @@ void main() {
       final storage = GachaStorage(tempDir);
       await storage.save(
         BannerStorage(
-          uid: '801057625',
+          uid: '800000005',
           lastUpdated: DateTime.utc(2026, 5, 26),
           banners: {
             '301': [
@@ -1028,7 +1028,7 @@ void main() {
     final storage = GachaStorage(tempDir);
     await storage.save(
       BannerStorage(
-        uid: '801057625',
+        uid: '800000005',
         lastUpdated: DateTime.utc(2026, 5, 23),
         banners: {
           '301': [
@@ -1315,7 +1315,7 @@ void main() {
       final storage = GachaStorage(tempDir);
       await storage.save(
         BannerStorage(
-          uid: '801057625',
+          uid: '800000005',
           lastUpdated: DateTime.utc(2026, 6, 18),
           banners: {
             '301': [

@@ -124,14 +124,18 @@ List<RecordRow> filterRecordRows(List<RecordRow> rows, RecordFilter f) {
 }
 
 /// sort == null → 不排序，回傳 [...rows]（保留 records 原 desc by time 順序）。
-/// 主鍵相同時，二級鍵一律以 record.time desc fallback。
+/// 主鍵相同時，二級鍵一律以 record.time desc fallback；連時間都相同（同一次十連）時
+/// 維持抽取順序，所以要用穩定排序（`List.sort` 超過 32 筆就不穩定）。
 List<RecordRow> sortRecordRows(List<RecordRow> rows, TableSort? sort) {
   final out = [...rows];
   if (sort == null) return out;
   int Function(RecordRow, RecordRow) cmp;
   switch (sort.column) {
     case SortColumn.time:
-      cmp = (a, b) => a.record.time.compareTo(b.record.time);
+      cmp = (a, b) {
+        final byTime = a.record.time.compareTo(b.record.time);
+        return byTime != 0 ? byTime : a.totalIndex.compareTo(b.totalIndex);
+      };
     case SortColumn.name:
       cmp = (a, b) => a.record.name.compareTo(b.record.name);
     case SortColumn.kind:
@@ -145,10 +149,15 @@ List<RecordRow> sortRecordRows(List<RecordRow> rows, TableSort? sort) {
     case SortColumn.mainPity:
       cmp = (a, b) => a.mainPityIndex.compareTo(b.mainPityIndex);
   }
-  out.sort((a, b) {
-    final primary = sort.direction == SortDirection.asc ? cmp(a, b) : cmp(b, a);
-    if (primary != 0) return primary;
-    return b.record.time.compareTo(a.record.time);
-  });
+  mergeSort(
+    out,
+    compare: (a, b) {
+      final primary = sort.direction == SortDirection.asc
+          ? cmp(a, b)
+          : cmp(b, a);
+      if (primary != 0) return primary;
+      return b.record.time.compareTo(a.record.time);
+    },
+  );
   return out;
 }

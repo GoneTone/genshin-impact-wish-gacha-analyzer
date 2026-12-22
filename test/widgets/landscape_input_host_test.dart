@@ -150,11 +150,11 @@ void main() {
         _landscape,
         const TextField(
           autofocus: true,
-          decoration: InputDecoration(hintText: '800020450'),
+          decoration: InputDecoration(hintText: '800000004'),
         ),
       );
       expect(_pageOpen(), isTrue);
-      expect(find.text('800020450'), findsOneWidget);
+      expect(find.text('800000004'), findsOneWidget);
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
     testWidgets('hiding the keyboard closes the page like back', (

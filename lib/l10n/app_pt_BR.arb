@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Falha na conversão, os dados não foram alterados. Verifique sua conexão e tente novamente.",
+  "settingsDataLanguageUnifyPartialFailed": "Contas que não foi possível converter: {failed}. Os dados delas não foram alterados. Verifique sua conexão e tente novamente.",
   "settingsDataManagement": "Gerenciamento de dados",
   "settingsGameDir": "Pasta do jogo",
   "@settingsGameDir": {

@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Az átalakítás sikertelen, az adatok nem változtak. Ellenőrizze a hálózatot, és próbálja újra.",
+  "settingsDataLanguageUnifyPartialFailed": "Fiókok, amelyek átalakítása sikertelen: {failed}. Az adataik nem változtak. Ellenőrizze a hálózatot, és próbálja újra.",
   "settingsDataManagement": "Adatkezelés",
   "settingsGameDir": "Játékmappa",
   "@settingsGameDir": {

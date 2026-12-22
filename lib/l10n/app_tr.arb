@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Dönüştürme başarısız oldu; veriler değişmedi. Bağlantınızı kontrol edip tekrar deneyin.",
+  "settingsDataLanguageUnifyPartialFailed": "Dönüştürülemeyen hesap sayısı: {failed}. Bu hesapların verileri değişmedi. Bağlantınızı kontrol edip tekrar deneyin.",
   "settingsDataManagement": "Veri yönetimi",
   "settingsGameDir": "Oyun klasörü",
   "@settingsGameDir": {

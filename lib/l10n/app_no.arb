@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Konverteringen mislyktes. Dataene er uendret. Sjekk tilkoblingen og prøv igjen.",
+  "settingsDataLanguageUnifyPartialFailed": "Kontoer som ikke kunne konverteres: {failed}. Dataene deres er uendret. Sjekk tilkoblingen og prøv igjen.",
   "settingsDataManagement": "Databehandling",
   "settingsGameDir": "Spillmappe",
   "@settingsGameDir": {
@@ -569,7 +570,7 @@
       }
     }
   },
-  "pityDistance": "{n} trekk til garantert",
+  "pityDistance": "{n} trekk til garanti",
   "@pityDistance": {
     "placeholders": {
       "n": {
@@ -1670,7 +1671,7 @@
   "@settingsUnpairConfirmTitle": {
     "description": "Confirm dialog title for removing the pairing"
   },
-  "settingsUnpairConfirmBody": "Dette sletter appens tilkoblingsnøkkel og fjerner appens tillatelse til å slå trådløs feilsøking av og på. Du må koble sammen på nytt for å bruke trådløs feilsøking senere.",
+  "settingsUnpairConfirmBody": "Dette sletter appens sammenkoblingsnøkkel og fjerner appens tillatelse til å slå trådløs feilsøking av og på. Du må koble sammen på nytt for å bruke trådløs feilsøking senere.",
   "@settingsUnpairConfirmBody": {
     "description": "Confirm dialog body for removing the pairing"
   },
@@ -1694,7 +1695,7 @@
   "@settingsUnpairUnreachableRevokeHint": {
     "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
   },
-  "settingsUnpairLeftover": "Systemets liste Trådløs feilsøking → Sammenkoblede enheter viser fortsatt «{name}». Den kan ikke lenger koble til, så du kan la den stå; trykk på den og slett den hvis du vil fjerne den.",
+  "settingsUnpairLeftover": "Systemets liste Trådløs feilsøking → Tilkoblede enheter viser fortsatt «{name}». Den kan ikke lenger koble til, så du kan la den stå; trykk på den og slett den hvis du vil fjerne den.",
   "@settingsUnpairLeftover": {
     "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
     "placeholders": {
@@ -1703,7 +1704,7 @@
       }
     }
   },
-  "settingsUnpairLeftoverAlso": "Systemets liste Trådløs feilsøking → Sammenkoblede enheter viser også fortsatt «{name}»; trykk på den for å slette den.",
+  "settingsUnpairLeftoverAlso": "Systemets liste Trådløs feilsøking → Tilkoblede enheter viser også fortsatt «{name}»; trykk på den for å slette den.",
   "@settingsUnpairLeftoverAlso": {
     "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
     "placeholders": {

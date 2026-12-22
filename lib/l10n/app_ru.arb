@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Не удалось преобразовать, данные не изменены. Проверьте подключение и попробуйте снова.",
+  "settingsDataLanguageUnifyPartialFailed": "Не удалось преобразовать аккаунтов: {failed}. Их данные не изменены. Проверьте подключение и попробуйте снова.",
   "settingsDataManagement": "Управление данными",
   "settingsGameDir": "Папка игры",
   "@settingsGameDir": {
@@ -1085,7 +1086,7 @@
       }
     }
   },
-  "bannerTopRarityCountTitle": "Максимальная редкость по баннерам",
+  "bannerTopRarityCountTitle": "Кол-во высшей редкости по баннерам",
   "bannerTopRarityPullsSinceLast": "{n, plural, one{{n} крутка с последнего {star}} few{{n} крутки с последнего {star}} many{{n} круток с последнего {star}} other{{n} крутки с последнего {star}}}",
   "@bannerTopRarityPullsSinceLast": {
     "placeholders": {

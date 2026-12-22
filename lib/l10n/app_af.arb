@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Omskakeling het misluk, data onveranderd. Kontroleer asseblief jou netwerk en probeer weer.",
+  "settingsDataLanguageUnifyPartialFailed": "Rekeninge wat nie omgeskakel kon word nie: {failed}. Hul data is onveranderd. Kontroleer asseblief jou netwerk en probeer weer.",
   "settingsDataManagement": "Databestuur",
   "settingsGameDir": "Speletjie-gids",
   "@settingsGameDir": {
@@ -542,7 +543,7 @@
   "gameVersionsFuture": "Meer speletjies word dalk in die toekoms ondersteun...",
   "contributorsTitle": "Bydraers",
   "contributorsSubtitle": "Besondere dank aan die volgende vennote wat tot die ontwikkeling van hierdie sagteware bygedra het!",
-  "contributorsProjectLeader": "Projekmoderator",
+  "contributorsProjectLeader": "Projekleier",
   "contributorsTesters": "Toetsers",
   "contributorsGithubContributors": "GitHub-bydraers",
   "contributorsTranslationReviewer": "Vertaalkorrektors",

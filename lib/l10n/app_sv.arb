@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Konverteringen misslyckades; data har inte ändrats. Kontrollera anslutningen och försök igen.",
+  "settingsDataLanguageUnifyPartialFailed": "Konton som inte kunde konverteras: {failed}. Deras data har inte ändrats. Kontrollera anslutningen och försök igen.",
   "settingsDataManagement": "Datahantering",
   "settingsGameDir": "Spelmapp",
   "@settingsGameDir": {
@@ -1502,11 +1503,11 @@
   "@setupStepDevOptions": {
     "description": "Pairing guide step 1 title"
   },
-  "setupStepDevOptionsBody": "1. Öppna sidan Om i systemets Inställningar (till exempel \"Om telefonen\" eller \"Om surfplattan\")\n2. Leta upp \"Versionsnummer\" och tryck på det 7 gånger\n3. När du ser \"Nu är du en utvecklare\" går du tillbaka till den här appen",
+  "setupStepDevOptionsBody": "1. Öppna sidan Om i systemets Inställningar (till exempel \"Om telefonen\" eller \"Om surfplattan\")\n2. Leta upp \"Version\" (på vissa enheter \"Versionsnummer\") och tryck på det 7 gånger\n3. När du ser \"Nu är du en utvecklare\" går du tillbaka till den här appen",
   "@setupStepDevOptionsBody": {
     "description": "Pairing guide step 1 instructions. Keep the line breaks."
   },
-  "setupDevOptionsUndetected": "Utvecklaralternativ är fortfarande avstängda. Om systemet sa att inget mer behövdes när du tryckte på \"Versionsnummer\" (till exempel \"Du är redan utvecklare\") är huvudreglaget för Utvecklaralternativ avstängt. Öppna Utvecklaralternativ, aktivera reglaget högst upp och gå sedan tillbaka till den här appen.",
+  "setupDevOptionsUndetected": "Utvecklaralternativ är fortfarande avstängda. Om systemet sa att inget mer behövdes när du tryckte på \"Version\" eller \"Versionsnummer\" (till exempel \"Du är redan utvecklare\") är huvudreglaget för Utvecklaralternativ avstängt. Öppna Utvecklaralternativ, aktivera reglaget högst upp och gå sedan tillbaka till den här appen.",
   "@setupDevOptionsUndetected": {
     "description": "Pairing guide step 1 hint shown after the user returns to the app and developer options are still off: the entry can stay visible while the developer options switch is off, so tell them to turn that switch on."
   },
@@ -1670,7 +1671,7 @@
   "@settingsUnpairConfirmTitle": {
     "description": "Confirm dialog title for removing the pairing"
   },
-  "settingsUnpairConfirmBody": "Detta tar bort appens kopplingsnyckel och appens behörighet att slå på och av trådlös felsökning. Du måste parkoppla igen för att använda trådlös felsökning senare.",
+  "settingsUnpairConfirmBody": "Detta tar bort appens parkopplingsnyckel och appens behörighet att slå på och av trådlös felsökning. Du måste parkoppla igen för att använda trådlös felsökning senare.",
   "@settingsUnpairConfirmBody": {
     "description": "Confirm dialog body for removing the pairing"
   },

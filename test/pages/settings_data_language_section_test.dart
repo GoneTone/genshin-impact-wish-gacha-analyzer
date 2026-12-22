@@ -12,6 +12,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizati
 import 'package:genshin_impact_wish_gacha_analyzer/state/localization_metadata.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/pages/settings_page.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/cancellable_http_client.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/services/gacha_language_converter.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/gacha_storage.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/services/hoyowiki_index.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/gacha_capture.dart';
@@ -28,14 +29,31 @@ class _NullCapture implements GachaCapture {
       CaptureSession(result: Future.value(null), cancel: () async {});
 }
 
+/// [unifyDataLanguage] 固定回傳 [result] 的 repository 替身。
+class _UnifyRepo extends GachaRepository {
+  /// 建立替身。
+  _UnifyRepo(this.result);
+
+  /// 固定的轉換結果。
+  final LangConvertResult result;
+
+  @override
+  Future<LangConvertResult> unifyDataLanguage() async => result;
+}
+
 /// 建立並預熱 [ProviderContainer]（含所有 SettingsPage 所需 override）。
 ///
 /// 必須在 [WidgetTester.runAsync] 裡呼叫，以跳出 FakeAsync 讓 File I/O 正常完成。
-Future<ProviderContainer> _setupContainer(Directory tempDir) async {
+Future<ProviderContainer> _setupContainer(
+  Directory tempDir, {
+  LangConvertResult? unifyResult,
+}) async {
   final container = ProviderContainer(
     overrides: [
       gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
       noGameDirOverride,
+      if (unifyResult != null)
+        gachaRepositoryProvider.overrideWith(() => _UnifyRepo(unifyResult)),
       gachaCaptureProvider.overrideWithValue(_NullCapture()),
       cancellableHttpClientFactoryProvider.overrideWithValue(
         () => CancellableHttpClient(
@@ -111,4 +129,61 @@ void main() {
 
     expect(container.read(settingsProvider).dataLanguage, 'ja-jp');
   });
+
+  for (final (name, result, showsDone, showsPartial, showsFailed) in [
+    (
+      'success',
+      const LangConvertResult(converted: 3, accounts: 2),
+      true,
+      false,
+      false,
+    ),
+    (
+      'partial failure',
+      const LangConvertResult(converted: 3, accounts: 2, failedAccounts: 1),
+      true,
+      true,
+      false,
+    ),
+    (
+      'total failure',
+      const LangConvertResult(accounts: 2, failedAccounts: 2),
+      false,
+      false,
+      true,
+    ),
+  ]) {
+    testWidgets('unify reports $name', (tester) async {
+      SharedPreferences.setMockInitialValues({'pref.dataLanguage': 'en-us'});
+      late ProviderContainer container;
+      await tester.runAsync(() async {
+        container = await _setupContainer(tempDir, unifyResult: result);
+      });
+      addTearDown(container.dispose);
+      await tester.pumpWidget(_wrap(container));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      final l = await AppLocalizations.delegate.load(
+        const Locale('zh', 'Hant'),
+      );
+      final button = find.text(l.settingsDataLanguageUnify);
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      Finder has(String s) => find.textContaining(s);
+      expect(
+        has(l.settingsDataLanguageUnifyDone(3, 0)),
+        showsDone ? findsOneWidget : findsNothing,
+      );
+      expect(
+        has(l.settingsDataLanguageUnifyPartialFailed(1)),
+        showsPartial ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.text(l.settingsDataLanguageUnifyFailed),
+        showsFailed ? findsOneWidget : findsNothing,
+      );
+    });
+  }
 }

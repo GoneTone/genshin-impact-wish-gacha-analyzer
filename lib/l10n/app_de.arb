@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Umwandlung fehlgeschlagen, Daten unverändert. Prüfe deine Netzwerkverbindung und versuche es erneut.",
+  "settingsDataLanguageUnifyPartialFailed": "Konten mit fehlgeschlagener Umwandlung: {failed}. Ihre Daten sind unverändert. Prüfe deine Netzwerkverbindung und versuche es erneut.",
   "settingsDataManagement": "Datenverwaltung",
   "settingsGameDir": "Spielordner",
   "@settingsGameDir": {
@@ -1401,7 +1402,7 @@
   "@logUnavailableWirelessOff": {
     "description": "Reason shown when the app cannot turn on wireless debugging itself"
   },
-  "logUnavailableNetworkNotAllowed": "Dieses WLAN ist für Debugging über WLAN noch nicht zugelassen. Tippe in der Systemabfrage auf „Zulassen“ (setze das Häkchen bei „In diesem Netzwerk immer zulassen“, damit nicht erneut gefragt wird) und die App macht automatisch weiter. Falls du die Abfrage geschlossen hast, tippe auf „Erneut versuchen“.",
+  "logUnavailableNetworkNotAllowed": "Dieses WLAN ist für Debugging über WLAN noch nicht zugelassen. Tippe in der Systemabfrage auf „Zulassen“ (setze das Häkchen bei „Immer in diesem Netzwerk zulassen“, damit nicht erneut gefragt wird) und die App macht automatisch weiter. Falls du die Abfrage geschlossen hast, tippe auf „Erneut versuchen“.",
   "@logUnavailableNetworkNotAllowed": {
     "description": "Reason shown when the current Wi-Fi is not yet allowed for wireless debugging"
   },

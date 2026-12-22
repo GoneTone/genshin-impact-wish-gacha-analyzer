@@ -1192,7 +1192,7 @@ Expected: `All tests passed!`（既有測試斷言 final state、不依賴 progr
     final storage = GachaStorage(tempDir);
     await storage.save(
       BannerStorage(
-        uid: '801057625',
+        uid: '800000005',
         lastUpdated: DateTime.utc(2026, 5, 23),
         banners: {
           '301': [
@@ -1298,7 +1298,7 @@ Expected: `All tests passed!`（既有測試斷言 final state、不依賴 progr
     final storage = GachaStorage(tempDir);
     await storage.save(
       BannerStorage(
-        uid: '801057625',
+        uid: '800000005',
         lastUpdated: DateTime.utc(2026, 5, 23),
         banners: {
           '301': [

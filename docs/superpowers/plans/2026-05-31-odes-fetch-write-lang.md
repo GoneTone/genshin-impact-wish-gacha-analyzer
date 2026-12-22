@@ -88,7 +88,7 @@ git commit -m "feat(gacha): expose lang getter on GachaUrl"
     test('頌願無 lang 時，以 fallbackLang 補上', () {
       final json = {
         'id': '1761240000000038925',
-        'uid': '801057625',
+        'uid': '800000005',
         'item_type': '裝扮套裝',
         'item_name': '女性裝扮·「燭影狂歡夜」',
         'rank_type': '5',
@@ -105,7 +105,7 @@ git commit -m "feat(gacha): expose lang getter on GachaUrl"
 
     test('API 已帶 lang 時，fallbackLang 被忽略', () {
       final json = {
-        'uid': '801057625',
+        'uid': '800000005',
         'gacha_type': '200',
         'time': '2025-09-23 21:27:37',
         'name': '討龍英傑譚',
@@ -130,7 +130,7 @@ git commit -m "feat(gacha): expose lang getter on GachaUrl"
     test('只改 lang，其餘欄位不變', () {
       final original = GachaRecord(
         id: '1',
-        uid: '801057625',
+        uid: '800000005',
         gachaType: '2000',
         name: 'x',
         itemType: '裝扮套裝',
@@ -152,7 +152,7 @@ git commit -m "feat(gacha): expose lang getter on GachaUrl"
     test('不傳 lang 則沿用原值', () {
       final original = GachaRecord(
         id: '1',
-        uid: '801057625',
+        uid: '800000005',
         gachaType: '2000',
         name: 'x',
         itemType: '裝扮套裝',
@@ -246,7 +246,7 @@ git commit -m "feat(gacha): add fallbackLang and copyWith to GachaRecord"
       final mock = MockClient(
         (req) async => _ok([
           {
-            'uid': '801057625',
+            'uid': '800000005',
             'op_gacha_type': '20021',
             'item_id': '265044',
             'count': '1',
@@ -333,7 +333,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/models/gacha_record.dart';
       final existing = [
         GachaRecord(
           id: '50',
-          uid: '801057625',
+          uid: '800000005',
           gachaType: '2000',
           name: 'x',
           itemType: '裝扮套裝',
@@ -361,7 +361,7 @@ import 'package:genshin_impact_wish_gacha_analyzer/models/gacha_record.dart';
       final existing = [
         GachaRecord(
           id: '50',
-          uid: '801057625',
+          uid: '800000005',
           gachaType: '2000',
           name: 'x',
           itemType: '裝扮套裝',

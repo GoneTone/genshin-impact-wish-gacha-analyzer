@@ -15,6 +15,12 @@ class RecordFilterState {
   /// 目前的排序設定；null 表示依預設順序（id 降序）。
   final TableSort? sort;
 
+  /// 選中的物品類型不在 [available] 裡時（切換帳號、記錄改了語言）視為不限類型；其餘條件不變。
+  RecordFilterState withAvailableItemTypes(List<String> available) =>
+      filter.itemType == null || available.contains(filter.itemType)
+      ? this
+      : RecordFilterState(filter: filter.copyWith(itemType: null), sort: sort);
+
   /// 複製並選擇性覆蓋 [filter]，sort 保持不變。
   RecordFilterState copyWith({RecordFilter? filter}) =>
       RecordFilterState(filter: filter ?? this.filter, sort: sort);

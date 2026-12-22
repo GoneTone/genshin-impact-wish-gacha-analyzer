@@ -126,7 +126,7 @@ Google Cloud 的 Android OAuth 用戶端一筆只能填一個 SHA-1。在雲端�
 
 ### 4.7 新 App 圖示（全平台）
 
-- 來源：使用者 2026-11-23 提供的星形圖示（`C:\Users\p2902\.t3\userdata\attachments\e5876792-ebce-4c0e-b110-5aaa3874cab1-919bc609-e458-4b4b-b6d5-4c30a98d734a.png`，1024×1024，圓角外是白色）。造型由使用者決定，不再改。
+- 來源：使用者 2026-11-23 提供的星形圖示（`C:\Users\<使用者>\.t3\userdata\attachments\e5876792-ebce-4c0e-b110-5aaa3874cab1-919bc609-e458-4b4b-b6d5-4c30a98d734a.png`，1024×1024，圓角外是白色）。造型由使用者決定，不再改。
 - 處理（比照鳴潮 4.7）：從四個角 flood fill 偏亮像素（含反鋸齒邊，再外擴 3px），每一列用該列其餘深色背景的中位數補滿。背景是垂直漸層、左右一致，補完沒有接縫；主體不動。2026-11-23 已試做並經使用者看過預覽。
 - 取代 `tool/app_icon_source.png`，執行擴充後的 `dart run tool/generate_app_icons.dart` 重產：App 內 UI、Windows `.ico`、legacy mipmap、自適應圖示、Play 512 px、Android 12 以下啟動畫面圖示；再跑 `dart run flutter_native_splash:create`。
 - 自適應圖示照筆記第 38 節：前景是整張圖縮進中央 72dp 可見區、外圍用邊緣像素延伸到 108dp，不去背；背景色取圖的深藍。比例用圓形與方圓形遮罩的預覽決定。

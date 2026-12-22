@@ -135,7 +135,7 @@ void main() {
   group('WishRecord.fromApiJson', () {
     test('解析典型 zh-tw API 回傳', () {
       final json = {
-        'uid': '801057625',
+        'uid': '800000005',
         'gacha_type': '200',
         'item_id': '',
         'count': '1',
@@ -148,7 +148,7 @@ void main() {
       };
       final record = WishRecord.fromApiJson(json);
       expect(record.id, '1758632760000221425');
-      expect(record.uid, '801057625');
+      expect(record.uid, '800000005');
       expect(record.gachaType, '200');
       expect(record.name, '討龍英傑譚');
       expect(record.itemType, '武器');
@@ -163,7 +163,7 @@ void main() {
     test('toStorageJson / fromStorageJson roundtrip', () {
       final original = WishRecord(
         id: '1758632760000221425',
-        uid: '801057625',
+        uid: '800000005',
         gachaType: '200',
         name: '討龍英傑譚',
         itemType: '武器',
@@ -329,7 +329,7 @@ git commit -m "Add WishRecord model with WishItemKind and JSON serde"
     test('serialize/deserialize 保留 5 個 banner key', () {
       final record = WishRecord(
         id: '1',
-        uid: '801057625',
+        uid: '800000005',
         gachaType: '301',
         name: '雷電將軍',
         itemType: '角色',
@@ -339,7 +339,7 @@ git commit -m "Add WishRecord model with WishItemKind and JSON serde"
         lang: 'zh-tw',
       );
       final original = BannerStorage(
-        uid: '801057625',
+        uid: '800000005',
         lastUpdated: DateTime.utc(2026, 5, 9, 3, 30),
         banners: {
           '301': [record],
@@ -351,7 +351,7 @@ git commit -m "Add WishRecord model with WishItemKind and JSON serde"
       );
 
       final json = original.toJson();
-      expect(json['uid'], '801057625');
+      expect(json['uid'], '800000005');
       expect(json['last_updated'], '2026-05-09T03:30:00.000Z');
       expect((json['banners'] as Map)['301'], hasLength(1));
 
@@ -733,7 +733,7 @@ void main() {
 
   WishRecord makeRecord(String id) => WishRecord(
         id: id,
-        uid: '801057625',
+        uid: '800000005',
         gachaType: '301',
         name: 'x',
         itemType: '角色',
@@ -745,7 +745,7 @@ void main() {
 
   test('save → load roundtrip', () async {
     final original = BannerStorage(
-      uid: '801057625',
+      uid: '800000005',
       lastUpdated: DateTime.utc(2026, 5, 9),
       banners: {
         '301': [makeRecord('1')],
@@ -757,9 +757,9 @@ void main() {
     );
     await storage.save(original);
 
-    final loaded = await storage.load('801057625');
+    final loaded = await storage.load('800000005');
     expect(loaded, isNotNull);
-    expect(loaded!.uid, '801057625');
+    expect(loaded!.uid, '800000005');
     expect(loaded.banners['301']!.first.id, '1');
   });
 
@@ -778,12 +778,12 @@ void main() {
   });
 
   test('saveCapturedUrl / loadCapturedUrl / deleteCapturedUrl', () async {
-    await storage.saveCapturedUrl('801057625', 'https://example.com/gacha');
-    expect(await storage.loadCapturedUrl('801057625'),
+    await storage.saveCapturedUrl('800000005', 'https://example.com/gacha');
+    expect(await storage.loadCapturedUrl('800000005'),
         'https://example.com/gacha');
 
-    await storage.deleteCapturedUrl('801057625');
-    expect(await storage.loadCapturedUrl('801057625'), isNull);
+    await storage.deleteCapturedUrl('800000005');
+    expect(await storage.loadCapturedUrl('800000005'), isNull);
   });
 
   test('save 用 atomic rename：失敗不破壞舊檔', () async {
@@ -918,7 +918,7 @@ const _baseUrl =
     '?authkey=AAAA&lang=zh-tw&region=os_asia&gacha_type=301&page=1&size=20&end_id=0';
 
 Map<String, dynamic> _record({required String id, required String type}) => {
-      'uid': '801057625',
+      'uid': '800000005',
       'gacha_type': type,
       'item_id': '',
       'count': '1',

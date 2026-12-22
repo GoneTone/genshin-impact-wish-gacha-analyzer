@@ -23,7 +23,7 @@ void main() {
 
   GachaRecord makeRecord(String id) => GachaRecord(
     id: id,
-    uid: '801057625',
+    uid: '800000005',
     gachaType: '301',
     name: 'x',
     itemType: '角色',
@@ -34,7 +34,7 @@ void main() {
 
   test('save → load roundtrip', () async {
     final original = BannerStorage(
-      uid: '801057625',
+      uid: '800000005',
       lastUpdated: DateTime.utc(2026, 5, 9),
       banners: {
         '301': [makeRecord('1')],
@@ -46,9 +46,9 @@ void main() {
     );
     await storage.save(original);
 
-    final loaded = await storage.load('801057625');
+    final loaded = await storage.load('800000005');
     expect(loaded, isNotNull);
-    expect(loaded!.uid, '801057625');
+    expect(loaded!.uid, '800000005');
     expect(loaded.banners['301']!.first.id, '1');
   });
 
@@ -57,13 +57,13 @@ void main() {
   });
 
   test('load 損毀的 JSON → 拋 FormatException，主 isolate 記 severe log', () async {
-    await File('${tempDir.path}/801057625.json').writeAsString('{not json');
+    await File('${tempDir.path}/800000005.json').writeAsString('{not json');
     final records = <LogRecord>[];
     final sub = Logger.root.onRecord.listen(records.add);
     addTearDown(sub.cancel);
 
     await expectLater(
-      storage.load('801057625'),
+      storage.load('800000005'),
       throwsA(isA<FormatException>()),
     );
 
@@ -85,14 +85,14 @@ void main() {
   });
 
   test('saveCapturedUrl / loadCapturedUrl / deleteCapturedUrl', () async {
-    await storage.saveCapturedUrl('801057625', 'https://example.com/gacha');
+    await storage.saveCapturedUrl('800000005', 'https://example.com/gacha');
     expect(
-      await storage.loadCapturedUrl('801057625'),
+      await storage.loadCapturedUrl('800000005'),
       'https://example.com/gacha',
     );
 
-    await storage.deleteCapturedUrl('801057625');
-    expect(await storage.loadCapturedUrl('801057625'), isNull);
+    await storage.deleteCapturedUrl('800000005');
+    expect(await storage.loadCapturedUrl('800000005'), isNull);
   });
 
   test('save 用 atomic rename：失敗不破壞舊檔', () async {

@@ -292,6 +292,8 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "轉換失敗，資料未變更。請檢查網路後重試。",
+  "settingsDataLanguageUnifyPartialFailed": "{failed} 個帳號轉換失敗，資料未變更。請檢查網路後重試。",
+  "@settingsDataLanguageUnifyPartialFailed": {"description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.", "placeholders": {"failed": {"type": "int"}}},
   "settingsDataManagement": "資料管理",
   "settingsGameDir": "遊戲資料夾",
   "@settingsGameDir": {"description": "Settings section title for the game folder."},

@@ -1636,10 +1636,18 @@ class _DataLanguageSectionState extends ConsumerState<_DataLanguageSection> {
       await _showResultDialog(
         context,
         title: l.settingsDataLanguageUnify,
-        body: l.settingsDataLanguageUnifyDone(
-          result.converted,
-          result.unresolved,
-        ),
+        body: result.allFailed
+            ? l.settingsDataLanguageUnifyFailed
+            : [
+                l.settingsDataLanguageUnifyDone(
+                  result.converted,
+                  result.unresolved,
+                ),
+                if (result.failedAccounts > 0)
+                  l.settingsDataLanguageUnifyPartialFailed(
+                    result.failedAccounts,
+                  ),
+              ].join('\n'),
       );
     } catch (_) {
       if (!mounted) return;

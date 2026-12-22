@@ -266,4 +266,33 @@ void main() {
       expect(sorted.last.itemTypeKey, 'kind:weapon');
     });
   });
+
+  test('同一時間的紀錄超過 32 筆時仍依抽取順序排列', () {
+    final many = buildRecordRows([
+      for (var i = 0; i < 100; i++)
+        _r(
+          id: '${100 - i}',
+          rank: 3,
+          itemType: '武器',
+          name: '黑纓槍',
+          time: DateTime(2025, 1, 1),
+        ),
+    ], index: const HoYoWikiIndex.empty());
+    final newestFirst = [for (var i = 100; i > 0; i--) i];
+    for (final column in SortColumn.values) {
+      if (column == SortColumn.totalIndex || column == SortColumn.mainPity) {
+        continue;
+      }
+      final desc = sortRecordRows(
+        many,
+        TableSort(column: column, direction: SortDirection.desc),
+      );
+      expect(desc.map((r) => r.totalIndex), newestFirst, reason: '$column');
+    }
+    final timeAsc = sortRecordRows(
+      many,
+      const TableSort(column: SortColumn.time, direction: SortDirection.asc),
+    );
+    expect(timeAsc.map((r) => r.totalIndex), newestFirst.reversed);
+  });
 }

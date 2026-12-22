@@ -13,7 +13,7 @@ const _baseUrl =
     '?authkey=AAAA&lang=zh-tw&region=os_asia&gacha_type=301&page=1&size=20&end_id=0';
 
 Map<String, dynamic> _record({required String id, required String type}) => {
-  'uid': '801057625',
+  'uid': '800000005',
   'gacha_type': type,
   'item_id': '',
   'count': '1',
@@ -90,7 +90,7 @@ void main() {
       final mock = MockClient(
         (req) async => _ok([
           {
-            'uid': '801057625',
+            'uid': '800000005',
             'op_gacha_type': '20021',
             'item_id': '265044',
             'count': '1',
@@ -115,7 +115,7 @@ void main() {
       final mock = MockClient(
         (req) async => _ok([
           {
-            'uid': '801057625',
+            'uid': '800000005',
             'op_gacha_type': '20021',
             'item_id': '265044',
             'count': '1',
@@ -209,7 +209,7 @@ void main() {
       final existing = [
         GachaRecord(
           id: '50',
-          uid: '801057625',
+          uid: '800000005',
           gachaType: '2000',
           name: 'x',
           itemType: '裝扮套裝',
@@ -239,7 +239,7 @@ void main() {
       final existing = [
         GachaRecord(
           id: '50',
-          uid: '801057625',
+          uid: '800000005',
           gachaType: '2000',
           name: 'x',
           itemType: '裝扮套裝',
@@ -270,7 +270,7 @@ void main() {
       final existing = [
         GachaRecord(
           id: existingId,
-          uid: '801057625',
+          uid: '800000005',
           gachaType: '301',
           name: 'x',
           itemType: '武器',
@@ -323,7 +323,7 @@ void main() {
 
       GachaRecord sub(String id, DateTime time) => GachaRecord(
         id: id,
-        uid: '801057625',
+        uid: '800000005',
         gachaType: '301',
         name: 'x',
         itemType: '武器',
