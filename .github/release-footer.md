@@ -14,7 +14,7 @@ Please help us translate this software!
 
 請協助我們將軟體翻譯成各國語言！
 
-<https://crowdin.com/project/genshin-impact-wish-gacha-analyzer>
+<https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/blob/master/docs/translating.md>
 
 ## Versions for Other Games 支援其他遊戲的版本
 

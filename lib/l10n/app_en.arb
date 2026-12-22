@@ -561,6 +561,10 @@
   "contributorsTranslationReviewer": "Translation proofreaders",
   "contributorsTranslatedLanguages": "Available languages",
   "contributorsHelpTranslate": "Unavailable in your preferred languages? Help us translate it!",
+  "contributorsTranslationGuide": "Translation guide",
+  "@contributorsTranslationGuide": {
+    "description": "Button in the \"Available languages\" card of the contributors page; opens the translation guide (docs/translating.md) on GitHub."
+  },
   "contributorsProjectLicense": "Project License",
   "contributorsOpenSourceLicenses": "Open source licenses",
   "pityRank": "{star} pity",

@@ -3,20 +3,6 @@
   "localeNativeName": "Português",
   "localeTranslator": "Mirusausiliq & Boemio, <a href=\"https://claude.com/claude-code\">Claude Code</a>",
   "localeTranslatorLabel": "Tradutor: {translator}",
-  "@localeNativeName": {
-    "description": "Native name of this locale, shown in language picker."
-  },
-  "@localeTranslator": {
-    "description": "Comma-separated list of translators for this locale. Empty = original language (no credit row shown)."
-  },
-  "@localeTranslatorLabel": {
-    "description": "Settings language section: shows who translated the currently active language. {translator} is the comma-separated translator credit (may contain <a href> markup), rendered by TranslatorText.",
-    "placeholders": {
-      "translator": {
-        "type": "String"
-      }
-    }
-  },
   "appName": "O analisador de gacha de Genshin Impact",
   "actionUpdate": "Atualizar dados",
   "actionCancel": "Cancelar",
@@ -46,95 +32,25 @@
   "navSectionOdes": "Ode",
   "footerNotSynced": "Não sincronizado",
   "footerLastUpdated": "Última atualização: {time}",
-  "@footerLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "relativeNow": "Agora",
   "relativeSecondsAgo": "{count, plural, =1{Há {count} segundo} other{Há {count} segundos}}",
-  "@relativeSecondsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMinutesAgo": "{count, plural, =1{Há {count} minuto} other{Há {count} minutos}}",
-  "@relativeMinutesAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeHoursAgo": "{count, plural, =1{Há {count} hora} other{Há {count} horas}}",
-  "@relativeHoursAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeDaysAgo": "{count, plural, =1{Há {count} dia} other{Há {count} dias}}",
-  "@relativeDaysAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMonthsAgo": "{count, plural, =1{Há {count} mês} other{Há {count} meses}}",
-  "@relativeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeYearsAgo": "{count, plural, =1{Há {count} ano} other{Há {count} anos}}",
-  "@relativeYearsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "uidSwitchTooltip": "Trocar conta",
   "uidNotSynced": "Não sincronizado",
   "uidActiveSuffix": " (ativo)",
   "emptyNoSyncTitle": "Nenhum dado sincronizado",
   "emptyNoSyncMessage": "Toque em {icon} no canto superior direito para começar",
-  "@emptyNoSyncMessage": {
-    "placeholders": {
-      "icon": {
-        "type": "String"
-      }
-    }
-  },
   "emptyNoRecords": "Sem registros neste banner",
   "emptyNoFilterMatch": "Nenhum registro corresponde ao filtro",
   "emptyNoOdesRecords": "Sem registros de Ode",
   "emptyNoGachaRecords": "Sem registros de Oração",
   "statsTotal": "Total de orações",
   "statsRankCount": "O número de ganhar um {star}",
-  "@statsRankCount": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "statsShareOfTotal": "{rate}% do total",
-  "@statsShareOfTotal": {
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
   "statsRarityDistribution": "Distribuição de raridade",
   "statsItemTypeDistribution": "Distribuição por tipo",
   "statsNoData": "Sem dados",
@@ -146,40 +62,12 @@
   "tableKind": "tipo",
   "tableRarity": "Raridade",
   "rarityStar": "{rank}★",
-  "@rarityStar": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
   "tableTotalIndex": "Total de orações",
   "tableMainPity": "Pity atual",
   "tableSortButton": "Ordenar: {column}",
-  "@tableSortButton": {
-    "description": "Sort button above the record cards on narrow screens; column is the sorted column name with an arrow",
-    "placeholders": {
-      "column": {
-        "type": "String"
-      }
-    }
-  },
   "tableSortDefault": "Ordenar: padrão",
-  "@tableSortDefault": {
-    "description": "Sort button text when the records are in their default order"
-  },
   "tableSortSheetTitle": "Ordenar por",
-  "@tableSortSheetTitle": {
-    "description": "Title of the bottom sheet that picks the sort column"
-  },
   "tableMainPityTooltip": "Orações desde o último {star}",
-  "@tableMainPityTooltip": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "sortDirectionDesc": "Decrescente",
   "sortDirectionAsc": "Crescente",
   "sortHintClickToSort": "Clique para ordenar",
@@ -193,202 +81,37 @@
   "progressOpenGameHint": "Abra Genshin Impact → Orações → Histórico",
   "progressFallbackHint": "(O URL anterior do Histórico de Orações expirou, é necessário obtê-lo novamente)",
   "progressNotDetectedLink": "Abriu o Histórico de Orações, mas nada acontece?",
-  "@progressNotDetectedLink": {
-    "description": "Link on the waiting dialog for users whose opened wish history is not being detected."
-  },
   "progressCaptureUnavailableHint": "Não foi possível iniciar o interceptador (o certificado pode ter sido recusado ou a porta está em uso); a detecção usará apenas o cache web do jogo. Abra a página do Histórico de Orações no jogo.",
-  "@progressCaptureUnavailableHint": {
-    "description": "Warning on the waiting dialog when the interceptor failed to start and only the game web cache is watched."
-  },
   "progressCaptureUnavailableNoGameDirHint": "Não foi possível iniciar o interceptador (o certificado pode ter sido recusado ou a porta está em uso) e a pasta do jogo também não foi encontrada. Clique em \"Escolher pasta do jogo\" abaixo para definir manualmente.",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Warning on the waiting dialog when the interceptor failed to start and no game folder was found; refers to the choose-folder button."
-  },
   "gameDirHelpTitle": "Histórico de Orações não detectado",
-  "@gameDirHelpTitle": {
-    "description": "Title of the game folder help dialog."
-  },
   "gameDirHelpNotFound": "A pasta do Genshin Impact não foi encontrada. Depois de escolher a pasta do jogo, esta ferramenta também poderá obter o URL do Histórico de Orações a partir do cache web do jogo.",
-  "@gameDirHelpNotFound": {
-    "description": "Help dialog text when no game folder could be located."
-  },
   "gameDirHelpFound": "Pasta do jogo em uso: {path}. Se não for a cópia do jogo que você está usando, escolha novamente.",
-  "@gameDirHelpFound": {
-    "description": "Help dialog text showing the game folder currently in use.",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "gameDirHelpReopen": "Pasta do jogo definida. Volte ao jogo e abra o Histórico de Orações mais uma vez.",
-  "@gameDirHelpReopen": {
-    "description": "Help dialog text shown after a game folder was saved."
-  },
   "gameDirInvalid": "O Genshin Impact não foi encontrado nesta pasta. Escolha a pasta \"Genshin Impact game\".",
-  "@gameDirInvalid": {
-    "description": "Error shown when the picked folder does not contain the game."
-  },
   "actionChooseGameDir": "Escolher pasta do jogo",
-  "@actionChooseGameDir": {
-    "description": "Button that opens the folder picker to choose the game folder."
-  },
   "actionRechooseGameDir": "Escolher novamente",
-  "@actionRechooseGameDir": {
-    "description": "Button that opens the folder picker again to replace the game folder."
-  },
   "progressFetchingBanner": "Buscando: {name}",
-  "@progressFetchingBanner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "progressPageStatus": "Página {page}, {count, plural, =1{{count} registro adicionado} other{{count} registros adicionados}}",
-  "@progressPageStatus": {
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneSummary": "{count, plural, =1{{count} registro adicionado} other{{count} registros adicionados}}",
-  "@progressDoneSummary": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneImagesSummary": "{count, plural, =1{{count} imagem de item baixada} other{{count} imagens de itens baixadas}}",
-  "@progressDoneImagesSummary": {
-    "description": "Completion summary additional line: how many HoYoWiki item images (icon/header) were successfully downloaded in this run. Shown after progressDoneSummary in update completion dialog. Always shown including count = 0.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataSummary": "{count, plural, =1{Dados de {count} item atualizados} other{Dados de {count} itens atualizados}}",
-  "@progressDoneItemDataSummary": {
-    "description": "Completion dialog main line for the manual 'update item data' (HoYoWiki metadata refresh) flow: how many distinct items had their metadata refreshed. Replaces the gacha-record summary for this flow.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataImagesSummary": "{count, plural, =1{{count} imagem de item ausente baixada} other{{count} imagens de itens ausentes baixadas}}",
-  "@progressDoneItemDataImagesSummary": {
-    "description": "Completion dialog secondary line for the 'update item data' flow, shown only when count > 0: how many missing item images (icons) were backfilled during the metadata refresh.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataPrunedSummary": "{count, plural, =1{Dados de idioma obsoletos removidos de {count} item} other{Dados de idioma obsoletos removidos de {count} itens}}",
-  "@progressDoneItemDataPrunedSummary": {
-    "description": "Completion dialog reminder line for the 'update item data' flow, shown only when count > 0: how many items had stale-language metadata (from a previous data-language conversion) cleaned up this run.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialFailed": "⚠ Falha parcial: {names}",
-  "@progressPartialFailed": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "progressDoneImportSummary": "{accounts, plural, =1{{accounts} conta importada} other{{accounts} contas importadas}}: {added} novos, {duplicate} já existentes",
-  "@progressDoneImportSummary": {
-    "description": "Completion dialog line shown when the import-then-fetch flow finishes: accounts imported, plus new vs already-present record counts.",
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "added": {
-        "type": "int"
-      },
-      "duplicate": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialImportFailed": "⚠ Falha parcial na importação: {uids}",
-  "@progressPartialImportFailed": {
-    "description": "Completion dialog warning line shown when some UIDs failed to write to storage during import. uids is a comma-separated list.",
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "updateProgressHoyoWikiSearching": "Pesquisando dados de itens {done}/{total}",
-  "@updateProgressHoyoWikiSearching": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "updateProgressHoyoWikiFetchingEntries": "Buscando detalhes de itens {done}/{total}",
-  "@updateProgressHoyoWikiFetchingEntries": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "updateProgressHoyoWikiDownloading": "Baixando imagens de itens {done}/{total}",
-  "@updateProgressHoyoWikiDownloading": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "errorAuthExpired": "Autenticação continua falhando, faça login no jogo novamente",
   "errorRateLimited": "Muitas solicitações, tente novamente mais tarde",
   "errorServer": "Erro no servidor: {message}",
-  "@errorServer": {
-    "placeholders": {
-      "message": {
-        "type": "String"
-      }
-    }
-  },
   "errorNoRecords": "Esta conta não possui registros de Oração",
   "pageOverviewTitle": "Dados gerais (total de todos os banners)",
   "pageOverviewGachaSection": "Resumo de Orações",
   "pageOverviewOdesSection": "Resumo de Ode",
   "pageBannerRecordList": "Lista de registros",
   "rarityOverviewTitle": "Visão geral de {star}",
-  "@rarityOverviewTitle": {
-    "description": "Section title above the record list / timeline showing every unique item of the given rarity the user pulled, each with a badge of how many copies were obtained.",
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "settingsTitle": "Configurações",
   "settingsAppearance": "Aparência",
   "settingsThemeSystem": "Seguir sistema",
@@ -402,57 +125,14 @@
   "settingsDataLanguageUnify": "Converter o idioma dos dados agora",
   "settingsDataLanguageUnifying": "Convertendo...",
   "settingsDataLanguageUnifyDone": "{converted} convertido(s), {unresolved} não puderam ser convertidos.",
-  "@settingsDataLanguageUnifyDone": {
-    "placeholders": {
-      "converted": {
-        "type": "int"
-      },
-      "unresolved": {
-        "type": "int"
-      }
-    }
-  },
   "settingsDataLanguageUnifyFailed": "Falha na conversão, os dados não foram alterados. Verifique sua conexão e tente novamente.",
   "settingsDataLanguageUnifyPartialFailed": "Contas que não foi possível converter: {failed}. Os dados delas não foram alterados. Verifique sua conexão e tente novamente.",
-  "@settingsDataLanguageUnifyPartialFailed": {
-    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
-    "placeholders": {
-      "failed": {
-        "type": "int"
-      }
-    }
-  },
   "settingsDataManagement": "Gerenciamento de dados",
   "settingsGameDir": "Pasta do jogo",
-  "@settingsGameDir": {
-    "description": "Settings section title for the game folder."
-  },
   "settingsGameDirAuto": "Detectada automaticamente: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Shows the automatically detected game folder path.",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsGameDirManual": "Definida manualmente: {path}",
-  "@settingsGameDirManual": {
-    "description": "Shows the manually chosen game folder path.",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsGameDirNone": "Pasta do jogo não encontrada",
-  "@settingsGameDirNone": {
-    "description": "Shown when no game folder could be found."
-  },
   "actionClearGameDir": "Limpar",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually chosen game folder."
-  },
   "settingsCloudSync": "Sincronização na nuvem",
   "cloudSyncIntro": "Vincule sua conta do Google para fazer backup automático dos registros de desejos no seu Google Drive e sincronizá-los entre vários dispositivos.",
   "cloudSyncUnconfigured": "Esta compilação não tem credenciais do Google OAuth configuradas; a sincronização na nuvem está indisponível.",
@@ -460,13 +140,6 @@
   "cloudSyncAwaitingConsent": "Navegador aberto. Conclua a autorização no navegador...",
   "cloudSyncAwaitingConsentAndroid": "Conclua a autorização na janela do Google...",
   "cloudSyncLinkedAs": "Vinculada: {email}",
-  "@cloudSyncLinkedAs": {
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncAutoToggle": "Sincronização automática",
   "cloudSyncAutoToggleHint": "Sincroniza automaticamente ao iniciar o app e após alterações nos dados; com a opção desligada, a sincronização manual continua disponível.",
   "cloudSyncNow": "Sincronizar agora",
@@ -474,13 +147,6 @@
   "cloudSyncUnlinkConfirmTitle": "Desvincular",
   "cloudSyncUnlinkConfirmBody": "A sincronização será interrompida. Os dados locais e o backup na nuvem serão mantidos.",
   "cloudSyncLastSynced": "Última sincronização: {time}",
-  "@cloudSyncLastSynced": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncNeverSynced": "Ainda não sincronizado",
   "cloudSyncErrorNetwork": "Falha na sincronização: problema de rede. Nova tentativa automática.",
   "cloudSyncErrorBusy": "Sincronização adiada: há uma atualização ou importação em andamento. Nova tentativa automática.",
@@ -498,60 +164,23 @@
   "settingsMaskUidInUi": "Mascarar UID na interface",
   "settingsMaskUidInUiHint": "Quando ativado, os UIDs na interface e na lista de contas mostram os 3 primeiros dígitos com o restante mascarado (por exemplo, 123•••••). Útil para transmissões ou compartilhamento de tela. Imagens compartilháveis, arquivos exportados e a caixa de diálogo de confirmação de exclusão não são afetados.",
   "settingsAdPrivacyOptions": "Opções de privacidade dos anúncios",
-  "@settingsAdPrivacyOptions": {
-    "description": "Button label in Settings > Privacy that reopens Google's ad consent (UMP) privacy options form; shown only on Android in regions that require it."
-  },
   "settingsAdPrivacyOptionsHint": "Altere seu consentimento para ver anúncios personalizados.",
-  "@settingsAdPrivacyOptionsHint": {
-    "description": "One-line explanation shown above the ad privacy options button."
-  },
   "settingsPrivacyPolicy": "Política de Privacidade",
-  "@settingsPrivacyPolicy": {
-    "description": "Button label in Settings > Privacy that opens the app's privacy policy page in the browser."
-  },
   "settingsAbout": "Cerca de",
   "settingsAboutVersion": "Versão {version}",
-  "@settingsAboutVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "gameNameWuwa": "Analisador de Invocações de Wuthering Waves",
-  "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameGenshin": "O analisador de gacha de Genshin Impact",
-  "@gameNameGenshin": {
-    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
-  },
   "gameVersionsTitle": "Todas as versões de jogos",
   "gameVersionsSubtitle": "Ferramentas de análise de gacha para vários jogos, do mesmo desenvolvedor. Cada app guarda seus próprios dados.",
   "gameVersionsCurrent": "Em uso no momento",
-  "@gameVersionsCurrent": {
-    "description": "Section heading above the card of the app the user is running."
-  },
   "gameVersionsInUse": "Em uso",
-  "@gameVersionsInUse": {
-    "description": "Status chip on the current app's card."
-  },
   "gameVersionsOthers": "Outras versões",
   "gameVersionsDeviceNote": "Status de instalação neste dispositivo",
-  "@gameVersionsDeviceNote": {
-    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
-  },
   "gameVersionsInstalled": "Instalado",
   "gameVersionsNotInstalled": "Não instalado",
   "gameVersionsOpen": "Abrir",
   "gameVersionsOpenFailed": "Não foi possível abrir. Talvez tenha sido desinstalado.",
-  "@gameVersionsOpenFailed": {
-    "description": "Snackbar when launching another installed version fails."
-  },
   "gameVersionsSettingsHint": "Veja nossas versões para outros jogos: baixe ou abra diretamente.",
-  "@gameVersionsSettingsHint": {
-    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
-  },
   "gameVersionsFuture": "Mais jogos poderão ser adicionados no futuro...",
   "contributorsTitle": "Contribuidores",
   "contributorsSubtitle": "Agradecimentos especiais a todos que contribuíram para este software!",
@@ -561,138 +190,29 @@
   "contributorsTranslationReviewer": "Revisor de tradução",
   "contributorsTranslatedLanguages": "Idiomas traduzidos",
   "contributorsHelpTranslate": "Não encontrou seu idioma? Ajude-nos a traduzir!",
+  "contributorsTranslationGuide": "Guia de tradução",
   "contributorsProjectLicense": "Licença do projeto",
   "contributorsOpenSourceLicenses": "Licenças de código aberto",
   "pityRank": "Pity de {star}",
-  "@pityRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityCurrent": "{current} / {threshold}",
-  "@pityCurrent": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "threshold": {
-        "type": "int"
-      }
-    }
-  },
   "pityDistance": "{n, plural, =1{Falta {n} oração para o próximo pity} other{Faltam {n} orações para o próximo pity}}",
-  "@pityDistance": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityClose": "Pity próximo! {n, plural, =1{Falta {n} oração} other{Faltam {n} orações}}",
-  "@pityClose": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityGuaranteed": "Garantido",
   "pityNoMainRarity": "Sem {star} ainda",
-  "@pityNoMainRarity": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityBeginnerEnded": "Encerrado",
   "pityAverageInterval": "Média de {n} orações",
-  "@pityAverageInterval": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "timelineNoRecordsForRank": "Sem registros de {star}",
-  "@timelineNoRecordsForRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "timelineSinceLast": "{n, plural, =1{{n} oração} other{{n} orações}}",
-  "@timelineSinceLast": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowLabel": "Agora",
   "timelineNowPulls": "{n, plural, =1{{n} oração acumulada} other{{n} orações acumuladas}}",
-  "@timelineNowPulls": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceLast": "{n, plural, =1{{n} oração desde o último {star}} other{{n} orações desde o último {star}}}",
-  "@timelineNowSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceCrossPool": "{n, plural, =1{{n} oração desde o último {star} (todos os banners)} other{{n} orações desde o último {star} (todos os banners)}}",
-  "@timelineNowSinceCrossPool": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineMonthLabel": "{year}/{month}",
-  "@timelineMonthLabel": {
-    "placeholders": {
-      "year": {
-        "type": "String"
-      },
-      "month": {
-        "type": "String"
-      }
-    }
-  },
   "timelineScrollLeft": "Rolar para a esquerda",
   "timelineScrollRight": "Rolar para a direita",
   "timelineLoadMore": "Carregar mais ({n, plural, =1{{n} restante} other{{n} restantes}})",
-  "@timelineLoadMore": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "filterRarityAll": "Todas as raridades",
   "filterRarityRankOnly": "Apenas {star}",
-  "@filterRarityRankOnly": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "filterKindAll": "Todos os tipos",
   "filterSearchHint": "Pesquisar por nome…",
   "filterClear": "Limpar filtros",
@@ -700,138 +220,34 @@
   "pagerLast": "Última página",
   "pagerJumpTitle": "Ir para a página",
   "pagerJumpLabel": "Página ({min}–{max})",
-  "@pagerJumpLabel": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpCurrent": "Página atual: {page} · {total, plural, =1{{total} registro} other{{total} registros}}",
-  "@pagerJumpCurrent": {
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpGo": "Ir",
   "pagerJumpInvalid": "Digite uma página de {min} a {max}",
-  "@pagerJumpInvalid": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "settingsClearActive": "Limpar dados da conta atual",
   "settingsClearAll": "Limpar todos os dados",
   "settingsRefetchHoyoWikiImagesTitle": "Forçar nova obtenção de imagens dos itens",
-  "@settingsRefetchHoyoWikiImagesTitle": {
-    "description": "Settings → Data management → button: forcibly clears all cached HoYoWiki item images (icon + header) and re-fetches them from scratch."
-  },
   "settingsRefetchHoyoWikiImagesEmpty": "Sem registros de Orar ainda, nada para baixar novamente",
-  "@settingsRefetchHoyoWikiImagesEmpty": {
-    "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
-  },
   "confirmRefetchHoyoWikiTitle": "Forçar nova obtenção de imagens dos itens",
-  "@confirmRefetchHoyoWikiTitle": {
-    "description": "Title of the AlertDialog confirming the refetch action."
-  },
   "confirmRefetchHoyoWikiBody": "Isto limpará o cache local de todas as imagens de itens e baixará novamente os ícones do HoYoWiki. As imagens detalhadas serão baixadas sob demanda na próxima vez que você abrir o item. Dependendo da quantidade de itens, pode levar vários minutos.",
-  "@confirmRefetchHoyoWikiBody": {
-    "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
-  },
   "confirmRefetchHoyoWikiConfirm": "Iniciar nova obtenção",
-  "@confirmRefetchHoyoWikiConfirm": {
-    "description": "Confirm button label in the refetch AlertDialog."
-  },
   "settingsItemData": "Dados de itens",
-  "@settingsItemData": {
-    "description": "Settings page section title for item data (HoYoWiki metadata) controls."
-  },
   "settingsRefreshItemDataDesc": "Reobter os detalhes mais recentes de todos os itens do HoYoWiki (descrições, listas de imagens, etc.), mantendo as imagens já baixadas. Novas imagens serão baixadas ao abrir os detalhes do item.",
-  "@settingsRefreshItemDataDesc": {
-    "description": "Description under the 'refresh item data' button explaining the non-destructive metadata refresh."
-  },
   "settingsRefreshItemDataTitle": "Atualizar dados de itens",
-  "@settingsRefreshItemDataTitle": {
-    "description": "Settings → Item data → button: re-fetch latest HoYoWiki item metadata without clearing cached images."
-  },
   "settingsRefreshItemDataEmpty": "Sem registros de gacha ainda — nada para atualizar",
-  "@settingsRefreshItemDataEmpty": {
-    "description": "Tooltip shown when the refresh-item-data button is disabled because there are no gacha records on the device."
-  },
   "confirmRefreshItemDataTitle": "Atualizar dados de itens?",
-  "@confirmRefreshItemDataTitle": {
-    "description": "Title of the AlertDialog confirming the non-destructive item metadata refresh."
-  },
   "confirmRefreshItemDataBody": "Isso irá conectar ao HoYoWiki para reobter os detalhes de todos os itens, o que pode demorar dependendo da quantidade. As imagens já baixadas serão mantidas e não serão apagadas.",
-  "@confirmRefreshItemDataBody": {
-    "description": "Body of the AlertDialog confirming the item metadata refresh; clarifies it is non-destructive."
-  },
   "confirmRefreshItemDataConfirm": "Iniciar atualização",
-  "@confirmRefreshItemDataConfirm": {
-    "description": "Confirm button label in the refresh-item-data AlertDialog."
-  },
   "settingsImageCache": "Cache de imagens",
-  "@settingsImageCache": {
-    "description": "Settings page section title for image cache controls."
-  },
   "settingsImageCacheTotal": "Total",
-  "@settingsImageCacheTotal": {
-    "description": "Label for total cache size (icon + gallery)."
-  },
   "settingsImageCacheIcons": "Ícones",
-  "@settingsImageCacheIcons": {
-    "description": "Label for icon cache size (small thumbnails shown in wish list)."
-  },
   "settingsImageCacheGallery": "Imagens detalhadas",
-  "@settingsImageCacheGallery": {
-    "description": "Label for gallery cache size (large detail images shown in item dialog)."
-  },
   "settingsImageCacheCalculating": "Calculando…",
-  "@settingsImageCacheCalculating": {
-    "description": "Loading placeholder while scanning cache size."
-  },
   "settingsImageCacheFailed": "Não foi possível ler o tamanho do cache",
-  "@settingsImageCacheFailed": {
-    "description": "Shown when scanning cache size fails (e.g. permission denied)."
-  },
   "settingsImageCacheClearFailed": "Falha ao limpar as imagens detalhadas",
-  "@settingsImageCacheClearFailed": {
-    "description": "Shown as a snackbar when clearing the detail-image (gallery) cache fails (e.g. file in use or permission denied)."
-  },
   "settingsImageCacheClearGallery": "Limpar imagens detalhadas",
-  "@settingsImageCacheClearGallery": {
-    "description": "Button label: clear gallery cache (keeps icons)."
-  },
   "confirmClearGalleryCacheTitle": "Limpar imagens detalhadas?",
-  "@confirmClearGalleryCacheTitle": {
-    "description": "Confirmation dialog title for clearing gallery cache."
-  },
   "confirmClearGalleryCacheBody": "Cerca de {size} de imagens detalhadas serão excluídas; o cache de ícones é preservado. Serão baixadas novamente na próxima vez que você abrir os detalhes do item.",
-  "@confirmClearGalleryCacheBody": {
-    "description": "Confirmation dialog body for clearing gallery cache; {size} is formatted bytes string (e.g. '123.4 MB').",
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearGalleryCacheConfirm": "Limpar",
-  "@confirmClearGalleryCacheConfirm": {
-    "description": "Confirm button label for clearing gallery cache."
-  },
   "settingsExportData": "Exportar dados",
   "settingsImportData": "Importar dados",
   "shareImageButton": "Gerar imagem para compartilhar",
@@ -842,13 +258,6 @@
   "shareImageShowFullUid": "Mostrar UID completo na imagem",
   "shareImageShowFullUidHint": "Quando desativado, exibe apenas os 3 primeiros dígitos; o restante é ocultado com •",
   "shareImageUpdatedAt": "Dados atualizados em {time}",
-  "@shareImageUpdatedAt": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopiedOnly": "Copiado para a área de transferência",
   "shareImageFailed": "Falha ao gerar imagem",
   "shareImageActionCopy": "Copiar imagem",
@@ -858,86 +267,18 @@
   "shareImagePreviewFailed": "Falha ao gerar prévia",
   "shareImagePreviewZoom": "Ampliar",
   "shareImageSaved": "Salvo: {path}",
-  "@shareImageSaved": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "exportDialogSuccessTitle": "Exportação concluída",
   "exportDialogFailedTitle": "Exportação falhou",
   "settingsExportFailed": "Exportação falhou: {error}",
-  "@settingsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSuccess": "Exportado para {path}",
-  "@settingsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsImportConfirmTitle": "Confirmação de importação",
   "settingsImportConfirmIntro": "Prestes a importar {accounts, plural, =1{{accounts} conta} other{{accounts} contas}} ({records, plural, =1{{records} registro} other{{records} registros}} no total):",
-  "@settingsImportConfirmIntro": {
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "records": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImportConfirmMergeHeader": "As seguintes contas serão mescladas com os dados locais; os registros existentes não serão excluídos:",
   "settingsImportConfirmNoConflict": "Sem conflitos de dados.",
   "settingsImportConfirmPreserveFooter": "Outras contas existentes ({uids}) serão mantidas.",
-  "@settingsImportConfirmPreserveFooter": {
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "settingsImportSuccess": "{accounts, plural, =1{{accounts} conta importada} other{{accounts} contas importadas}} com sucesso ({records, plural, =1{{records} registro} other{{records} registros}})",
-  "@settingsImportSuccess": {
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "records": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImportPartial": "{success}/{total} contas importadas; falhou: {failedUids}",
-  "@settingsImportPartial": {
-    "placeholders": {
-      "success": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "failedUids": {
-        "type": "String"
-      }
-    }
-  },
   "settingsImportFailed": "Importação falhou: {reason}",
-  "@settingsImportFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "importReasonInvalidFormat": "O formato do arquivo é inválido ou o arquivo está corrompido",
   "importReasonUnsupportedVersion": "Este arquivo foi exportado por uma versão mais recente do aplicativo. Atualize o aplicativo antes de importar",
   "importReasonUnreadable": "Não foi possível ler o arquivo",
@@ -950,95 +291,18 @@
   "platformPickerRequestHint": "Não encontrou a plataforma que você queria?",
   "platformPickerRequestLink": "Crie uma Issue para nos avisar",
   "importReasonNotPlatformFile": "Este arquivo não é uma exportação válida do {platform}",
-  "@importReasonNotPlatformFile": {
-    "placeholders": {
-      "platform": {
-        "type": "String"
-      }
-    }
-  },
   "platformUigfSubtitle": "genshin-wish-export e outras ferramentas · JSON",
   "platformPaimonMoeSubtitle": "paimon.moe · Excel",
   "importTargetAccountTitle": "Importar para qual conta?",
   "importTargetAccountBody": "As exportações do {platform} não incluem UID. Escolha a conta à qual estes registros pertencem.",
-  "@importTargetAccountBody": {
-    "placeholders": {
-      "platform": {
-        "type": "String"
-      }
-    }
-  },
   "importTargetAccountOtherUid": "Outro UID",
   "importTargetAccountUidHint": "Digite o UID",
   "importTargetAccountRecordCount": "{count, plural, =1{{count} registro neste dispositivo} other{{count} registros neste dispositivo}}",
-  "@importTargetAccountRecordCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "importReasonUigfVersionTooNew": "Este arquivo usa uma versão do UIGF mais recente ({version}) que ainda não é compatível. Atualize o aplicativo ou exporte em v4 na ferramenta original.",
-  "@importReasonUigfVersionTooNew": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "importReasonUnknownGachaType": "O arquivo contém tipos de oração não compatíveis ({types})",
-  "@importReasonUnknownGachaType": {
-    "placeholders": {
-      "types": {
-        "type": "String"
-      }
-    }
-  },
   "importReasonItemUnresolved": "Não foi possível completar os dados do item ({item}). Verifique sua conexão e tente novamente.",
-  "@importReasonItemUnresolved": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
   "importOverlapWarning": "⚠ {uid}: os dois lados têm registros entre {from} e {to}, mas nenhuma das {groups} orações desse período corresponde aos registros oficiais deste dispositivo. Talvez você tenha escolhido a conta errada ou o arquivo use outro fuso horário.",
-  "@importOverlapWarning": {
-    "placeholders": {
-      "uid": {
-        "type": "String"
-      },
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      },
-      "groups": {
-        "type": "int"
-      }
-    }
-  },
   "importOverlapWarningPartial": "⚠ {uid}: os dois lados têm registros entre {from} e {to}, mas os registros oficiais deste dispositivo correspondem a apenas {matched} das {groups} orações desse período. Talvez você tenha escolhido a conta errada ou o arquivo use outro fuso horário.",
-  "@importOverlapWarningPartial": {
-    "placeholders": {
-      "uid": {
-        "type": "String"
-      },
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      },
-      "groups": {
-        "type": "int"
-      },
-      "matched": {
-        "type": "int"
-      }
-    }
-  },
   "confirmImportAnyway": "Importar mesmo assim",
   "importResolvingItems": "Completando dados dos itens...",
   "settingsExportSelectTitle": "Selecionar contas para exportar",
@@ -1046,22 +310,8 @@
   "settingsImportMergeBadge": "Mesclar",
   "accountsPickerSelectAll": "Selecionar tudo",
   "accountRecordCount": "{n, plural, =1{{n} registro} other{{n} registros}}",
-  "@accountRecordCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "confirmTitle": "Confirmar operação",
   "confirmClearActiveBody": "Isso excluirá permanentemente todos os registros de Oração do UID {uid}. Digite o UID para confirmar:",
-  "@confirmClearActiveBody": {
-    "placeholders": {
-      "uid": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearAllBody": "Isso excluirá permanentemente todos os registros de Oração de todas as contas. Digite DELETE para confirmar:",
   "confirmDelete": "Excluir",
   "confirmImport": "Importar",
@@ -1069,13 +319,6 @@
   "confirmContinue": "Continuar",
   "accountListEmpty": "Nenhuma conta encontrada",
   "accountLastUpdated": "Última atualização {time}",
-  "@accountLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "accountActiveTag": "Ativo",
   "accountSetActive": "Definir como ativo",
   "accountRemove": "Remover",
@@ -1088,647 +331,164 @@
   "accountDragHandleTooltip": "Arrastar para ordenar",
   "loadingBootstrap": "Carregando…",
   "timelineTopRarityTitle": "Linha do tempo de {star} ({n})",
-  "@timelineTopRarityTitle": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "bannerTopRarityCountTitle": "Contagem de itens de maior raridade por banner",
   "bannerTopRarityPullsSinceLast": "{n, plural, =1{{n} oração desde o último {star}} other{{n} orações desde o último {star}}}",
-  "@bannerTopRarityPullsSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "updateTitle": "Nova versão {version} disponível",
-  "@updateTitle": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateReleasedAt": "Lançado em {date}",
-  "@updateReleasedAt": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "updateButtonDownload": "Baixar",
   "updateButtonUpdate": "Atualizar",
   "updateNotesUnavailable": "As notas da versão não estão disponíveis no momento. Veja os detalhes no Google Play.",
   "updateDownloadingMessage": "Baixando a atualização...",
-  "@updateDownloadingMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
-  },
   "updateDownloadedMessage": "A atualização foi baixada",
-  "@updateDownloadedMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
-  },
   "updateDownloadingVersionMessage": "Baixando a atualização {version}...",
-  "@updateDownloadingVersionMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateDownloadedVersionMessage": "A atualização {version} foi baixada",
-  "@updateDownloadedVersionMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateRestartAction": "Reiniciar",
   "updateInAppUnavailable": "Não é possível atualizar pelo app agora. Atualize pelo Google Play.",
   "updateInstallRestartAction": "Instalar e reiniciar",
-  "@updateInstallRestartAction": {
-    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
-  },
   "updateInAppUnavailableWindows": "Não é possível atualizar pelo app agora. Baixe a nova versão pelo GitHub.",
-  "@updateInAppUnavailableWindows": {
-    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
-  },
   "updateOpenGitHub": "Abrir GitHub",
-  "@updateOpenGitHub": {
-    "description": "Windows bottom status bar action that opens the latest GitHub release page"
-  },
   "updateButtonSkip": "Pular esta versão",
   "updateButtonLater": "Lembrar depois",
   "updateCheckButton": "Verificar atualizações",
   "updateChecking": "Verificando…",
   "updateAlreadyLatest": "Você já possui a versão mais recente",
   "updateCheckFailed": "Falha ao verificar atualizações: {reason}",
-  "@updateCheckFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorNetwork": "Sem conexão, verifique sua rede",
   "updateErrorTimeout": "Tempo de solicitação esgotado",
   "updateErrorRateLimited": "Cota da API do GitHub esgotada, tente novamente mais tarde",
   "updateErrorServer": "Erro no servidor (HTTP {status})",
-  "@updateErrorServer": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorFormat": "Formato de resposta inválido",
   "updateErrorPlay": "Não foi possível acessar o Google Play, ou esta cópia não foi instalada pelo Google Play",
   "currentReleaseTitle": "Notas da versão atual",
-  "@currentReleaseTitle": {
-    "description": "Title of the dialog showing release notes for the currently installed version."
-  },
   "currentReleaseNotFound": "Notas da versão não encontradas para {version}",
-  "@currentReleaseNotFound": {
-    "description": "Shown inside the current-release dialog when GitHub returns 404 for the version's tag.",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "currentReleaseOpenOnGithub": "Ver no GitHub",
-  "@currentReleaseOpenOnGithub": {
-    "description": "Action button: open this release page on github.com in the external browser."
-  },
   "currentReleaseOpenReleasesPage": "Ir para a página de Releases do GitHub",
-  "@currentReleaseOpenReleasesPage": {
-    "description": "Action button shown when no release was found / rate-limited: open the repo's GitHub Releases listing."
-  },
   "aboutViewReleaseNotes": "Ver notas da versão",
-  "@aboutViewReleaseNotes": {
-    "description": "Settings > About: button next to the version label that opens the current-release dialog."
-  },
   "aboutRateOnPlay": "Avaliar no Google Play",
-  "@aboutRateOnPlay": {
-    "description": "Settings > About (Android only): button on its own row that opens the app's Google Play store listing so the user can rate it."
-  },
   "updateErrorWipeHoyoWikiCache": "Falha ao limpar cache de imagens: {detail}",
-  "@updateErrorWipeHoyoWikiCache": {
-    "description": "Force-refetch flow: failed to clear hoyowiki_index.json or hoyowiki_cache/ directory. {detail} is the sanitized exception message.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogs": "Logs de depuração",
-  "@settingsLogs": {},
   "settingsLogsHint": "Em caso de problemas, exporte os logs para ajudar os desenvolvedores a diagnosticar.",
-  "@settingsLogsHint": {},
   "settingsLogsReport": "Reportar problema",
-  "@settingsLogsReport": {},
   "settingsLogsExport": "Exportar logs",
-  "@settingsLogsExport": {},
   "settingsLogsOpenFolder": "Abrir pasta de logs",
-  "@settingsLogsOpenFolder": {},
   "settingsLogsClear": "Limpar todos os logs",
-  "@settingsLogsClear": {},
   "settingsLogsExportSuccess": "Logs exportados: {path}",
-  "@settingsLogsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsExportFailed": "Falha ao exportar logs: {error}",
-  "@settingsLogsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsClearConfirmBody": "Isso excluirá permanentemente todos os arquivos na pasta logs/. Se precisar dos logs para reportar um problema, exporte-os primeiro. Digite CLEAR para confirmar.",
   "galleryCardLabel": "Cartão",
-  "@galleryCardLabel": {
-    "description": "Item detail dialog gallery: chip label for the card (pic) page. Maps to hoyowiki entry_page gallery_character.pic; not the item's own name."
-  },
   "galleryIconLabel": "Ícone",
-  "@galleryIconLabel": {
-    "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
-  },
   "galleryPrevTab": "Anterior",
-  "@galleryPrevTab": {
-    "description": "Item detail dialog gallery: tooltip for the left triangle arrow that selects the PREVIOUS tab/chip. Not a viewport scroll — it switches the selected gallery page."
-  },
   "galleryNextTab": "Próximo",
-  "@galleryNextTab": {
-    "description": "Item detail dialog gallery: tooltip for the right triangle arrow that selects the NEXT tab/chip."
-  },
   "detailScrollDown": "Rolar para baixo",
-  "@detailScrollDown": {
-    "description": "Item detail dialog (two-column layout): tooltip for the down-chevron button that scrolls the left info column down."
-  },
   "actionViewOnHoYoWiki": "Ver no HoYoWiki",
-  "@actionViewOnHoYoWiki": {
-    "description": "Item detail dialog actions: button label that opens the HoYoLAB Wiki entry page for the current item in the default browser."
-  },
   "galleryLazyLoadFailed": "Falha ao carregar a imagem",
-  "@galleryLazyLoadFailed": {
-    "description": "Item detail dialog gallery: message shown in the image area when lazy download of a gallery image fails."
-  },
   "actionRetry": "Tentar novamente",
-  "@actionRetry": {
-    "description": "Generic retry button label; used in item detail dialog gallery when lazy image download fails."
-  },
   "actionCloseImagePreview": "Fechar prévia da imagem",
-  "@actionCloseImagePreview": {
-    "description": "Tooltip and semantic label for the close (X) button on the full-screen zoomable image overlay opened from the item detail dialog gallery."
-  },
   "actionCopyImage": "Copiar imagem",
-  "@actionCopyImage": {
-    "description": "Item detail dialog image menu: option that copies the currently shown image to the system clipboard as PNG."
-  },
   "actionSaveImage": "Salvar imagem",
-  "@actionSaveImage": {
-    "description": "Item detail dialog image menu: option that opens the system save dialog to save the currently shown image as PNG."
-  },
   "actionZoomIn": "Ampliar",
-  "@actionZoomIn": {
-    "description": "Tooltip for the zoom-in toggle button on the full-screen zoomable image overlay; shown when the image is at fit (clicking zooms in)."
-  },
   "actionZoomOut": "Reduzir",
-  "@actionZoomOut": {
-    "description": "Tooltip for the zoom-out toggle button on the full-screen zoomable image overlay; shown when the image is zoomed in (clicking returns to fit)."
-  },
   "actionRefetchImage": "Obter imagem novamente",
-  "@actionRefetchImage": {
-    "description": "Item detail dialog image menu: option that re-downloads the currently shown image, overwriting the cached copy."
-  },
   "imageCopied": "Imagem copiada para a área de transferência",
-  "@imageCopied": {
-    "description": "Item detail dialog snackbar shown when the image is successfully copied to the clipboard."
-  },
   "imageCopyFailed": "Falha ao copiar a imagem",
-  "@imageCopyFailed": {
-    "description": "Item detail dialog snackbar shown when copying the image to the clipboard fails."
-  },
   "imageSaveFailed": "Falha ao salvar a imagem",
-  "@imageSaveFailed": {
-    "description": "Item detail dialog snackbar shown when saving the image to disk fails."
-  },
   "imageSavedTo": "Salvo em {path}",
-  "@imageSavedTo": {
-    "description": "Item detail dialog snackbar shown after the image is saved, with the full save path.",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "luckTierLucky": "Sortudo",
   "luckTierAverage": "Normal",
   "luckTierUnlucky": "Azarado",
   "manualUrlEntry": "Inserir o URL do Histórico de Orações manualmente",
-  "@manualUrlEntry": {
-    "description": "Link on the waiting dialog that opens the manual wish history URL input dialog"
-  },
   "manualUrlTitle": "Inserir o URL do Histórico de Orações manualmente",
-  "@manualUrlTitle": {
-    "description": "Title of the manual wish history URL input dialog"
-  },
   "manualUrlHint": "Se você já obteve o URL do Histórico de Orações de outra forma (por exemplo, com uma ferramenta no computador), cole-o aqui. Colar o texto inteiro também funciona; o app encontra o URL automaticamente.",
-  "@manualUrlHint": {
-    "description": "Explanation above the text field of the manual URL input dialog"
-  },
   "manualUrlFieldHint": "Colar URL...",
-  "@manualUrlFieldHint": {
-    "description": "Placeholder of the text field in the manual URL input dialog"
-  },
   "manualUrlPaste": "Colar da área de transferência",
-  "@manualUrlPaste": {
-    "description": "Button that pastes the clipboard into the manual URL input field"
-  },
   "manualUrlNotFound": "Nenhum URL do Histórico de Orações encontrado. Verifique o conteúdo colado.",
-  "@manualUrlNotFound": {
-    "description": "Error shown when the pasted text contains no valid wish history URL"
-  },
   "manualUrlWarning": "O URL contém as credenciais da sua conta. Não compartilhe publicamente. Ele expira depois de um tempo.",
-  "@manualUrlWarning": {
-    "description": "Security warning at the bottom of the manual URL input dialog"
-  },
   "manualUrlSubmit": "OK",
-  "@manualUrlSubmit": {
-    "description": "Confirm button of the manual wish history URL input dialog"
-  },
   "progressWaitingLog": "Aguardando você abrir a página do Histórico de Orações no jogo...",
-  "@progressWaitingLog": {
-    "description": "Android waiting dialog title while watching the system log for the wish history URL"
-  },
   "progressOpenGameHintAndroid": "Abra Genshin Impact → Orar → Histórico",
-  "@progressOpenGameHintAndroid": {
-    "description": "Android waiting dialog hint telling the player where to open the wish history in the game"
-  },
   "progressCheckingLogAccess": "Preparando a leitura do registro do jogo...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting dialog title while deciding how to read the system log"
-  },
   "progressLogUnavailableTitle": "Não é possível obter o URL do Histórico de Orações automaticamente",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting dialog title when the URL cannot be read automatically"
-  },
   "logUnavailableNotPaired": "A leitura do registro do jogo ainda não foi configurada. Depois de uma configuração única, toda atualização lê o registro automaticamente.",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
   "logUnavailableNoWifi": "A depuração por Wi‑Fi só funciona conectada a uma rede Wi‑Fi. Assim que você se conectar ao Wi‑Fi, o app continua automaticamente. Você também pode inserir manualmente o URL do Histórico de Orações.",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi"
-  },
   "logRootDeniedHint": "Root encontrado, mas este app não recebeu acesso root. Para ler com root, permita este app no seu gerenciador de root (por exemplo, na lista de Superusuário do Magisk) e volte; o app tenta de novo automaticamente.",
-  "@logRootDeniedHint": {
-    "description": "Hint shown when the device is rooted but root access was not granted"
-  },
   "logSamsungAutoBlockerHint": "Em dispositivos Samsung: se não for possível ativar a depuração por Wi‑Fi, acesse \"Configurações\" → \"Segurança e privacidade\" → \"Bloqueador automático\" e desative-o.",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
   "logUnavailableAdbFailed": "Não foi possível conectar à depuração por Wi‑Fi. Cancele e atualize de novo. Se continuar falhando, o pareamento pode ter expirado; pareie de novo. Se ainda não funcionar, este dispositivo pode não ser compatível com a leitura automática. Insira o URL manualmente.",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when connecting to wireless debugging failed"
-  },
   "logUnavailableWirelessOff": "Seu dispositivo não permite que este app ative a depuração por Wi‑Fi. Ative-a na página Depuração por Wi‑Fi e volte; o app continua automaticamente.",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when the app cannot turn on wireless debugging itself"
-  },
   "logUnavailableNetworkNotAllowed": "Esta rede Wi‑Fi ainda não foi permitida para a depuração por Wi‑Fi. Toque em Permitir na solicitação do sistema (marque \"Sempre permitir nesta rede\" para não ser perguntado de novo) e o app continua automaticamente. Se você fechou a solicitação, toque em Tentar de novo.",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi is not yet allowed for wireless debugging"
-  },
   "logUnavailableUnsupported": "Este dispositivo não consegue ler o URL do Histórico de Orações automaticamente (requer Android 11 ou superior, ou root). Insira o URL manualmente.",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when this device cannot read the URL automatically"
-  },
   "logUnavailableGameNotInstalled": "O Genshin Impact não foi encontrado neste dispositivo. Depois de instalar, volte aqui e o jogo será detectado automaticamente.",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Reason shown when Genshin Impact is not installed on the device"
-  },
   "actionOpenGame": "Abrir Genshin Impact",
-  "@actionOpenGame": {
-    "description": "Button that launches Genshin Impact from the Android waiting dialog"
-  },
   "actionOpenWirelessDebugging": "Abrir Depuração por Wi‑Fi",
-  "@actionOpenWirelessDebugging": {
-    "description": "Button that opens the system Wireless debugging page"
-  },
   "progressLogConnectionLost": "A conexão de depuração por Wi‑Fi caiu, reconectando... Se não voltar, verifique o Wi‑Fi ou insira o URL manualmente.",
-  "@progressLogConnectionLost": {
-    "description": "Warning shown while the wireless debugging connection is lost and reconnecting"
-  },
   "progressWirelessLeftOnHint": "A depuração por Wi‑Fi continua ativada. Você pode desativá-la nas configurações do sistema.",
-  "@progressWirelessLeftOnHint": {
-    "description": "Completion hint when wireless debugging could not be turned off by the app"
-  },
   "progressRetentionGapHint": "⚠ Registros não buscados há mais de 6 meses: {names}. O jogo só mantém os registros dos últimos 6 meses, então podem faltar registros do período intermediário.",
-  "@progressRetentionGapHint": {
-    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "progressCredentialReady": "URL do Histórico de Orações obtido. Preparando a busca do seu Histórico de Orações...",
-  "@progressCredentialReady": {
-    "description": "Android waiting dialog text when the URL was found while the app was in the background"
-  },
   "actionRedetectGame": "Verificar de novo",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Genshin Impact is installed"
-  },
   "updateOpenPlayStore": "Abrir Google Play",
-  "@updateOpenPlayStore": {
-    "description": "Button that opens a Google Play page: the Genshin Impact page, or this app's page when an in-app update cannot run"
-  },
   "actionSetupLogAccess": "Configurar",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
   "actionRepair": "Parear de novo",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
-  },
   "setupTitle": "Ler o registro do sistema",
-  "@setupTitle": {
-    "description": "App bar title of the log access setup disclosure page"
-  },
   "setupWhyTitle": "Por que isso é necessário?",
-  "@setupWhyTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhyBody": "O Android não permite que apps leiam diretamente o registro do sistema de outros apps. Este app usa o recurso nativo de depuração por Wi‑Fi para ler o URL do Histórico de Orações do Genshin Impact.",
-  "@setupWhyBody": {
-    "description": "Disclosure page: why the app needs wireless debugging"
-  },
   "setupWhatTitle": "O que este app faz",
-  "@setupWhatTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhatBody": "• Lê apenas o URL do Histórico de Orações do Genshin Impact\n• Desconecta logo após a leitura e desativa a depuração por Wi‑Fi se foi este app que a ativou\n• Concede a si mesmo permissão para ativar e desativar a depuração por Wi‑Fi, para você não precisar configurar de novo\n• Você pode remover isso a qualquer momento nas Configurações",
-  "@setupWhatBody": {
-    "description": "Disclosure page bullet list. Keep the line breaks."
-  },
   "setupNeedTitle": "Requisitos",
-  "@setupNeedTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupNeedBody": "Android 11 ou mais recente, Wi‑Fi e notificações permitidas",
-  "@setupNeedBody": {
-    "description": "Disclosure page requirements"
-  },
   "setupStart": "Iniciar configuração",
-  "@setupStart": {
-    "description": "Disclosure page primary button"
-  },
   "setupUseManual": "Inserir o URL manualmente",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
-  },
   "setupPairTitle": "Parear depuração por Wi‑Fi",
-  "@setupPairTitle": {
-    "description": "App bar title of the pairing guide page"
-  },
   "setupStepDevOptions": "1. Ative as Opções do desenvolvedor",
-  "@setupStepDevOptions": {
-    "description": "Pairing guide step 1 title"
-  },
   "setupStepDevOptionsBody": "1. Abra a página Sobre nas Configurações do sistema (por exemplo, \"Sobre o telefone\" ou \"Sobre o tablet\")\n2. Encontre \"Número da versão\" e toque nele 7 vezes\n3. Quando aparecer \"Você agora é um desenvolvedor\", volte para este app",
-  "@setupStepDevOptionsBody": {
-    "description": "Pairing guide step 1 instructions. Keep the line breaks."
-  },
   "setupDevOptionsUndetected": "As Opções do desenvolvedor ainda estão desativadas. Se, ao tocar em \"Número da versão\", o sistema disse que não era preciso fazer mais nada (por exemplo, \"Você já é um desenvolvedor\"), a chave principal das Opções do desenvolvedor está desativada. Abra as Opções do desenvolvedor, ative a chave no topo e volte para este app.",
-  "@setupDevOptionsUndetected": {
-    "description": "Pairing guide step 1 hint shown after the user returns to the app and developer options are still off: the entry can stay visible while the developer options switch is off, so tell them to turn that switch on."
-  },
   "setupOpenAbout": "Abrir página Sobre",
-  "@setupOpenAbout": {
-    "description": "Button that opens the system About page"
-  },
   "setupStepDevOptionsDone": "1. Opções do desenvolvedor ativadas",
-  "@setupStepDevOptionsDone": {
-    "description": "Pairing guide step 1 done"
-  },
   "setupStepNotifications": "2. Permita as notificações",
-  "@setupStepNotifications": {
-    "description": "Pairing guide step 2 title"
-  },
   "setupStepNotificationsBody": "Você vai digitar o código de pareamento em uma notificação, então permita que este app mostre notificações.",
-  "@setupStepNotificationsBody": {
-    "description": "Pairing guide step 2 explanation"
-  },
   "setupAllowNotifications": "Permitir notificações",
-  "@setupAllowNotifications": {
-    "description": "Button that requests notification permission"
-  },
   "setupOpenNotificationSettings": "Abrir configurações de notificação",
-  "@setupOpenNotificationSettings": {
-    "description": "Button that opens the app's notification settings after the permission was denied"
-  },
   "setupStepNotificationsDone": "2. Notificações permitidas",
-  "@setupStepNotificationsDone": {
-    "description": "Pairing guide step 2 done"
-  },
   "setupStepPair": "3. Pareie",
-  "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
-  },
   "setupStepPairBody": "1. Toque no botão abaixo para abrir a Depuração por Wi‑Fi\n2. Ative \"Depuração por Wi‑Fi\" e toque em \"Parear o dispositivo com um código de pareamento\"\n3. Deslize para baixo a partir do topo da tela e, na notificação deste app, digite o código de pareamento de 6 dígitos mostrado na tela de pareamento da Depuração por Wi‑Fi",
-  "@setupStepPairBody": {
-    "description": "Pairing guide step 3 instructions. Keep the line breaks."
-  },
   "setupSamsungAutoBlockerHint": "Dispositivos Samsung: se a chave \"Depuração por Wi‑Fi\" estiver cinza e não responder, acesse \"Configurações\" → \"Segurança e privacidade\" → \"Bloqueador automático\" e desative-o.",
-  "@setupSamsungAutoBlockerHint": {
-    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
-  },
   "setupNoWifi": "A depuração por Wi‑Fi só funciona conectada a uma rede Wi‑Fi. Conecte-se ao Wi‑Fi primeiro e depois toque em \"Abrir Depuração por Wi‑Fi\".",
-  "@setupNoWifi": {
-    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
-  },
   "setupWaitingCode": "Aguardando você digitar o código de pareamento na notificação...\nDigite enquanto a tela de pareamento da Depuração por Wi‑Fi ainda estiver aberta.",
-  "@setupWaitingCode": {
-    "description": "Pairing guide while waiting for the code. Keep the line break."
-  },
   "setupOpenWirelessAgain": "Abrir a Depuração por Wi‑Fi de novo",
-  "@setupOpenWirelessAgain": {
-    "description": "Button to open Wireless debugging again while waiting"
-  },
   "setupPairing": "Pareando...",
-  "@setupPairing": {
-    "description": "Shown while pairing and granting permission"
-  },
   "setupConnectFailedTitle": "Pareado, mas não foi possível conectar à depuração por Wi‑Fi",
-  "@setupConnectFailedTitle": {
-    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedBody": "Este app está pareado com o seu dispositivo, mas não consegue se conectar à depuração por Wi‑Fi. Em alguns dispositivos, o sistema impede que apps se conectem à depuração por Wi‑Fi no próprio dispositivo.",
-  "@setupConnectFailedBody": {
-    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
-  },
   "setupConnectFailedHowTitle": "O que você pode tentar",
-  "@setupConnectFailedHowTitle": {
-    "description": "Card title for things to try when the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedHowBody": "1. Na página Depuração por Wi‑Fi, desative e ative novamente\n2. Volte ao app e toque em Tentar de novo\n\nSe ainda não funcionar, este dispositivo pode não ser compatível com a leitura automática. Insira o URL manualmente.",
-  "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
-  },
   "setupGrantFailedTitle": "Pareado, falta só mais um passo",
-  "@setupGrantFailedTitle": {
-    "description": "Card title when pairing worked but the permission grant failed"
-  },
   "setupGrantFailedBody": "Seu dispositivo tem uma restrição de segurança extra. Ative mais uma opção para que este app possa ativar e desativar a depuração por Wi‑Fi automaticamente.",
-  "@setupGrantFailedBody": {
-    "description": "Explanation when the permission grant failed"
-  },
   "setupGrantHowTitle": "Como ativar",
-  "@setupGrantHowTitle": {
-    "description": "Card title for how to enable the extra option"
-  },
   "setupGrantHowBody": "1. Abra as Opções do desenvolvedor\n2. Ative a chave correspondente à marca do seu dispositivo:\n• Xiaomi: \"Depuração USB (configurações de segurança)\"\n• OPPO / realme: \"Desativar monitoramento de permissões\"\nAtenção: ative a chave listada acima, não \"Depuração USB\".\n3. Confira se a depuração por Wi‑Fi está ativada, volte e toque em Tentar de novo\n\nNão encontrou a chave? Toque em Pular abaixo e ative a depuração por Wi‑Fi manualmente a cada atualização.",
-  "@setupGrantHowBody": {
-    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
-  },
   "setupOpenDeveloperOptions": "Abrir Opções do desenvolvedor",
-  "@setupOpenDeveloperOptions": {
-    "description": "Button that opens Developer options"
-  },
   "setupRetry": "Tentar de novo",
-  "@setupRetry": {
-    "description": "Button to retry granting the permission"
-  },
   "setupSkipGrant": "Pular (ativar a depuração por Wi‑Fi manualmente a cada atualização)",
-  "@setupSkipGrant": {
-    "description": "Link to skip the grant and use manual toggle mode"
-  },
   "setupDoneTitle": "Tudo pronto",
-  "@setupDoneTitle": {
-    "description": "Title when setup finished"
-  },
   "setupDoneBody": "A partir de agora, Atualizar lê o log automaticamente. Nenhuma configuração extra é necessária.",
-  "@setupDoneBody": {
-    "description": "Body when setup finished"
-  },
   "setupDoneManualBody": "Quando tocar em Atualizar, ative a depuração por Wi‑Fi quando for solicitado.",
-  "@setupDoneManualBody": {
-    "description": "Body when setup finished in manual toggle mode"
-  },
   "setupDoneReturning": "Voltando e iniciando a atualização...",
-  "@setupDoneReturning": {
-    "description": "Shown just before returning and starting the update"
-  },
   "settingsLogAccess": "Acesso ao registro do jogo",
-  "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app reads the game log"
-  },
   "logAccessMethodRoot": "Root",
-  "@logAccessMethodRoot": {
-    "description": "Log access method name: root. 'root' is a technical term, keep it."
-  },
   "logAccessMethodWireless": "Depuração por Wi‑Fi",
-  "@logAccessMethodWireless": {
-    "description": "Log access method name: wireless debugging"
-  },
   "logAccessMethodNone": "Não configurado",
-  "@logAccessMethodNone": {
-    "description": "Log access method not set up yet"
-  },
   "settingsPairingStatus": "Pareamento",
-  "@settingsPairingStatus": {
-    "description": "Settings row label: wireless debugging pairing status"
-  },
   "settingsPaired": "Pareado",
-  "@settingsPaired": {
-    "description": "Pairing status: paired and the app can toggle wireless debugging"
-  },
   "settingsPairedManual": "Pareado (ativar a depuração por Wi‑Fi manualmente)",
-  "@settingsPairedManual": {
-    "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
-  },
   "settingsRetryGrant": "Tentar permissão de novo",
-  "@settingsRetryGrant": {
-    "description": "Settings button to retry granting the permission to toggle wireless debugging"
-  },
   "settingsSetupLogAccess": "Configurar",
-  "@settingsSetupLogAccess": {
-    "description": "Settings button that opens the log access setup page"
-  },
   "settingsUnpair": "Remover pareamento",
-  "@settingsUnpair": {
-    "description": "Settings button to remove the wireless debugging pairing"
-  },
   "settingsUnpairConfirmTitle": "Remover pareamento?",
-  "@settingsUnpairConfirmTitle": {
-    "description": "Confirm dialog title for removing the pairing"
-  },
   "settingsUnpairConfirmBody": "A chave de pareamento deste app será excluída e a permissão deste app para ativar e desativar a depuração por Wi‑Fi será removida. Você vai precisar parear de novo para usar a depuração por Wi‑Fi depois.",
-  "@settingsUnpairConfirmBody": {
-    "description": "Confirm dialog body for removing the pairing"
-  },
   "settingsUnpairDone": "Pareamento removido",
-  "@settingsUnpairDone": {
-    "description": "Title of the dialog after the pairing was removed"
-  },
   "settingsUnpairDoneBody": "A chave de pareamento deste app foi excluída e a permissão para ativar e desativar a depuração por Wi‑Fi foi removida.",
-  "@settingsUnpairDoneBody": {
-    "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
-  },
   "settingsUnpairUnreachableTitle": "Chave de pareamento excluída",
-  "@settingsUnpairUnreachableTitle": {
-    "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
-  },
   "settingsUnpairUnreachableBody": "A chave de pareamento deste app foi excluída, mas desta vez não foi possível conectar à depuração por Wi‑Fi, então a permissão para ativá-la e desativá-la não foi removida.",
-  "@settingsUnpairUnreachableBody": {
-    "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
-  },
   "settingsUnpairUnreachableRevokeHint": "Este app não usa essa permissão enquanto não estiver pareado. Para removê-la por completo, conecte-se a uma rede Wi‑Fi, pareie de novo e depois remova o pareamento outra vez.",
-  "@settingsUnpairUnreachableRevokeHint": {
-    "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
-  },
   "settingsUnpairLeftover": "A lista Depuração por Wi‑Fi → Dispositivos pareados do sistema vai continuar mostrando \"{name}\". Ele não consegue mais se conectar, então você pode deixá-lo; para removê-lo, toque nele e exclua.",
-  "@settingsUnpairLeftover": {
-    "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settingsUnpairLeftoverAlso": "A lista Depuração por Wi‑Fi → Dispositivos pareados do sistema também ainda mostra \"{name}\"; toque nele para excluir.",
-  "@settingsUnpairLeftoverAlso": {
-    "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogAccessMethod": "Método",
-  "@settingsLogAccessMethod": {
-    "description": "Settings row label: the current log access method"
-  },
   "actionShare": "Compartilhar",
   "shareFailed": "Não foi possível compartilhar",
   "dialogSaveAsTitle": "Salvar como",

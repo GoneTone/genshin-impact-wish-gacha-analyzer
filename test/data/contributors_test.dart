@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/data/contributors.dart';
 
@@ -47,10 +49,14 @@ void main() {
       expect(uri.host, contains('github.com'));
     });
 
-    test('translationCrowdinUrl 是 https URL', () {
-      final uri = Uri.parse(translationCrowdinUrl);
-      expect(uri.scheme, 'https');
-      expect(uri.host, contains('crowdin.com'));
+    test('translationGuideUrl 指向 repo 內存在的文件', () {
+      const prefix =
+          'https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/blob/master/';
+      expect(translationGuideUrl, startsWith(prefix));
+      expect(
+        File(translationGuideUrl.substring(prefix.length)).existsSync(),
+        isTrue,
+      );
     });
 
     test('licenseUrl 是 https URL', () {

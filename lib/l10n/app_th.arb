@@ -3,20 +3,6 @@
   "localeNativeName": "ภาษาไทย",
   "localeTranslator": "Armzyaec1234, <a href=\"https://claude.com/claude-code\">Claude Code</a>",
   "localeTranslatorLabel": "ผู้แปล: {translator}",
-  "@localeNativeName": {
-    "description": "Native name of this locale, shown in language picker."
-  },
-  "@localeTranslator": {
-    "description": "Comma-separated list of translators for this locale. Empty = original language (no credit row shown)."
-  },
-  "@localeTranslatorLabel": {
-    "description": "Settings language section: shows who translated the currently active language. {translator} is the comma-separated translator credit (may contain <a href> markup), rendered by TranslatorText.",
-    "placeholders": {
-      "translator": {
-        "type": "String"
-      }
-    }
-  },
   "appName": "Genshin Impact Wish Gacha Analyzer",
   "actionUpdate": "อัพเดทข้อมูล",
   "actionCancel": "ยกเลิก",
@@ -46,95 +32,25 @@
   "navSectionOdes": "ภาวนา",
   "footerNotSynced": "ยังไม่ได้ซิงค์",
   "footerLastUpdated": "ปรับปรุงล่าสุด ：{time}",
-  "@footerLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "relativeNow": "ตอนนี้",
   "relativeSecondsAgo": "{count} วินาทีที่แล้ว",
-  "@relativeSecondsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMinutesAgo": "{count} นาทีที่แล้ว",
-  "@relativeMinutesAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeHoursAgo": "{count} ชั่วโมงที่แล้ว",
-  "@relativeHoursAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeDaysAgo": "{count} วันที่แล้ว",
-  "@relativeDaysAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMonthsAgo": "{count} เดือนที่แล้ว",
-  "@relativeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeYearsAgo": "{count} ปีที่แล้ว",
-  "@relativeYearsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "uidSwitchTooltip": "สลับบัญชี",
   "uidNotSynced": "ยังไม่ได้ซิงค์",
   "uidActiveSuffix": " (ใช้งานอยู่)",
   "emptyNoSyncTitle": "ยังไม่ได้ซิงค์ข้อมูล",
   "emptyNoSyncMessage": "กด {icon} ที่มุมบนขวาเพื่อเริ่มต้น",
-  "@emptyNoSyncMessage": {
-    "placeholders": {
-      "icon": {
-        "type": "String"
-      }
-    }
-  },
   "emptyNoRecords": "ไม่มีบันทึกสำหรับ banner นี้",
   "emptyNoFilterMatch": "ไม่พบรายการที่ตรงกับเงื่อนไข",
   "emptyNoOdesRecords": "ยังไม่มีบันทึกภาวนา",
   "emptyNoGachaRecords": "ยังไม่มีบันทึกการอธิษฐาน",
   "statsTotal": "จำนวนครั้ง",
   "statsRankCount": "จำนวนไอเทม {star} ที่ดรอป",
-  "@statsRankCount": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "statsShareOfTotal": "คิดเป็น {rate}% ของทั้งหมด",
-  "@statsShareOfTotal": {
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
   "statsRarityDistribution": "การกระจายความหายาก",
   "statsItemTypeDistribution": "การกระจายประเภทไอเทม",
   "statsNoData": "ไม่มีข้อมูล",
@@ -146,40 +62,12 @@
   "tableKind": "รูปแบบ",
   "tableRarity": "ความหายาก",
   "rarityStar": "{rank}★",
-  "@rarityStar": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
   "tableTotalIndex": "จำนวนครั้ง",
   "tableMainPity": "pity ปัจจุบัน",
   "tableSortButton": "เรียง: {column}",
-  "@tableSortButton": {
-    "description": "Sort button above the record cards on narrow screens; column is the sorted column name with an arrow",
-    "placeholders": {
-      "column": {
-        "type": "String"
-      }
-    }
-  },
   "tableSortDefault": "เรียง: ค่าเริ่มต้น",
-  "@tableSortDefault": {
-    "description": "Sort button text when the records are in their default order"
-  },
   "tableSortSheetTitle": "เรียงตาม",
-  "@tableSortSheetTitle": {
-    "description": "Title of the bottom sheet that picks the sort column"
-  },
   "tableMainPityTooltip": "จำนวนครั้งนับจาก {star} ครั้งล่าสุด",
-  "@tableMainPityTooltip": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "sortDirectionDesc": "มากไปน้อย",
   "sortDirectionAsc": "น้อยไปมาก",
   "sortHintClickToSort": "คลิกเพื่อเรียงลำดับ",
@@ -193,202 +81,37 @@
   "progressOpenGameHint": "กรุณาเปิด Genshin Impact → กาชา → ประวัติการอธิษฐาน",
   "progressFallbackHint": "(URL ประวัติการอธิษฐานก่อนหน้าหมดอายุ จำเป็นต้องขอรับใหม่)",
   "progressNotDetectedLink": "เปิดประวัติการอธิษฐานแล้วแต่ไม่มีปฏิกิริยาใด ๆ?",
-  "@progressNotDetectedLink": {
-    "description": "Link on the waiting dialog for users whose opened wish history is not being detected."
-  },
   "progressCaptureUnavailableHint": "ไม่สามารถเริ่มตัวดักจับได้ (ใบรับรองอาจถูกปฏิเสธหรือพอร์ตถูกใช้งานอยู่) จึงตรวจจับจากแคชเว็บของเกมเท่านั้น กรุณาเปิดหน้าประวัติการอธิษฐานในเกม",
-  "@progressCaptureUnavailableHint": {
-    "description": "Warning on the waiting dialog when the interceptor failed to start and only the game web cache is watched."
-  },
   "progressCaptureUnavailableNoGameDirHint": "ไม่สามารถเริ่มตัวดักจับได้ (ใบรับรองอาจถูกปฏิเสธหรือพอร์ตถูกใช้งานอยู่) และไม่พบโฟลเดอร์เกม กรุณากด \"เลือกโฟลเดอร์เกม\" ด้านล่างเพื่อระบุด้วยตนเอง",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Warning on the waiting dialog when the interceptor failed to start and no game folder was found; refers to the choose-folder button."
-  },
   "gameDirHelpTitle": "ตรวจไม่พบประวัติการอธิษฐาน",
-  "@gameDirHelpTitle": {
-    "description": "Title of the game folder help dialog."
-  },
   "gameDirHelpNotFound": "ไม่พบโฟลเดอร์เกม Genshin Impact เมื่อเลือกโฟลเดอร์เกมแล้ว เครื่องมือนี้จะรับ URL ประวัติการอธิษฐานจากแคชเว็บของเกมได้ด้วย",
-  "@gameDirHelpNotFound": {
-    "description": "Help dialog text when no game folder could be located."
-  },
   "gameDirHelpFound": "โฟลเดอร์เกมที่ใช้อยู่ตอนนี้: {path} หากไม่ใช่เกมที่คุณกำลังเล่น กรุณาเลือกใหม่",
-  "@gameDirHelpFound": {
-    "description": "Help dialog text showing the game folder currently in use.",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "gameDirHelpReopen": "ตั้งค่าโฟลเดอร์เกมแล้ว กรุณากลับไปที่เกมและเปิดประวัติการอธิษฐานอีกครั้ง",
-  "@gameDirHelpReopen": {
-    "description": "Help dialog text shown after a game folder was saved."
-  },
   "gameDirInvalid": "ไม่พบ Genshin Impact ในโฟลเดอร์นี้ กรุณาเลือกโฟลเดอร์ \"Genshin Impact game\"",
-  "@gameDirInvalid": {
-    "description": "Error shown when the picked folder does not contain the game."
-  },
   "actionChooseGameDir": "เลือกโฟลเดอร์เกม",
-  "@actionChooseGameDir": {
-    "description": "Button that opens the folder picker to choose the game folder."
-  },
   "actionRechooseGameDir": "เลือกใหม่",
-  "@actionRechooseGameDir": {
-    "description": "Button that opens the folder picker again to replace the game folder."
-  },
   "progressFetchingBanner": "กำลังดึงข้อมูล: {name}",
-  "@progressFetchingBanner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "progressPageStatus": "หน้า {page} เพิ่มแล้ว {count} รายการ",
-  "@progressPageStatus": {
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneSummary": "เพิ่ม {count} รายการ",
-  "@progressDoneSummary": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneImagesSummary": "ดาวน์โหลดภาพไอเทมแล้ว {count} รายการ",
-  "@progressDoneImagesSummary": {
-    "description": "Completion summary additional line: how many HoYoWiki item images (icon/header) were successfully downloaded in this run. Shown after progressDoneSummary in update completion dialog. Always shown including count = 0.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataSummary": "อัปเดตข้อมูลไอเทมแล้ว {count} รายการ",
-  "@progressDoneItemDataSummary": {
-    "description": "Completion dialog main line for the manual 'update item data' (HoYoWiki metadata refresh) flow: how many distinct items had their metadata refreshed. Replaces the gacha-record summary for this flow.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataImagesSummary": "ดาวน์โหลดภาพไอเทมที่ขาดหายไปแล้ว {count} รายการ",
-  "@progressDoneItemDataImagesSummary": {
-    "description": "Completion dialog secondary line for the 'update item data' flow, shown only when count > 0: how many missing item images (icons) were backfilled during the metadata refresh.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataPrunedSummary": "ล้างข้อมูลภาษาที่ล้าสมัยของ {count} ไอเทมแล้ว",
-  "@progressDoneItemDataPrunedSummary": {
-    "description": "Completion dialog reminder line for the 'update item data' flow, shown only when count > 0: how many items had stale-language metadata (from a previous data-language conversion) cleaned up this run.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialFailed": "⚠ บางส่วนล้มเหลว: {names}",
-  "@progressPartialFailed": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "progressDoneImportSummary": "นำเข้า {accounts} บัญชีแล้ว: ใหม่ {added} รายการ, มีอยู่แล้ว {duplicate} รายการ",
-  "@progressDoneImportSummary": {
-    "description": "Completion dialog line shown when the import-then-fetch flow finishes: accounts imported, plus new vs already-present record counts.",
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "added": {
-        "type": "int"
-      },
-      "duplicate": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialImportFailed": "⚠ การนำเข้าบางส่วนล้มเหลว: {uids}",
-  "@progressPartialImportFailed": {
-    "description": "Completion dialog warning line shown when some UIDs failed to write to storage during import. uids is a comma-separated list.",
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "updateProgressHoyoWikiSearching": "กำลังค้นหาข้อมูลไอเทม {done}/{total}",
-  "@updateProgressHoyoWikiSearching": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "updateProgressHoyoWikiFetchingEntries": "กำลังดึงรายละเอียดไอเทม {done}/{total}",
-  "@updateProgressHoyoWikiFetchingEntries": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "updateProgressHoyoWikiDownloading": "กำลังดาวน์โหลดรูปภาพไอเทม {done}/{total}",
-  "@updateProgressHoyoWikiDownloading": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "errorAuthExpired": "การยืนยันตัวตนล้มเหลวต่อเนื่อง กรุณาเข้าสู่ระบบเกมใหม่",
   "errorRateLimited": "คำขอถี่เกินไป กรุณารอสักครู่แล้วลองใหม่",
   "errorServer": "เซิร์ฟเวอร์ผิดพลาด: {message}",
-  "@errorServer": {
-    "placeholders": {
-      "message": {
-        "type": "String"
-      }
-    }
-  },
   "errorNoRecords": "บัญชีนี้ยังไม่มีบันทึก banner ใดๆ",
   "pageOverviewTitle": "กราฟข้อมูลโดยรวม",
   "pageOverviewGachaSection": "สรุปการอธิษฐาน",
   "pageOverviewOdesSection": "สรุปภาวนา",
   "pageBannerRecordList": "รายการบันทึก",
   "rarityOverviewTitle": "ภาพรวม {star}",
-  "@rarityOverviewTitle": {
-    "description": "Section title above the record list / timeline showing every unique item of the given rarity the user pulled, each with a badge of how many copies were obtained.",
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "settingsTitle": "การตั้งค่า",
   "settingsAppearance": "ธีม",
   "settingsThemeSystem": "ตามระบบ",
@@ -402,57 +125,14 @@
   "settingsDataLanguageUnify": "แปลงภาษาของข้อมูลทันที",
   "settingsDataLanguageUnifying": "กำลังแปลง...",
   "settingsDataLanguageUnifyDone": "แปลงแล้ว {converted} รายการ, {unresolved} รายการไม่สามารถแปลงได้",
-  "@settingsDataLanguageUnifyDone": {
-    "placeholders": {
-      "converted": {
-        "type": "int"
-      },
-      "unresolved": {
-        "type": "int"
-      }
-    }
-  },
   "settingsDataLanguageUnifyFailed": "การแปลงล้มเหลว ข้อมูลไม่มีการเปลี่ยนแปลง กรุณาตรวจสอบเครือข่ายแล้วลองใหม่อีกครั้ง",
   "settingsDataLanguageUnifyPartialFailed": "การแปลงล้มเหลว {failed} บัญชี ข้อมูลของบัญชีดังกล่าวไม่มีการเปลี่ยนแปลง กรุณาตรวจสอบเครือข่ายแล้วลองใหม่อีกครั้ง",
-  "@settingsDataLanguageUnifyPartialFailed": {
-    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
-    "placeholders": {
-      "failed": {
-        "type": "int"
-      }
-    }
-  },
   "settingsDataManagement": "จัดการข้อมูล",
   "settingsGameDir": "โฟลเดอร์เกม",
-  "@settingsGameDir": {
-    "description": "Settings section title for the game folder."
-  },
   "settingsGameDirAuto": "ตรวจพบอัตโนมัติ: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Shows the automatically detected game folder path.",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsGameDirManual": "ตั้งค่าด้วยตนเอง: {path}",
-  "@settingsGameDirManual": {
-    "description": "Shows the manually chosen game folder path.",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsGameDirNone": "ไม่พบโฟลเดอร์เกม",
-  "@settingsGameDirNone": {
-    "description": "Shown when no game folder could be found."
-  },
   "actionClearGameDir": "ล้าง",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually chosen game folder."
-  },
   "settingsCloudSync": "การซิงค์ผ่านคลาวด์",
   "cloudSyncIntro": "เชื่อมโยงบัญชี Google เพื่อสำรองประวัติการอธิษฐานไปยัง Google ไดรฟ์ของคุณโดยอัตโนมัติ และซิงค์ระหว่างหลายอุปกรณ์",
   "cloudSyncUnconfigured": "บิลด์นี้ไม่ได้ตั้งค่าข้อมูลรับรอง Google OAuth จึงใช้การซิงค์ผ่านคลาวด์ไม่ได้",
@@ -460,13 +140,6 @@
   "cloudSyncAwaitingConsent": "เปิดเบราว์เซอร์แล้ว โปรดทำการอนุญาตให้เสร็จในเบราว์เซอร์...",
   "cloudSyncAwaitingConsentAndroid": "โปรดให้สิทธิ์ให้เสร็จในหน้าต่าง Google...",
   "cloudSyncLinkedAs": "เชื่อมโยงแล้ว: {email}",
-  "@cloudSyncLinkedAs": {
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncAutoToggle": "ซิงค์อัตโนมัติ",
   "cloudSyncAutoToggleHint": "ซิงค์อัตโนมัติเมื่อเปิดแอปและหลังข้อมูลมีการเปลี่ยนแปลง หากปิดไว้ยังซิงค์ด้วยตนเองได้",
   "cloudSyncNow": "ซิงค์ตอนนี้",
@@ -474,13 +147,6 @@
   "cloudSyncUnlinkConfirmTitle": "ยกเลิกการเชื่อมโยง",
   "cloudSyncUnlinkConfirmBody": "การซิงค์จะหยุดลง ข้อมูลในเครื่องและข้อมูลสำรองบนคลาวด์จะยังคงอยู่",
   "cloudSyncLastSynced": "ซิงค์ล่าสุด: {time}",
-  "@cloudSyncLastSynced": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncNeverSynced": "ยังไม่เคยซิงค์",
   "cloudSyncErrorNetwork": "ซิงค์ไม่สำเร็จ: ปัญหาเครือข่าย จะลองใหม่โดยอัตโนมัติ",
   "cloudSyncErrorBusy": "เลื่อนการซิงค์: มีการอัปเดตหรือการนำเข้ากำลังดำเนินอยู่ จะลองใหม่โดยอัตโนมัติ",
@@ -498,60 +164,23 @@
   "settingsMaskUidInUi": "ปิดบัง UID ในอินเทอร์เฟซ",
   "settingsMaskUidInUiHint": "เมื่อเปิดใช้งาน UID ในอินเทอร์เฟซและรายการบัญชีจะแสดง 3 หลักแรกและส่วนที่เหลือจะถูกปิดบัง (เช่น 123•••••) เหมาะสำหรับการสตรีมหรือการแชร์หน้าจอ ภาพแชร์ ไฟล์ส่งออก และกล่องโต้ตอบยืนยันการลบจะไม่ได้รับผลกระทบ",
   "settingsAdPrivacyOptions": "ตัวเลือกความเป็นส่วนตัวของโฆษณา",
-  "@settingsAdPrivacyOptions": {
-    "description": "Button label in Settings > Privacy that reopens Google's ad consent (UMP) privacy options form; shown only on Android in regions that require it."
-  },
   "settingsAdPrivacyOptionsHint": "เปลี่ยนการยินยอมให้แสดงโฆษณาที่ปรับให้เหมาะกับคุณ",
-  "@settingsAdPrivacyOptionsHint": {
-    "description": "One-line explanation shown above the ad privacy options button."
-  },
   "settingsPrivacyPolicy": "นโยบายความเป็นส่วนตัว",
-  "@settingsPrivacyPolicy": {
-    "description": "Button label in Settings > Privacy that opens the app's privacy policy page in the browser."
-  },
   "settingsAbout": "เกี่ยวกับ",
   "settingsAboutVersion": "เวอร์ชัน {version}",
-  "@settingsAboutVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "gameNameWuwa": "ตัววิเคราะห์การอัญเชิญ Wuthering Waves",
-  "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
-  "@gameNameGenshin": {
-    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
-  },
   "gameVersionsTitle": "เวอร์ชันเกมทั้งหมด",
   "gameVersionsSubtitle": "เครื่องมือวิเคราะห์กาชาสำหรับเกมต่าง ๆ จากผู้พัฒนาคนเดียวกัน แต่ละแอปเก็บข้อมูลแยกกัน",
   "gameVersionsCurrent": "กำลังใช้งานอยู่",
-  "@gameVersionsCurrent": {
-    "description": "Section heading above the card of the app the user is running."
-  },
   "gameVersionsInUse": "ใช้งานอยู่",
-  "@gameVersionsInUse": {
-    "description": "Status chip on the current app's card."
-  },
   "gameVersionsOthers": "เวอร์ชันอื่น",
   "gameVersionsDeviceNote": "สถานะการติดตั้งเป็นของอุปกรณ์เครื่องนี้",
-  "@gameVersionsDeviceNote": {
-    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
-  },
   "gameVersionsInstalled": "ติดตั้งแล้ว",
   "gameVersionsNotInstalled": "ยังไม่ได้ติดตั้ง",
   "gameVersionsOpen": "เปิด",
   "gameVersionsOpenFailed": "เปิดไม่ได้ อาจถูกถอนการติดตั้งไปแล้ว",
-  "@gameVersionsOpenFailed": {
-    "description": "Snackbar when launching another installed version fails."
-  },
   "gameVersionsSettingsHint": "ดูเวอร์ชันสำหรับเกมอื่นของเรา ดาวน์โหลดหรือเปิดได้ทันที",
-  "@gameVersionsSettingsHint": {
-    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
-  },
   "gameVersionsFuture": "อาจมีการรองรับเกมเพิ่มเติมในอนาคต...",
   "contributorsTitle": "รายชื่อผู้ให้การสนับสนุน",
   "contributorsSubtitle": "ขอขอบคุณเป็นพิเศษสำหรับผู้ที่มีส่วนช่วยเหลือต่อไปนี้ที่มีส่วนร่วมในการพัฒนาซอฟต์แวร์นี้!",
@@ -561,138 +190,29 @@
   "contributorsTranslationReviewer": "ผู้ตรวจสอบการแปล",
   "contributorsTranslatedLanguages": "ภาษาที่แปล",
   "contributorsHelpTranslate": "ไม่มีให้บริการในภาษาที่คุณต้องการ ? ช่วยเราแปล ！",
+  "contributorsTranslationGuide": "คู่มือการแปล",
   "contributorsProjectLicense": "ใบอนุญาตโปรเจค",
   "contributorsOpenSourceLicenses": "สัญญาอนุญาตโอเพนซอร์ส",
   "pityRank": "{star} pity",
-  "@pityRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityCurrent": "{current} / {threshold}",
-  "@pityCurrent": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "threshold": {
-        "type": "int"
-      }
-    }
-  },
   "pityDistance": "อีก {n} ครั้งถึง pity",
-  "@pityDistance": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityClose": "ใกล้ pity แล้ว! เหลืออีก {n} ครั้ง",
-  "@pityClose": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityGuaranteed": "รับประกัน pity",
   "pityNoMainRarity": "ยังไม่มี {star}",
-  "@pityNoMainRarity": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityBeginnerEnded": "สิ้นสุดแล้ว",
   "pityAverageInterval": "เฉลี่ย {n} ครั้ง",
-  "@pityAverageInterval": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "timelineNoRecordsForRank": "ยังไม่มีบันทึก {star}",
-  "@timelineNoRecordsForRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "timelineSinceLast": "{n} ครั้ง",
-  "@timelineSinceLast": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowLabel": "ตอนนี้",
   "timelineNowPulls": "ดึงแล้ว {n} ครั้ง",
-  "@timelineNowPulls": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceLast": "ห่างจาก {star} ล่าสุด {n} ครั้ง",
-  "@timelineNowSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceCrossPool": "นับจาก {star} ล่าสุดทุก banner รวม {n} ครั้ง",
-  "@timelineNowSinceCrossPool": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineMonthLabel": "{year} / {month}",
-  "@timelineMonthLabel": {
-    "placeholders": {
-      "year": {
-        "type": "String"
-      },
-      "month": {
-        "type": "String"
-      }
-    }
-  },
   "timelineScrollLeft": "เลื่อนซ้าย",
   "timelineScrollRight": "เลื่อนขวา",
   "timelineLoadMore": "โหลดเพิ่มเติม (เหลืออีก {n} รายการ)",
-  "@timelineLoadMore": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "filterRarityAll": "ทุกความหายาก",
   "filterRarityRankOnly": "ดูเฉพาะ {star}",
-  "@filterRarityRankOnly": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "filterKindAll": "ทุกประเภท",
   "filterSearchHint": "ค้นหาชื่อ…",
   "filterClear": "ล้างตัวกรอง",
@@ -700,138 +220,34 @@
   "pagerLast": "หน้าสุดท้าย",
   "pagerJumpTitle": "ไปที่หน้า",
   "pagerJumpLabel": "หน้า ({min}–{max})",
-  "@pagerJumpLabel": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpCurrent": "ขณะนี้อยู่หน้า {page} · {total} รายการ",
-  "@pagerJumpCurrent": {
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpGo": "ไป",
   "pagerJumpInvalid": "กรอกหมายเลขหน้า {min}–{max}",
-  "@pagerJumpInvalid": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "settingsClearActive": "ล้างข้อมูลบัญชีปัจจุบัน",
   "settingsClearAll": "ล้างข้อมูลทั้งหมด",
   "settingsRefetchHoyoWikiImagesTitle": "บังคับดึงภาพไอเทมใหม่",
-  "@settingsRefetchHoyoWikiImagesTitle": {
-    "description": "Settings → Data management → button: forcibly clears all cached HoYoWiki item images (icon + header) and re-fetches them from scratch."
-  },
   "settingsRefetchHoyoWikiImagesEmpty": "ยังไม่มีบันทึกการอธิษฐาน ไม่มีอะไรให้ดึงใหม่",
-  "@settingsRefetchHoyoWikiImagesEmpty": {
-    "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
-  },
   "confirmRefetchHoyoWikiTitle": "บังคับดึงภาพไอเทมใหม่",
-  "@confirmRefetchHoyoWikiTitle": {
-    "description": "Title of the AlertDialog confirming the refetch action."
-  },
   "confirmRefetchHoyoWikiBody": "จะล้างแคชรูปภาพไอเทมทั้งหมดในเครื่องและดาวน์โหลดไอคอนใหม่จาก HoYoWiki รูปรายละเอียดจะถูกดาวน์โหลดเมื่อเปิดไอเทมครั้งถัดไป อาจใช้เวลาหลายนาทีขึ้นอยู่กับจำนวนไอเทม",
-  "@confirmRefetchHoyoWikiBody": {
-    "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
-  },
   "confirmRefetchHoyoWikiConfirm": "เริ่มดึงใหม่",
-  "@confirmRefetchHoyoWikiConfirm": {
-    "description": "Confirm button label in the refetch AlertDialog."
-  },
   "settingsItemData": "ข้อมูลไอเทม",
-  "@settingsItemData": {
-    "description": "Settings page section title for item data (HoYoWiki metadata) controls."
-  },
   "settingsRefreshItemDataDesc": "ดึงข้อมูลรายละเอียดล่าสุดของไอเทมทั้งหมดจาก HoYoWiki ใหม่อีกครั้ง (คำอธิบาย รายการรูปภาพ ฯลฯ) โดยคงรูปภาพที่ดาวน์โหลดไว้แล้ว รูปภาพใหม่จะถูกดาวน์โหลดเมื่อเปิดรายละเอียดไอเทม",
-  "@settingsRefreshItemDataDesc": {
-    "description": "Description under the 'refresh item data' button explaining the non-destructive metadata refresh."
-  },
   "settingsRefreshItemDataTitle": "อัปเดตข้อมูลไอเทม",
-  "@settingsRefreshItemDataTitle": {
-    "description": "Settings → Item data → button: re-fetch latest HoYoWiki item metadata without clearing cached images."
-  },
   "settingsRefreshItemDataEmpty": "ยังไม่มีประวัติการอธิษฐาน ไม่สามารถอัปเดตข้อมูลไอเทมได้",
-  "@settingsRefreshItemDataEmpty": {
-    "description": "Tooltip shown when the refresh-item-data button is disabled because there are no gacha records on the device."
-  },
   "confirmRefreshItemDataTitle": "อัปเดตข้อมูลไอเทม?",
-  "@confirmRefreshItemDataTitle": {
-    "description": "Title of the AlertDialog confirming the non-destructive item metadata refresh."
-  },
   "confirmRefreshItemDataBody": "จะเชื่อมต่อ HoYoWiki เพื่อดึงข้อมูลรายละเอียดของไอเทมทั้งหมดใหม่อีกครั้ง อาจใช้เวลาสักครู่ขึ้นอยู่กับจำนวนไอเทม รูปภาพที่ดาวน์โหลดไว้แล้วจะถูกเก็บไว้และไม่ถูกลบ",
-  "@confirmRefreshItemDataBody": {
-    "description": "Body of the AlertDialog confirming the item metadata refresh; clarifies it is non-destructive."
-  },
   "confirmRefreshItemDataConfirm": "เริ่มอัปเดต",
-  "@confirmRefreshItemDataConfirm": {
-    "description": "Confirm button label in the refresh-item-data AlertDialog."
-  },
   "settingsImageCache": "แคชรูปภาพ",
-  "@settingsImageCache": {
-    "description": "Settings page section title for image cache controls."
-  },
   "settingsImageCacheTotal": "รวม",
-  "@settingsImageCacheTotal": {
-    "description": "Label for total cache size (icon + gallery)."
-  },
   "settingsImageCacheIcons": "ไอคอน",
-  "@settingsImageCacheIcons": {
-    "description": "Label for icon cache size (small thumbnails shown in wish list)."
-  },
   "settingsImageCacheGallery": "รูปรายละเอียด",
-  "@settingsImageCacheGallery": {
-    "description": "Label for gallery cache size (large detail images shown in item dialog)."
-  },
   "settingsImageCacheCalculating": "กำลังคำนวณ…",
-  "@settingsImageCacheCalculating": {
-    "description": "Loading placeholder while scanning cache size."
-  },
   "settingsImageCacheFailed": "ไม่สามารถอ่านขนาดแคชได้",
-  "@settingsImageCacheFailed": {
-    "description": "Shown when scanning cache size fails (e.g. permission denied)."
-  },
   "settingsImageCacheClearFailed": "ล้างรูปรายละเอียดไม่สำเร็จ",
-  "@settingsImageCacheClearFailed": {
-    "description": "Shown as a snackbar when clearing the detail-image (gallery) cache fails (e.g. file in use or permission denied)."
-  },
   "settingsImageCacheClearGallery": "ล้างรูปรายละเอียด",
-  "@settingsImageCacheClearGallery": {
-    "description": "Button label: clear gallery cache (keeps icons)."
-  },
   "confirmClearGalleryCacheTitle": "ล้างรูปรายละเอียดหรือไม่?",
-  "@confirmClearGalleryCacheTitle": {
-    "description": "Confirmation dialog title for clearing gallery cache."
-  },
   "confirmClearGalleryCacheBody": "จะลบรูปรายละเอียดประมาณ {size} แคชไอคอนจะถูกเก็บไว้ จะดาวน์โหลดใหม่เมื่อเปิดรายละเอียดครั้งถัดไป",
-  "@confirmClearGalleryCacheBody": {
-    "description": "Confirmation dialog body for clearing gallery cache; {size} is formatted bytes string (e.g. '123.4 MB').",
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearGalleryCacheConfirm": "ล้าง",
-  "@confirmClearGalleryCacheConfirm": {
-    "description": "Confirm button label for clearing gallery cache."
-  },
   "settingsExportData": "ส่งออกข้อมูล",
   "settingsImportData": "นำเข้าข้อมูล",
   "shareImageButton": "สร้างภาพแชร์",
@@ -842,13 +258,6 @@
   "shareImageShowFullUid": "แสดง UID เต็มในภาพ",
   "shareImageShowFullUidHint": "เมื่อปิด จะแสดงเพียง 3 ตัวแรก ส่วนที่เหลือจะถูกปิดบังด้วย •",
   "shareImageUpdatedAt": "ข้อมูลอัพเดทเมื่อ {time}",
-  "@shareImageUpdatedAt": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopiedOnly": "คัดลอกไปยังคลิปบอร์ดแล้ว",
   "shareImageFailed": "สร้างภาพแชร์ล้มเหลว",
   "shareImageActionCopy": "คัดลอกภาพ",
@@ -858,86 +267,18 @@
   "shareImagePreviewFailed": "สร้างตัวอย่างล้มเหลว",
   "shareImagePreviewZoom": "ขยาย",
   "shareImageSaved": "บันทึกแล้ว: {path}",
-  "@shareImageSaved": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "exportDialogSuccessTitle": "ส่งออกสำเร็จ",
   "exportDialogFailedTitle": "ส่งออกล้มเหลว",
   "settingsExportFailed": "ส่งออกล้มเหลว: {error}",
-  "@settingsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSuccess": "ส่งออกไปยัง {path} แล้ว",
-  "@settingsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsImportConfirmTitle": "ยืนยันการนำเข้า",
   "settingsImportConfirmIntro": "กำลังจะนำเข้า {accounts} บัญชี (รวม {records} รายการ):",
-  "@settingsImportConfirmIntro": {
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "records": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImportConfirmMergeHeader": "บัญชีต่อไปนี้จะถูกผสานกับข้อมูลในเครื่อง โดยจะไม่ลบระเบียนที่มีอยู่:",
   "settingsImportConfirmNoConflict": "ไม่มีข้อมูลที่ขัดแย้ง",
   "settingsImportConfirmPreserveFooter": "บัญชีอื่นที่มีอยู่ ({uids}) จะถูกเก็บไว้",
-  "@settingsImportConfirmPreserveFooter": {
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "settingsImportSuccess": "นำเข้า {accounts} บัญชี ({records} รายการ) สำเร็จ",
-  "@settingsImportSuccess": {
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "records": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImportPartial": "นำเข้าสำเร็จ {success}/{total} บัญชี; ล้มเหลว: {failedUids}",
-  "@settingsImportPartial": {
-    "placeholders": {
-      "success": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "failedUids": {
-        "type": "String"
-      }
-    }
-  },
   "settingsImportFailed": "นำเข้าล้มเหลว: {reason}",
-  "@settingsImportFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "importReasonInvalidFormat": "รูปแบบไฟล์ไม่ถูกต้องหรือไฟล์เสียหาย",
   "importReasonUnsupportedVersion": "ไฟล์นี้ถูกส่งออกจากแอปเวอร์ชันที่ใหม่กว่า กรุณาอัปเดตแอปก่อนนำเข้า",
   "importReasonUnreadable": "ไม่สามารถอ่านไฟล์ได้",
@@ -950,95 +291,18 @@
   "platformPickerRequestHint": "ไม่มีแพลตฟอร์มที่คุณต้องการใช่ไหม?",
   "platformPickerRequestLink": "สร้าง Issue เพื่อแจ้งให้เราทราบ",
   "importReasonNotPlatformFile": "ไฟล์นี้ไม่ใช่ไฟล์ส่งออกของ {platform} ที่ถูกต้อง",
-  "@importReasonNotPlatformFile": {
-    "placeholders": {
-      "platform": {
-        "type": "String"
-      }
-    }
-  },
   "platformUigfSubtitle": "genshin-wish-export และเครื่องมืออื่น ๆ · JSON",
   "platformPaimonMoeSubtitle": "paimon.moe · Excel",
   "importTargetAccountTitle": "นำเข้าไปยังบัญชีใด",
   "importTargetAccountBody": "ไฟล์ส่งออกของ {platform} ไม่มี UID กรุณาเลือกบัญชีเจ้าของบันทึกเหล่านี้",
-  "@importTargetAccountBody": {
-    "placeholders": {
-      "platform": {
-        "type": "String"
-      }
-    }
-  },
   "importTargetAccountOtherUid": "UID อื่น",
   "importTargetAccountUidHint": "ป้อน UID",
   "importTargetAccountRecordCount": "มี {count} รายการในเครื่องนี้",
-  "@importTargetAccountRecordCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "importReasonUigfVersionTooNew": "ไฟล์นี้ใช้ UIGF เวอร์ชันใหม่กว่า ({version}) ซึ่งยังไม่รองรับ กรุณาอัปเดตแอป หรือส่งออกเป็น v4 จากเครื่องมือต้นทาง",
-  "@importReasonUigfVersionTooNew": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "importReasonUnknownGachaType": "ไฟล์มีประเภทการอธิษฐานที่ไม่รองรับ ({types})",
-  "@importReasonUnknownGachaType": {
-    "placeholders": {
-      "types": {
-        "type": "String"
-      }
-    }
-  },
   "importReasonItemUnresolved": "ไม่สามารถเติมข้อมูลไอเทม ({item}) ได้ กรุณาตรวจสอบการเชื่อมต่อเครือข่ายแล้วลองอีกครั้ง",
-  "@importReasonItemUnresolved": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
   "importOverlapWarning": "⚠ {uid}: ช่วง {from} ถึง {to} มีบันทึกทั้งสองฝั่ง แต่การสุ่ม {groups} ครั้งไม่ตรงกับบันทึกทางการในเครื่องนี้เลยสักครั้ง อาจเลือกบัญชีผิด หรือไฟล์ใช้เขตเวลาต่างกัน",
-  "@importOverlapWarning": {
-    "placeholders": {
-      "uid": {
-        "type": "String"
-      },
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      },
-      "groups": {
-        "type": "int"
-      }
-    }
-  },
   "importOverlapWarningPartial": "⚠ {uid}: ช่วง {from} ถึง {to} มีบันทึกทั้งสองฝั่ง แต่การสุ่ม {groups} ครั้งตรงกับบันทึกทางการในเครื่องนี้เพียง {matched} ครั้ง อาจเลือกบัญชีผิด หรือไฟล์ใช้เขตเวลาต่างกัน",
-  "@importOverlapWarningPartial": {
-    "placeholders": {
-      "uid": {
-        "type": "String"
-      },
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      },
-      "groups": {
-        "type": "int"
-      },
-      "matched": {
-        "type": "int"
-      }
-    }
-  },
   "confirmImportAnyway": "นำเข้าอยู่ดี",
   "importResolvingItems": "กำลังเติมข้อมูลไอเทม...",
   "settingsExportSelectTitle": "เลือกบัญชีที่จะส่งออก",
@@ -1046,22 +310,8 @@
   "settingsImportMergeBadge": "ผสาน",
   "accountsPickerSelectAll": "เลือกทั้งหมด",
   "accountRecordCount": "{n} รายการ",
-  "@accountRecordCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "confirmTitle": "ยืนยันการดำเนินการ",
   "confirmClearActiveBody": "การดำเนินการนี้จะลบบันทึกการอธิษฐานทั้งหมดของ UID {uid} อย่างถาวร กรุณาพิมพ์ UID เพื่อยืนยัน:",
-  "@confirmClearActiveBody": {
-    "placeholders": {
-      "uid": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearAllBody": "การดำเนินการนี้จะลบบันทึกการอธิษฐานของทุกบัญชีอย่างถาวร กรุณาพิมพ์ DELETE เพื่อยืนยัน:",
   "confirmDelete": "ลบ",
   "confirmImport": "นำเข้า",
@@ -1069,13 +319,6 @@
   "confirmContinue": "ดำเนินการต่อ",
   "accountListEmpty": "ยังไม่มีบัญชีใดๆ",
   "accountLastUpdated": "อัพเดทล่าสุด {time}",
-  "@accountLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "accountActiveTag": "ใช้งานอยู่",
   "accountSetActive": "ตั้งเป็นบัญชีหลัก",
   "accountRemove": "ลบ",
@@ -1088,647 +331,164 @@
   "accountDragHandleTooltip": "ลากเพื่อเรียงลำดับ",
   "loadingBootstrap": "กำลังโหลด…",
   "timelineTopRarityTitle": "ไทม์ไลน์ {star} ({n})",
-  "@timelineTopRarityTitle": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "bannerTopRarityCountTitle": "จำนวนไอเทมความหายากสูงสุดแต่ละ banner",
   "bannerTopRarityPullsSinceLast": "ห่างจาก {star} ล่าสุด {n} ครั้ง",
-  "@bannerTopRarityPullsSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "updateTitle": "มีเวอร์ชันใหม่ {version} พร้อมใช้งาน",
-  "@updateTitle": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateReleasedAt": "เผยแพร่เมื่อ {date}",
-  "@updateReleasedAt": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "updateButtonDownload": "ดาวน์โหลด",
   "updateButtonUpdate": "อัปเดต",
   "updateNotesUnavailable": "ไม่สามารถแสดงบันทึกประจำรุ่นได้ในขณะนี้ ดูรายละเอียดได้ที่ Google Play",
   "updateDownloadingMessage": "กำลังดาวน์โหลดอัปเดต...",
-  "@updateDownloadingMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
-  },
   "updateDownloadedMessage": "ดาวน์โหลดอัปเดตแล้ว",
-  "@updateDownloadedMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
-  },
   "updateDownloadingVersionMessage": "กำลังดาวน์โหลดอัปเดต {version}...",
-  "@updateDownloadingVersionMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateDownloadedVersionMessage": "ดาวน์โหลดอัปเดต {version} แล้ว",
-  "@updateDownloadedVersionMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateRestartAction": "รีสตาร์ท",
   "updateInAppUnavailable": "อัปเดตในแอปไม่ได้ในขณะนี้ โปรดอัปเดตจาก Google Play",
   "updateInstallRestartAction": "ติดตั้งและรีสตาร์ท",
-  "@updateInstallRestartAction": {
-    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
-  },
   "updateInAppUnavailableWindows": "อัปเดตในแอปไม่ได้ในขณะนี้ โปรดดาวน์โหลดเวอร์ชันใหม่จาก GitHub",
-  "@updateInAppUnavailableWindows": {
-    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
-  },
   "updateOpenGitHub": "เปิด GitHub",
-  "@updateOpenGitHub": {
-    "description": "Windows bottom status bar action that opens the latest GitHub release page"
-  },
   "updateButtonSkip": "ข้ามเวอร์ชันนี้",
   "updateButtonLater": "ภายหลัง",
   "updateCheckButton": "ตรวจสอบอัพเดท",
   "updateChecking": "กำลังตรวจสอบ…",
   "updateAlreadyLatest": "เป็นเวอร์ชันล่าสุดแล้ว",
   "updateCheckFailed": "ตรวจสอบอัพเดทล้มเหลว: {reason}",
-  "@updateCheckFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorNetwork": "ไม่สามารถเชื่อมต่อได้ กรุณาตรวจสอบเครือข่าย",
   "updateErrorTimeout": "คำขอหมดเวลา",
   "updateErrorRateLimited": "GitHub API เกินโควต้า กรุณารอสักครู่แล้วลองใหม่",
   "updateErrorServer": "เซิร์ฟเวอร์ผิดพลาด (HTTP {status})",
-  "@updateErrorServer": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorFormat": "รูปแบบการตอบกลับผิดปกติ",
   "updateErrorPlay": "เชื่อมต่อ Google Play ไม่ได้ หรือแอปนี้ไม่ได้ติดตั้งจาก Google Play",
   "currentReleaseTitle": "บันทึกการอัปเดตเวอร์ชันปัจจุบัน",
-  "@currentReleaseTitle": {
-    "description": "Title of the dialog showing release notes for the currently installed version."
-  },
   "currentReleaseNotFound": "ไม่พบบันทึกการอัปเดตสำหรับ {version}",
-  "@currentReleaseNotFound": {
-    "description": "Shown inside the current-release dialog when GitHub returns 404 for the version's tag.",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "currentReleaseOpenOnGithub": "ดูบน GitHub",
-  "@currentReleaseOpenOnGithub": {
-    "description": "Action button: open this release page on github.com in the external browser."
-  },
   "currentReleaseOpenReleasesPage": "ไปที่หน้า GitHub Releases",
-  "@currentReleaseOpenReleasesPage": {
-    "description": "Action button shown when no release was found / rate-limited: open the repo's GitHub Releases listing."
-  },
   "aboutViewReleaseNotes": "ดูบันทึกการอัปเดต",
-  "@aboutViewReleaseNotes": {
-    "description": "Settings > About: button next to the version label that opens the current-release dialog."
-  },
   "aboutRateOnPlay": "ให้คะแนนบน Google Play",
-  "@aboutRateOnPlay": {
-    "description": "Settings > About (Android only): button on its own row that opens the app's Google Play store listing so the user can rate it."
-  },
   "updateErrorWipeHoyoWikiCache": "ล้างแคชภาพไม่สำเร็จ: {detail}",
-  "@updateErrorWipeHoyoWikiCache": {
-    "description": "Force-refetch flow: failed to clear hoyowiki_index.json or hoyowiki_cache/ directory. {detail} is the sanitized exception message.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogs": "Logs ดีบัก",
-  "@settingsLogs": {},
   "settingsLogsHint": "เมื่อพบปัญหา สามารถส่งออก log ให้นักพัฒนาช่วยตรวจสอบได้",
-  "@settingsLogsHint": {},
   "settingsLogsReport": "รายงานปัญหา",
-  "@settingsLogsReport": {},
   "settingsLogsExport": "ส่งออก logs",
-  "@settingsLogsExport": {},
   "settingsLogsOpenFolder": "เปิดโฟลเดอร์ logs",
-  "@settingsLogsOpenFolder": {},
   "settingsLogsClear": "ล้าง logs ทั้งหมด",
-  "@settingsLogsClear": {},
   "settingsLogsExportSuccess": "ส่งออก logs แล้ว: {path}",
-  "@settingsLogsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsExportFailed": "ส่งออก logs ล้มเหลว: {error}",
-  "@settingsLogsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsClearConfirmBody": "การดำเนินการนี้จะลบไฟล์ทั้งหมดใน logs/ อย่างถาวร หากต้องการ logs สำหรับรายงานปัญหา กรุณาส่งออกก่อน กรุณาพิมพ์ CLEAR เพื่อยืนยัน",
   "galleryCardLabel": "Card",
-  "@galleryCardLabel": {
-    "description": "Item detail dialog gallery: chip label for the card (pic) page. Maps to hoyowiki entry_page gallery_character.pic; not the item's own name."
-  },
   "galleryIconLabel": "ไอคอน",
-  "@galleryIconLabel": {
-    "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
-  },
   "galleryPrevTab": "ก่อนหน้า",
-  "@galleryPrevTab": {
-    "description": "Item detail dialog gallery: tooltip for the left triangle arrow that selects the PREVIOUS tab/chip. Not a viewport scroll — it switches the selected gallery page."
-  },
   "galleryNextTab": "ถัดไป",
-  "@galleryNextTab": {
-    "description": "Item detail dialog gallery: tooltip for the right triangle arrow that selects the NEXT tab/chip."
-  },
   "detailScrollDown": "เลื่อนลง",
-  "@detailScrollDown": {
-    "description": "Item detail dialog (two-column layout): tooltip for the down-chevron button that scrolls the left info column down."
-  },
   "actionViewOnHoYoWiki": "เปิดใน HoYoWiki",
-  "@actionViewOnHoYoWiki": {
-    "description": "Item detail dialog actions: button label that opens the HoYoLAB Wiki entry page for the current item in the default browser."
-  },
   "galleryLazyLoadFailed": "โหลดรูปภาพไม่สำเร็จ",
-  "@galleryLazyLoadFailed": {
-    "description": "Item detail dialog gallery: message shown in the image area when lazy download of a gallery image fails."
-  },
   "actionRetry": "ลองอีกครั้ง",
-  "@actionRetry": {
-    "description": "Generic retry button label; used in item detail dialog gallery when lazy image download fails."
-  },
   "actionCloseImagePreview": "ปิดตัวอย่างรูปภาพ",
-  "@actionCloseImagePreview": {
-    "description": "Tooltip and semantic label for the close (X) button on the full-screen zoomable image overlay opened from the item detail dialog gallery."
-  },
   "actionCopyImage": "คัดลอกรูปภาพ",
-  "@actionCopyImage": {
-    "description": "Item detail dialog image menu: option that copies the currently shown image to the system clipboard as PNG."
-  },
   "actionSaveImage": "บันทึกรูปภาพ",
-  "@actionSaveImage": {
-    "description": "Item detail dialog image menu: option that opens the system save dialog to save the currently shown image as PNG."
-  },
   "actionZoomIn": "ขยาย",
-  "@actionZoomIn": {
-    "description": "Tooltip for the zoom-in toggle button on the full-screen zoomable image overlay; shown when the image is at fit (clicking zooms in)."
-  },
   "actionZoomOut": "ย่อ",
-  "@actionZoomOut": {
-    "description": "Tooltip for the zoom-out toggle button on the full-screen zoomable image overlay; shown when the image is zoomed in (clicking returns to fit)."
-  },
   "actionRefetchImage": "ดึงรูปภาพอีกครั้ง",
-  "@actionRefetchImage": {
-    "description": "Item detail dialog image menu: option that re-downloads the currently shown image, overwriting the cached copy."
-  },
   "imageCopied": "คัดลอกรูปภาพไปยังคลิปบอร์ดแล้ว",
-  "@imageCopied": {
-    "description": "Item detail dialog snackbar shown when the image is successfully copied to the clipboard."
-  },
   "imageCopyFailed": "คัดลอกรูปภาพไม่สำเร็จ",
-  "@imageCopyFailed": {
-    "description": "Item detail dialog snackbar shown when copying the image to the clipboard fails."
-  },
   "imageSaveFailed": "บันทึกรูปภาพไม่สำเร็จ",
-  "@imageSaveFailed": {
-    "description": "Item detail dialog snackbar shown when saving the image to disk fails."
-  },
   "imageSavedTo": "บันทึกไปยัง {path} แล้ว",
-  "@imageSavedTo": {
-    "description": "Item detail dialog snackbar shown after the image is saved, with the full save path.",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "luckTierLucky": "โชคดี",
   "luckTierAverage": "ปกติ",
   "luckTierUnlucky": "โชคร้าย",
   "manualUrlEntry": "ป้อน URL ประวัติการอธิษฐานด้วยตนเอง",
-  "@manualUrlEntry": {
-    "description": "Link on the waiting dialog that opens the manual wish history URL input dialog"
-  },
   "manualUrlTitle": "ป้อน URL ประวัติการอธิษฐานด้วยตนเอง",
-  "@manualUrlTitle": {
-    "description": "Title of the manual wish history URL input dialog"
-  },
   "manualUrlHint": "หากคุณได้ URL ประวัติการอธิษฐานมาด้วยวิธีอื่นแล้ว (เช่น ด้วยเครื่องมือบนคอมพิวเตอร์) สามารถวางที่นี่ได้ จะวางข้อความทั้งหมดก็ได้ แอปจะค้นหา URL ให้อัตโนมัติ",
-  "@manualUrlHint": {
-    "description": "Explanation above the text field of the manual URL input dialog"
-  },
   "manualUrlFieldHint": "วาง URL...",
-  "@manualUrlFieldHint": {
-    "description": "Placeholder of the text field in the manual URL input dialog"
-  },
   "manualUrlPaste": "วางจากคลิปบอร์ด",
-  "@manualUrlPaste": {
-    "description": "Button that pastes the clipboard into the manual URL input field"
-  },
   "manualUrlNotFound": "ไม่พบ URL ประวัติการอธิษฐาน โปรดตรวจสอบเนื้อหาที่วาง",
-  "@manualUrlNotFound": {
-    "description": "Error shown when the pasted text contains no valid wish history URL"
-  },
   "manualUrlWarning": "URL นี้มีข้อมูลรับรองบัญชีของคุณ อย่าแชร์แบบสาธารณะ และจะหมดอายุเมื่อผ่านไปสักระยะ",
-  "@manualUrlWarning": {
-    "description": "Security warning at the bottom of the manual URL input dialog"
-  },
   "manualUrlSubmit": "ตกลง",
-  "@manualUrlSubmit": {
-    "description": "Confirm button of the manual wish history URL input dialog"
-  },
   "progressWaitingLog": "กำลังรอให้คุณเปิดหน้าประวัติการอธิษฐานในเกม...",
-  "@progressWaitingLog": {
-    "description": "Android waiting dialog title while watching the system log for the wish history URL"
-  },
   "progressOpenGameHintAndroid": "กรุณาเปิด Genshin Impact → การอธิษฐาน → ประวัติการอธิษฐาน",
-  "@progressOpenGameHintAndroid": {
-    "description": "Android waiting dialog hint telling the player where to open the wish history in the game"
-  },
   "progressCheckingLogAccess": "กำลังเตรียมอ่านบันทึกของเกม...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting dialog title while deciding how to read the system log"
-  },
   "progressLogUnavailableTitle": "รับ URL ประวัติการอธิษฐานอัตโนมัติไม่ได้",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting dialog title when the URL cannot be read automatically"
-  },
   "logUnavailableNotPaired": "ยังไม่ได้ตั้งค่าการอ่านบันทึกของเกม ตั้งค่าเพียงครั้งเดียว แล้วทุกครั้งที่อัปเดตจะอ่านให้อัตโนมัติ",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
   "logUnavailableNoWifi": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ใช้ได้เฉพาะบน Wi‑Fi เมื่อเชื่อมต่อ Wi‑Fi แล้ว แอปจะดำเนินการต่อโดยอัตโนมัติ หรือจะป้อน URL ประวัติการอธิษฐานด้วยตนเองก็ได้",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi"
-  },
   "logRootDeniedHint": "พบสิทธิ์ root แต่แอปนี้ไม่ได้รับสิทธิ์ root หากต้องการอ่านด้วย root ให้อนุญาตแอปนี้ในตัวจัดการ root (เช่น รายการ Superuser ของ Magisk) แล้วกลับมา แอปจะลองใหม่โดยอัตโนมัติ",
-  "@logRootDeniedHint": {
-    "description": "Hint shown when the device is rooted but root access was not granted"
-  },
   "logSamsungAutoBlockerHint": "บนอุปกรณ์ Samsung: หากเปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้ ให้ไปที่ “การตั้งค่า” → “ความปลอดภัยและความเป็นส่วนตัว” → “ตัวบล็อกอัตโนมัติ” แล้วปิด",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
   "logUnavailableAdbFailed": "เชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้ โปรดยกเลิกแล้วอัปเดตอีกครั้ง หากเชื่อมต่อไม่ได้หลายครั้ง การจับคู่อาจหมดอายุ โปรดจับคู่ใหม่ หากยังใช้ไม่ได้ อุปกรณ์นี้อาจไม่รองรับการอ่านอัตโนมัติ ให้ป้อน URL ด้วยตนเองแทน",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when connecting to wireless debugging failed"
-  },
   "logUnavailableWirelessOff": "อุปกรณ์ของคุณไม่อนุญาตให้แอปนี้เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi โปรดเปิดเองในหน้าการแก้ไขข้อบกพร่องผ่าน Wi‑Fi แล้วกลับมา แอปจะดำเนินการต่อโดยอัตโนมัติ",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when the app cannot turn on wireless debugging itself"
-  },
   "logUnavailableNetworkNotAllowed": "เครือข่าย Wi‑Fi นี้ยังไม่ได้รับอนุญาตสำหรับการแก้ไขข้อบกพร่องผ่าน Wi‑Fi แตะอนุญาตในหน้าต่างของระบบ (ติ๊ก “อนุญาตในเครือข่ายนี้เสมอ” เพื่อไม่ให้ถามอีก) แล้วแอปจะดำเนินการต่อโดยอัตโนมัติ หากปิดหน้าต่างไปแล้ว ให้แตะลองอีกครั้ง",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi is not yet allowed for wireless debugging"
-  },
   "logUnavailableUnsupported": "อุปกรณ์นี้อ่าน URL ประวัติการอธิษฐานอัตโนมัติไม่ได้ (ต้องใช้ Android 11 ขึ้นไป หรือมีสิทธิ์ root) โปรดป้อนด้วยตนเอง",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when this device cannot read the URL automatically"
-  },
   "logUnavailableGameNotInstalled": "ไม่พบ Genshin Impact ในอุปกรณ์นี้ เมื่อติดตั้งแล้วให้กลับมาที่นี่ ระบบจะตรวจหาให้อัตโนมัติ",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Reason shown when Genshin Impact is not installed on the device"
-  },
   "actionOpenGame": "เปิด Genshin Impact",
-  "@actionOpenGame": {
-    "description": "Button that launches Genshin Impact from the Android waiting dialog"
-  },
   "actionOpenWirelessDebugging": "เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi",
-  "@actionOpenWirelessDebugging": {
-    "description": "Button that opens the system Wireless debugging page"
-  },
   "progressLogConnectionLost": "การเชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ขาดหาย กำลังเชื่อมต่อใหม่... หากไม่กลับมา โปรดตรวจสอบ Wi‑Fi หรือป้อน URL ด้วยตนเอง",
-  "@progressLogConnectionLost": {
-    "description": "Warning shown while the wireless debugging connection is lost and reconnecting"
-  },
   "progressWirelessLeftOnHint": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ยังเปิดอยู่ คุณปิดได้ในการตั้งค่าระบบ",
-  "@progressWirelessLeftOnHint": {
-    "description": "Completion hint when wireless debugging could not be turned off by the app"
-  },
   "progressRetentionGapHint": "⚠ ไม่ได้ดึงบันทึกมานานกว่า 6 เดือน: {names} เกมเก็บบันทึกไว้เพียง 6 เดือนล่าสุด จึงอาจมีบันทึกในช่วงระหว่างนั้นขาดหายไป",
-  "@progressRetentionGapHint": {
-    "description": "Warning on the update completion screen listing pools whose records have not been fetched for longer than the official 6-month record retention, so records from the gap may be missing",
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "progressCredentialReady": "ได้ URL ประวัติการอธิษฐานแล้ว กำลังเตรียมดึงประวัติการอธิษฐาน...",
-  "@progressCredentialReady": {
-    "description": "Android waiting dialog text when the URL was found while the app was in the background"
-  },
   "actionRedetectGame": "ตรวจหาอีกครั้ง",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Genshin Impact is installed"
-  },
   "updateOpenPlayStore": "เปิด Google Play",
-  "@updateOpenPlayStore": {
-    "description": "Button that opens a Google Play page: the Genshin Impact page, or this app's page when an in-app update cannot run"
-  },
   "actionSetupLogAccess": "ตั้งค่า",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
   "actionRepair": "จับคู่ใหม่",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
-  },
   "setupTitle": "อ่านบันทึกระบบ",
-  "@setupTitle": {
-    "description": "App bar title of the log access setup disclosure page"
-  },
   "setupWhyTitle": "ทำไมต้องตั้งค่านี้?",
-  "@setupWhyTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhyBody": "Android ไม่อนุญาตให้แอปอ่านบันทึกระบบของแอปอื่นโดยตรง แอปนี้จึงใช้ฟีเจอร์การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ที่มีในระบบเพื่ออ่าน URL ประวัติการอธิษฐานของ Genshin Impact",
-  "@setupWhyBody": {
-    "description": "Disclosure page: why the app needs wireless debugging"
-  },
   "setupWhatTitle": "สิ่งที่แอปนี้ทำ",
-  "@setupWhatTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhatBody": "• อ่านเฉพาะ URL ประวัติการอธิษฐานของ Genshin Impact\n• ตัดการเชื่อมต่อทันทีหลังอ่านเสร็จ และปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi หากแอปนี้เป็นผู้เปิดไว้\n• ให้สิทธิ์ตัวเองในการเปิดและปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เพื่อที่คุณจะไม่ต้องตั้งค่าใหม่\n• ยกเลิกได้ทุกเมื่อในการตั้งค่า",
-  "@setupWhatBody": {
-    "description": "Disclosure page bullet list. Keep the line breaks."
-  },
   "setupNeedTitle": "สิ่งที่ต้องมี",
-  "@setupNeedTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupNeedBody": "Android 11 ขึ้นไป, Wi‑Fi, อนุญาตการแจ้งเตือน",
-  "@setupNeedBody": {
-    "description": "Disclosure page requirements"
-  },
   "setupStart": "เริ่มตั้งค่า",
-  "@setupStart": {
-    "description": "Disclosure page primary button"
-  },
   "setupUseManual": "ป้อน URL ด้วยตนเองแทน",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
-  },
   "setupPairTitle": "จับคู่การแก้ไขข้อบกพร่องผ่าน Wi‑Fi",
-  "@setupPairTitle": {
-    "description": "App bar title of the pairing guide page"
-  },
   "setupStepDevOptions": "1. เปิดตัวเลือกสำหรับนักพัฒนาแอป",
-  "@setupStepDevOptions": {
-    "description": "Pairing guide step 1 title"
-  },
   "setupStepDevOptionsBody": "1. เปิดหน้าเกี่ยวกับในการตั้งค่าระบบ (เช่น “เกี่ยวกับโทรศัพท์” หรือ “เกี่ยวกับแท็บเล็ต”)\n2. หา “หมายเลขบิลด์” แล้วแตะ 7 ครั้ง\n3. เมื่อเห็นข้อความ “ตอนนี้คุณเป็นนักพัฒนาซอฟต์แวร์แล้ว” ให้กลับมาที่แอปนี้",
-  "@setupStepDevOptionsBody": {
-    "description": "Pairing guide step 1 instructions. Keep the line breaks."
-  },
   "setupDevOptionsUndetected": "ตัวเลือกสำหรับนักพัฒนาแอปยังปิดอยู่ หากตอนแตะ “หมายเลขบิลด์” ระบบแจ้งว่าไม่ต้องดำเนินการเพิ่มเติม (เช่น “คุณเป็นนักพัฒนาซอฟต์แวร์อยู่แล้ว”) แสดงว่าสวิตช์หลักของตัวเลือกสำหรับนักพัฒนาแอปถูกปิดอยู่ ให้เปิดตัวเลือกสำหรับนักพัฒนาแอป เปิดสวิตช์ด้านบนสุด แล้วกลับมาที่แอปนี้",
-  "@setupDevOptionsUndetected": {
-    "description": "Pairing guide step 1 hint shown after the user returns to the app and developer options are still off: the entry can stay visible while the developer options switch is off, so tell them to turn that switch on."
-  },
   "setupOpenAbout": "เปิดหน้าเกี่ยวกับ",
-  "@setupOpenAbout": {
-    "description": "Button that opens the system About page"
-  },
   "setupStepDevOptionsDone": "1. เปิดตัวเลือกสำหรับนักพัฒนาแอปแล้ว",
-  "@setupStepDevOptionsDone": {
-    "description": "Pairing guide step 1 done"
-  },
   "setupStepNotifications": "2. อนุญาตการแจ้งเตือน",
-  "@setupStepNotifications": {
-    "description": "Pairing guide step 2 title"
-  },
   "setupStepNotificationsBody": "คุณจะต้องป้อนรหัสจับคู่ในการแจ้งเตือน จึงต้องอนุญาตให้แอปนี้แสดงการแจ้งเตือน",
-  "@setupStepNotificationsBody": {
-    "description": "Pairing guide step 2 explanation"
-  },
   "setupAllowNotifications": "อนุญาตการแจ้งเตือน",
-  "@setupAllowNotifications": {
-    "description": "Button that requests notification permission"
-  },
   "setupOpenNotificationSettings": "เปิดการตั้งค่าการแจ้งเตือน",
-  "@setupOpenNotificationSettings": {
-    "description": "Button that opens the app's notification settings after the permission was denied"
-  },
   "setupStepNotificationsDone": "2. อนุญาตการแจ้งเตือนแล้ว",
-  "@setupStepNotificationsDone": {
-    "description": "Pairing guide step 2 done"
-  },
   "setupStepPair": "3. จับคู่",
-  "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
-  },
   "setupStepPairBody": "1. แตะปุ่มด้านล่างเพื่อเปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi\n2. เปิด “การแก้ไขข้อบกพร่องผ่าน Wi‑Fi” แล้วแตะ “จับคู่อุปกรณ์ด้วยรหัสการจับคู่”\n3. ปัดลงจากด้านบนของหน้าจอ แล้วป้อนรหัสการจับคู่ 6 หลักที่แสดงบนหน้าจอจับคู่ของการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ในการแจ้งเตือนของแอปนี้",
-  "@setupStepPairBody": {
-    "description": "Pairing guide step 3 instructions. Keep the line breaks."
-  },
   "setupSamsungAutoBlockerHint": "อุปกรณ์ Samsung: หากสวิตช์ “การแก้ไขข้อบกพร่องผ่าน Wi‑Fi” เป็นสีเทาและกดแล้วไม่ตอบสนอง ให้ไปที่ “การตั้งค่า” → “ความปลอดภัยและความเป็นส่วนตัว” → “ตัวบล็อกอัตโนมัติ” แล้วปิด",
-  "@setupSamsungAutoBlockerHint": {
-    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
-  },
   "setupNoWifi": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ใช้ได้เฉพาะบน Wi‑Fi เชื่อมต่อ Wi‑Fi ก่อน แล้วแตะ “เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi”",
-  "@setupNoWifi": {
-    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
-  },
   "setupWaitingCode": "กำลังรอให้คุณป้อนรหัสจับคู่ในการแจ้งเตือน...\nป้อนรหัสขณะที่หน้าจับคู่ในการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ยังเปิดอยู่",
-  "@setupWaitingCode": {
-    "description": "Pairing guide while waiting for the code. Keep the line break."
-  },
   "setupOpenWirelessAgain": "เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi อีกครั้ง",
-  "@setupOpenWirelessAgain": {
-    "description": "Button to open Wireless debugging again while waiting"
-  },
   "setupPairing": "กำลังจับคู่...",
-  "@setupPairing": {
-    "description": "Shown while pairing and granting permission"
-  },
   "setupConnectFailedTitle": "จับคู่แล้ว แต่เชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้",
-  "@setupConnectFailedTitle": {
-    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedBody": "แอปนี้จับคู่กับอุปกรณ์แล้ว แต่เชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้ อุปกรณ์บางรุ่นมีระบบที่จำกัดไม่ให้แอปเชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi จากในอุปกรณ์เอง",
-  "@setupConnectFailedBody": {
-    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
-  },
   "setupConnectFailedHowTitle": "สิ่งที่ลองทำได้",
-  "@setupConnectFailedHowTitle": {
-    "description": "Card title for things to try when the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedHowBody": "1. ในหน้าการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ให้ปิดสวิตช์แล้วเปิดใหม่\n2. กลับมาที่แอปแล้วแตะ “ลองอีกครั้ง”\n\nหากยังใช้ไม่ได้ อุปกรณ์นี้อาจไม่รองรับการอ่านอัตโนมัติ ให้ป้อน URL ด้วยตนเองแทน",
-  "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
-  },
   "setupGrantFailedTitle": "จับคู่แล้ว เหลืออีกหนึ่งขั้นตอน",
-  "@setupGrantFailedTitle": {
-    "description": "Card title when pairing worked but the permission grant failed"
-  },
   "setupGrantFailedBody": "อุปกรณ์ของคุณมีข้อจำกัดด้านความปลอดภัยเพิ่มเติม โปรดเปิดอีกหนึ่งตัวเลือกเพื่อให้แอปนี้เปิดและปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ได้โดยอัตโนมัติ",
-  "@setupGrantFailedBody": {
-    "description": "Explanation when the permission grant failed"
-  },
   "setupGrantHowTitle": "วิธีเปิด",
-  "@setupGrantHowTitle": {
-    "description": "Card title for how to enable the extra option"
-  },
   "setupGrantHowBody": "1. เปิดตัวเลือกสำหรับนักพัฒนาแอป\n2. เปิดสวิตช์ตามยี่ห้ออุปกรณ์ของคุณ:\n• Xiaomi: “การแก้ไขข้อบกพร่อง USB (การตั้งค่าความปลอดภัย)”\n• OPPO / realme: “ปิดใช้งานการตรวจสอบสิทธิ์”\nหมายเหตุ: สวิตช์ที่ต้องเปิดคือสวิตช์ด้านบน ไม่ใช่ “การแก้ไขข้อบกพร่อง USB”\n3. ตรวจสอบว่าการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เปิดอยู่ แล้วกลับมาแตะลองอีกครั้ง\n\nหากหาสวิตช์ด้านบนไม่เจอ ให้แตะ “ข้าม” ด้านล่าง แล้วเปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เองทุกครั้งที่อัปเดต",
-  "@setupGrantHowBody": {
-    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
-  },
   "setupOpenDeveloperOptions": "เปิดตัวเลือกสำหรับนักพัฒนาแอป",
-  "@setupOpenDeveloperOptions": {
-    "description": "Button that opens Developer options"
-  },
   "setupRetry": "ลองอีกครั้ง",
-  "@setupRetry": {
-    "description": "Button to retry granting the permission"
-  },
   "setupSkipGrant": "ข้าม (เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เองทุกครั้งที่อัปเดต)",
-  "@setupSkipGrant": {
-    "description": "Link to skip the grant and use manual toggle mode"
-  },
   "setupDoneTitle": "เรียบร้อยแล้ว",
-  "@setupDoneTitle": {
-    "description": "Title when setup finished"
-  },
   "setupDoneBody": "จากนี้ไป การอัปเดตจะอ่านล็อกให้อัตโนมัติ ไม่ต้องตั้งค่าอีก",
-  "@setupDoneBody": {
-    "description": "Body when setup finished"
-  },
   "setupDoneManualBody": "เมื่อแตะอัปเดต ให้เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เมื่อระบบขอ",
-  "@setupDoneManualBody": {
-    "description": "Body when setup finished in manual toggle mode"
-  },
   "setupDoneReturning": "กำลังกลับไปเริ่มอัปเดต...",
-  "@setupDoneReturning": {
-    "description": "Shown just before returning and starting the update"
-  },
   "settingsLogAccess": "การเข้าถึงบันทึกของเกม",
-  "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app reads the game log"
-  },
   "logAccessMethodRoot": "Root",
-  "@logAccessMethodRoot": {
-    "description": "Log access method name: root. 'root' is a technical term, keep it."
-  },
   "logAccessMethodWireless": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi",
-  "@logAccessMethodWireless": {
-    "description": "Log access method name: wireless debugging"
-  },
   "logAccessMethodNone": "ยังไม่ได้ตั้งค่า",
-  "@logAccessMethodNone": {
-    "description": "Log access method not set up yet"
-  },
   "settingsPairingStatus": "การจับคู่",
-  "@settingsPairingStatus": {
-    "description": "Settings row label: wireless debugging pairing status"
-  },
   "settingsPaired": "จับคู่แล้ว",
-  "@settingsPaired": {
-    "description": "Pairing status: paired and the app can toggle wireless debugging"
-  },
   "settingsPairedManual": "จับคู่แล้ว (เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi เอง)",
-  "@settingsPairedManual": {
-    "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
-  },
   "settingsRetryGrant": "ลองขอสิทธิ์อีกครั้ง",
-  "@settingsRetryGrant": {
-    "description": "Settings button to retry granting the permission to toggle wireless debugging"
-  },
   "settingsSetupLogAccess": "ตั้งค่า",
-  "@settingsSetupLogAccess": {
-    "description": "Settings button that opens the log access setup page"
-  },
   "settingsUnpair": "ยกเลิกการจับคู่",
-  "@settingsUnpair": {
-    "description": "Settings button to remove the wireless debugging pairing"
-  },
   "settingsUnpairConfirmTitle": "ยกเลิกการจับคู่?",
-  "@settingsUnpairConfirmTitle": {
-    "description": "Confirm dialog title for removing the pairing"
-  },
   "settingsUnpairConfirmBody": "การดำเนินการนี้จะลบคีย์การจับคู่ของแอปนี้ และเพิกถอนสิทธิ์ของแอปนี้ในการเปิดปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi หากต้องการใช้การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ในภายหลัง จะต้องจับคู่ใหม่",
-  "@settingsUnpairConfirmBody": {
-    "description": "Confirm dialog body for removing the pairing"
-  },
   "settingsUnpairDone": "ยกเลิกการจับคู่แล้ว",
-  "@settingsUnpairDone": {
-    "description": "Title of the dialog after the pairing was removed"
-  },
   "settingsUnpairDoneBody": "ลบคีย์การจับคู่ของแอปนี้แล้ว และเพิกถอนสิทธิ์ในการเปิดปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi แล้ว",
-  "@settingsUnpairDoneBody": {
-    "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
-  },
   "settingsUnpairUnreachableTitle": "ลบคีย์การจับคู่แล้ว",
-  "@settingsUnpairUnreachableTitle": {
-    "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
-  },
   "settingsUnpairUnreachableBody": "ลบคีย์การจับคู่ของแอปนี้แล้ว แต่ครั้งนี้เชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้ จึงยังไม่ได้เพิกถอนสิทธิ์ในการเปิดปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi",
-  "@settingsUnpairUnreachableBody": {
-    "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
-  },
   "settingsUnpairUnreachableRevokeHint": "แอปนี้จะไม่ใช้สิทธิ์นี้ขณะที่ยังไม่ได้จับคู่ หากต้องการเพิกถอนทั้งหมด ให้เชื่อมต่อ Wi‑Fi แล้วจับคู่ใหม่ จากนั้นยกเลิกการจับคู่อีกครั้ง",
-  "@settingsUnpairUnreachableRevokeHint": {
-    "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
-  },
   "settingsUnpairLeftover": "รายการ การแก้ไขข้อบกพร่องผ่าน Wi‑Fi → อุปกรณ์ที่จับคู่ ของระบบจะยังแสดง \"{name}\" อยู่ อุปกรณ์นี้เชื่อมต่อไม่ได้แล้ว จึงปล่อยไว้ได้ หากต้องการนำออก ให้แตะแล้วลบ",
-  "@settingsUnpairLeftover": {
-    "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settingsUnpairLeftoverAlso": "รายการ การแก้ไขข้อบกพร่องผ่าน Wi‑Fi → อุปกรณ์ที่จับคู่ ของระบบยังแสดง \"{name}\" อยู่ด้วย แตะเพื่อลบได้",
-  "@settingsUnpairLeftoverAlso": {
-    "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogAccessMethod": "วิธีการ",
-  "@settingsLogAccessMethod": {
-    "description": "Settings row label: the current log access method"
-  },
   "actionShare": "แชร์",
   "shareFailed": "แชร์ไม่ได้",
   "dialogSaveAsTitle": "บันทึกเป็น",

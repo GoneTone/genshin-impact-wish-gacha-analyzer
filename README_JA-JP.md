@@ -4,8 +4,6 @@
 
 [English](README.md) | [繁體中文](README_ZH-HANT.md) | [简体中文](README_ZH-HANS.md) | 日本語
 
-[![Crowdin](https://badges.crowdin.net/genshin-impact-wish-gacha-analyzer/localized.svg)](https://crowdin.com/project/genshin-impact-wish-gacha-analyzer)
-
 祈願の履歴を分析するためのソフトで、Windows と Android に対応しています。起動するだけで各種データがひと目でわかり、もう手作業で計算する必要はありません！
 
 Windows 版の仕組みは、「データ更新」を押すとお使いのパソコン上だけで動くローカルプロキシサーバーを起動し、ローカルで生成したルート証明書を自動でインストールすることで、原神の WebView から miHoYo の祈願履歴 API へのリクエストを傍受するというものです。そのため、更新を押したあとにゲーム内で祈願履歴ページを開かないと傍受できません。取得した URL からパラメーターを解析し、そのパラメーターを miHoYo の原神関連 API に利用します。
@@ -25,7 +23,7 @@ Android 版は通信を傍受せず、システムログを読み取って、原
 
 本ソフトを各国の言語へ翻訳するご協力をお願いします！
 
-<https://crowdin.com/project/genshin-impact-wish-gacha-analyzer>
+[翻訳ガイド](docs/translating.md)
 
 ## ソフトのダウンロード
 
@@ -78,7 +76,7 @@ Windows 版はインストールや実行の際に、ウイルス対策ソフト
 - アカウントデータを JSON でエクスポート / インポート
 - クラウド同期：ご自身の Google アカウントを連携すると、祈願履歴が自動的に Google ドライブへバックアップされ、複数のデバイス間で同期されます。アカウント削除時にクラウドからも削除するよう選択できます
 - ダーク / ライトテーマの切り替え
-- 多言語対応（[翻訳にご協力ください](https://crowdin.com/project/genshin-impact-wish-gacha-analyzer)）
+- 多言語対応（[翻訳にご協力ください](docs/translating.md)）
 - 設定で画面上の UID マスク（先頭 3 桁のみ表示）を有効にでき、プライバシーを保護
 - 起動時に自動で新バージョンを確認。設定ページから手動で実行することもできます（Android 版は Google Play で更新）
 - すべてのデータは既定でローカルに留まり、アップロードされません。クラウド同期は任意機能で、有効にした場合もご自身の Google ドライブにのみバックアップされます
