@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "ההמרה נכשלה והנתונים לא השתנו. בדקו את החיבור ונסו שוב.",
   "settingsDataLanguageUnifyPartialFailed": "חשבונות שהמרתם נכשלה: {failed}. הנתונים שלהם לא השתנו. בדקו את החיבור ונסו שוב.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "ניהול נתונים",
   "settingsGameDir": "תיקיית המשחק",
   "@settingsGameDir": {
