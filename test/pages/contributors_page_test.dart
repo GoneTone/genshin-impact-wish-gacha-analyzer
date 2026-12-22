@@ -4,11 +4,14 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:genshin_impact_wish_gacha_analyzer/app_info.dart';
+import 'package:genshin_impact_wish_gacha_analyzer/data/contributors.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/state/localization_metadata.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/pages/contributors_page.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/theme/app_theme.dart';
 import 'package:genshin_impact_wish_gacha_analyzer/widgets/app_link.dart';
+
+import '../helpers/fake_url_launcher.dart';
 
 Widget _wrap(Widget child, {List<Override> overrides = const []}) =>
     ProviderScope(
@@ -119,16 +122,15 @@ void main() {
     expect(find.textContaining('English'), findsWidgets);
   });
 
-  testWidgets('已翻譯語言 SectionCard 含協助翻譯說明與 Crowdin 連結', (tester) async {
+  testWidgets('已翻譯語言 SectionCard 的「翻譯說明」按鈕開啟翻譯文件', (tester) async {
+    final launcher = installFakeUrlLauncher();
     await tester.pumpWidget(_wrap(const ContributorsPage()));
     await tester.pumpAndSettle();
     expect(find.textContaining('沒有您的語言嗎'), findsOneWidget);
-    expect(
-      find.text(
-        'https://crowdin.com/project/genshin-impact-wish-gacha-analyzer',
-      ),
-      findsOneWidget,
-    );
+    await tester.ensureVisible(find.text('翻譯說明'));
+    await tester.tap(find.text('翻譯說明'));
+    await tester.pumpAndSettle();
+    expect(launcher.launched, [translationGuideUrl]);
   });
 
   testWidgets('專案授權 SectionCard 顯示「MIT License」', (tester) async {

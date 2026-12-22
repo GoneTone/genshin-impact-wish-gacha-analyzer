@@ -70,9 +70,11 @@ class ContributorsPage extends StatelessWidget {
                     const SizedBox(height: AppSpacing.m),
                     Text(l.contributorsHelpTranslate),
                     const SizedBox(height: AppSpacing.s),
-                    const TranslatorText(
-                      raw:
-                          '<a href="$translationCrowdinUrl">$translationCrowdinUrl</a>',
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          openExternalUrl(Uri.parse(translationGuideUrl)),
+                      icon: const Icon(Icons.open_in_new, size: 18),
+                      label: Text(l.contributorsTranslationGuide),
                     ),
                   ],
                 ),

@@ -4,8 +4,6 @@
 
 English | [繁體中文](README_ZH-HANT.md) | [简体中文](README_ZH-HANS.md) | [日本語](README_JA-JP.md)
 
-[![Crowdin](https://badges.crowdin.net/genshin-impact-wish-gacha-analyzer/localized.svg)](https://crowdin.com/project/genshin-impact-wish-gacha-analyzer)
-
 A wish history analyzer for Windows and Android, with all data and numbers well-organized in a convenient manner.
 
 On Windows, when you press *Update*, the utility starts a local proxy server (running only on your computer) and automatically installs a locally generated root certificate, so it can intercept Genshin Impact's WebView request to the miHoYo wish history API. You therefore need to open the wish history page in the game *after* pressing *Update*, so the request can be captured. The captured URL is parsed and the resulting parameters are used to call miHoYo's API.
@@ -25,7 +23,7 @@ Posts:
  
 Please help us translate this software.
  
-<https://crowdin.com/project/genshin-impact-wish-gacha-analyzer>
+[Translation guide](docs/translating.md)
  
 ## Download Software
  
@@ -78,7 +76,7 @@ The Windows version may trigger anti-virus software during installation and exec
 - Export / Import accounts as JSON
 - Cloud sync: link your own Google account to automatically back up gacha records to your Google Drive and keep multiple devices in sync; deleting an account can optionally remove it from the cloud data too
 - Dark / Light theme toggle
-- Multi-language ([help us translate](https://crowdin.com/project/genshin-impact-wish-gacha-analyzer))
+- Multi-language ([help us translate](docs/translating.md))
 - Optional UID masking in the UI (first 3 digits only) for added privacy
 - Automatic update check on launch, with a manual trigger in Settings (the Android version updates through Google Play)
 - All data stays on your machine by default — nothing is uploaded; cloud sync is opt-in and backs up only to your own Google Drive

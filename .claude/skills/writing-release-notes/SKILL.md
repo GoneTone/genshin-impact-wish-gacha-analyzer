@@ -66,7 +66,7 @@ git diff <prev-tag>..HEAD -- README.md README_ZH-HANT.md              # 確認�
 git diff <prev-tag>..HEAD --stat | tail -30                           # 大致變動規模
 ```
 
-讀完 PR 描述後挑 2–3 個 hero，其餘進 bullet。**Crowdin / Dependabot / 機械 refactor 永遠進 bullet 區或省略。**
+讀完 PR 描述後挑 2–3 個 hero，其餘進 bullet。**翻譯更新 / Dependabot / 機械 refactor 永遠進 bullet 區或省略。**
 
 ## Gold Standard：v1.1.0（使用者親自校稿後的版本）
 
@@ -137,7 +137,7 @@ On top of that, we also did:
 | ✨ 主打 / ⚡ 底層 / 🎨 體驗 三段式 | 一段散文走完所有重點 |
 | 預設加「完整 diff」連結與防毒 disclaimer | 讓使用者自己決定要不要 |
 | 第三人稱客套（「使用者可以⋯」） | 第二人稱直接對讀者（「你⋯」） |
-| 把 Crowdin / Dependabot / refactor 拉到 hero | 永遠進 bullet 區 |
+| 把翻譯更新 / Dependabot / refactor 拉到 hero | 永遠進 bullet 區 |
 | 英文版逐字直譯成生硬中式英文 | 重寫成自然英文，保留同樣的調皮節奏與 hook |
 
 ## 語言與標點
@@ -210,7 +210,7 @@ Full release notes: https://github.com/GoneTone/wuthering-waves-convene-gacha-an
 - [ ] 主打功能是不是散文？沒被我寫成 bullet？
 - [ ] 有沒有第二人稱直接對讀者？
 - [ ] 是不是不小心又灑了「✨ ⚡ 🎨」三段式分節？
-- [ ] Crowdin / Dependabot / 機械 refactor 有沒有乖乖待在 bullet 區？
+- [ ] 翻譯更新 / Dependabot / 機械 refactor 有沒有乖乖待在 bullet 區？
 - [ ] 英文版讀起來是自然英文，不是中式直譯？
 - [ ] 每個 PR 的描述都讀過了，不是只看 commit 標題？
 - [ ] 只影響單一平台的項目有標出平台？共用的沒有亂標？

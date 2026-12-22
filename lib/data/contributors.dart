@@ -41,9 +41,9 @@ const translationReviewers = <Contributor>[
 const githubContributorsUrl =
     'https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/graphs/contributors';
 
-/// Crowdin 翻譯專案 URL。
-const translationCrowdinUrl =
-    'https://crowdin.com/project/genshin-impact-wish-gacha-analyzer';
+/// 翻譯說明文件（`docs/translating.md`）URL。
+const translationGuideUrl =
+    'https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/blob/master/docs/translating.md';
 
 /// 授權條款 URL。
 const licenseUrl =

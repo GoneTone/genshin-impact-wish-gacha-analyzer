@@ -4,8 +4,6 @@
 
 [English](README.md) | [繁體中文](README_ZH-HANT.md) | 简体中文 | [日本語](README_JA-JP.md)
 
-[![Crowdin](https://badges.crowdin.net/genshin-impact-wish-gacha-analyzer/localized.svg)](https://crowdin.com/project/genshin-impact-wish-gacha-analyzer)
-
 一套用来分析祈愿卡池历史记录的软件，支持 Windows 与 Android，一打开各种数据清清楚楚，不用再手动计算啦！
 
 Windows 版的原理是：按下「更新数据」后会在本机启动一个只跑在您电脑上的代理服务器，并自动安装一张本机生成的根证书，借此拦截原神 WebView 对 miHoYo 卡池历史 API 的请求，所以要在按下更新后再到游戏内打开卡池历史记录才能拦到，拿到网址后解析参数，参数会用于 miHoYo 原神相关的 API。
@@ -25,7 +23,7 @@ Android 版不拦截连接，改为读取系统 log，从中找出原神打开�
 
 请帮我们将软件翻译成各国语言！
 
-<https://crowdin.com/project/genshin-impact-wish-gacha-analyzer>
+[翻译说明](docs/translating.md#翻譯說明)
 
 ## 下载软件
 
@@ -78,7 +76,7 @@ Windows 版在安装或运行时有可能会被杀毒软件拦截。原因是本
 - 账号数据导出 / 导入 JSON
 - 云端同步：关联您自己的 Google 账号后，卡池记录自动备份到您的 Google 云端硬盘，并在多台设备间双向同步；删除账号时可勾选一并从云端移除
 - 深色 / 浅色主题切换
-- 多国语言（[协助翻译](https://crowdin.com/project/genshin-impact-wish-gacha-analyzer)）
+- 多国语言（[协助翻译](docs/translating.md#翻譯說明)）
 - 可在设置开启界面 UID 遮罩（只显示前三码），保护隐私
 - 启动时自动检查新版本，也可在设置页手动触发（Android 版通过 Google Play 更新）
 - 所有数据默认留在本机、不上传；云端同步为可选功能，启用后也只会备份到您自己的 Google 云端硬盘
