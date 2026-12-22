@@ -72,11 +72,15 @@ List<FiveStarCollectionItem> buildFiveStarCollection(
         ),
       )
       .toList();
-  items.sort((a, b) {
-    final byCount = b.count.compareTo(a.count);
-    if (byCount != 0) return byCount;
-    return b.representative.time.compareTo(a.representative.time);
-  });
+  // 同一次十連的時間都相同，要用穩定排序才會維持抽取順序。
+  mergeSort(
+    items,
+    compare: (a, b) {
+      final byCount = b.count.compareTo(a.count);
+      if (byCount != 0) return byCount;
+      return b.representative.time.compareTo(a.representative.time);
+    },
+  );
   _log.info(
     'buildFiveStarCollection: ${items.length} unique five-star item(s)',
   );
