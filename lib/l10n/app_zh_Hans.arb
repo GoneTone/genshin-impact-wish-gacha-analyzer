@@ -410,6 +410,14 @@
   },
   "settingsDataLanguageUnifyFailed": "转换失败，数据未变更。请检查网络后重试。",
   "settingsDataLanguageUnifyPartialFailed": "{failed} 个账号转换失败，数据未变更。请检查网络后重试。",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "数据管理",
   "settingsGameDir": "游戏文件夹",
   "@settingsGameDir": {
