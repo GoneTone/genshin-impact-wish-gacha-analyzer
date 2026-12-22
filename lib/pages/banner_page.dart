@@ -179,14 +179,11 @@ class _BannerPageState extends ConsumerState<BannerPage> {
           );
     final isEndedPool = type.gachaType == '100';
 
-    final filterState = ref.watch(recordFilterProvider(gachaType));
     final allRows = buildRecordRows(
       records,
       index: hoyowikiIndex,
       mainRank: primary.rank,
     );
-    final filtered = filterRecordRows(allRows, filterState.filter);
-    final sorted = sortRecordRows(filtered, filterState.sort);
     final availableItemTypes =
         allRows
             .map((row) => row.itemTypeKey)
@@ -194,6 +191,11 @@ class _BannerPageState extends ConsumerState<BannerPage> {
             .toSet()
             .toList()
           ..sort();
+    final filterState = ref
+        .watch(recordFilterProvider(gachaType))
+        .withAvailableItemTypes(availableItemTypes);
+    final filtered = filterRecordRows(allRows, filterState.filter);
+    final sorted = sortRecordRows(filtered, filterState.sort);
     final fiveStarItems = buildFiveStarCollection(
       records,
       index: hoyowikiIndex,

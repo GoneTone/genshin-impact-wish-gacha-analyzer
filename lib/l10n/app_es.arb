@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "La conversión falló, los datos no se modificaron. Comprueba tu conexión e inténtalo de nuevo.",
+  "settingsDataLanguageUnifyPartialFailed": "Cuentas que no se pudieron convertir: {failed}. Sus datos no se modificaron. Comprueba tu conexión e inténtalo de nuevo.",
   "settingsDataManagement": "Gestión de datos",
   "settingsGameDir": "Carpeta del juego",
   "@settingsGameDir": {
@@ -542,7 +543,7 @@
   "gameVersionsFuture": "Es posible que se añadan más juegos en el futuro...",
   "contributorsTitle": "Contribuidores",
   "contributorsSubtitle": "¡Agradecemos especialmente a los siguientes socios que han contribuido al desarrollo de este software!",
-  "contributorsProjectLeader": "Moderador del proyecto",
+  "contributorsProjectLeader": "Responsable del proyecto",
   "contributorsTesters": "Testers",
   "contributorsGithubContributors": "Contribuidores en GitHub",
   "contributorsTranslationReviewer": "Correctores de traduccion",
@@ -1502,7 +1503,7 @@
   "@setupStepDevOptions": {
     "description": "Pairing guide step 1 title"
   },
-  "setupStepDevOptionsBody": "1. Abre la página de información en los Ajustes del sistema (por ejemplo, \"Información del teléfono\" o \"Información del tablet\")\n2. Busca \"Número de compilación\" y tócalo 7 veces\n3. Cuando veas \"Ahora eres desarrollador\", vuelve a esta app",
+  "setupStepDevOptionsBody": "1. Abre la página de información en los Ajustes del sistema (por ejemplo, \"Información del teléfono\" o \"Información del tablet\")\n2. Busca \"Número de compilación\" y tócalo 7 veces\n3. Cuando el sistema indique que ya eres desarrollador o que las opciones para desarrolladores están activadas, vuelve a esta app",
   "@setupStepDevOptionsBody": {
     "description": "Pairing guide step 1 instructions. Keep the line breaks."
   },
@@ -1694,7 +1695,7 @@
   "@settingsUnpairUnreachableRevokeHint": {
     "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
   },
-  "settingsUnpairLeftover": "La lista Depuración inalámbrica → Dispositivos vinculados del sistema seguirá mostrando «{name}». Ya no puede conectarse, así que puedes dejarlo; para quitarlo, tócalo y elimínalo.",
+  "settingsUnpairLeftover": "La lista Depuración inalámbrica → Dispositivos emparejados del sistema seguirá mostrando «{name}». Ya no puede conectarse, así que puedes dejarlo; para quitarlo, tócalo y elimínalo.",
   "@settingsUnpairLeftover": {
     "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
     "placeholders": {
@@ -1703,7 +1704,7 @@
       }
     }
   },
-  "settingsUnpairLeftoverAlso": "La lista Depuración inalámbrica → Dispositivos vinculados del sistema también sigue mostrando «{name}»; tócalo para eliminarlo.",
+  "settingsUnpairLeftoverAlso": "La lista Depuración inalámbrica → Dispositivos emparejados del sistema también sigue mostrando «{name}»; tócalo para eliminarlo.",
   "@settingsUnpairLeftoverAlso": {
     "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
     "placeholders": {

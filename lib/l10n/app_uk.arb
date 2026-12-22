@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Не вдалося перетворити, дані не змінено. Перевірте підключення і спробуйте знову.",
+  "settingsDataLanguageUnifyPartialFailed": "Не вдалося перетворити акаунтів: {failed}. Їхні дані не змінено. Перевірте підключення і спробуйте знову.",
   "settingsDataManagement": "Керування даними",
   "settingsGameDir": "Папка гри",
   "@settingsGameDir": {
@@ -1085,7 +1086,7 @@
       }
     }
   },
-  "bannerTopRarityCountTitle": "Найвища рідкість за банерами",
+  "bannerTopRarityCountTitle": "К-сть найвищої рідкості за банерами",
   "bannerTopRarityPullsSinceLast": "{n, plural, one{{n} крутка після останнього {star}} few{{n} крутки після останнього {star}} many{{n} круток після останнього {star}} other{{n} крутки після останнього {star}}}",
   "@bannerTopRarityPullsSinceLast": {
     "placeholders": {
@@ -1566,7 +1567,7 @@
   "@setupPairing": {
     "description": "Shown while pairing and granting permission"
   },
-  "setupConnectFailedTitle": "Пару створено, але не вдається підключитися до налагодження через Wi‑Fi",
+  "setupConnectFailedTitle": "Підключення виконано, але не вдається з’єднатися з налагодженням через Wi‑Fi",
   "@setupConnectFailedTitle": {
     "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
   },

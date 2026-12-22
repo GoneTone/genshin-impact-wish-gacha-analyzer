@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Conversia a eșuat, datele sunt neschimbate. Verificați rețeaua și încercați din nou.",
+  "settingsDataLanguageUnifyPartialFailed": "Conturi a căror conversie a eșuat: {failed}. Datele lor nu au fost modificate. Verificați rețeaua și încercați din nou.",
   "settingsDataManagement": "Gestionarea datelor",
   "settingsGameDir": "Folderul jocului",
   "@settingsGameDir": {
@@ -542,7 +543,7 @@
   "gameVersionsFuture": "În viitor ar putea fi adăugate și alte jocuri...",
   "contributorsTitle": "Contribuitori",
   "contributorsSubtitle": "Mulțumiri speciale partenerilor de mai jos, care au contribuit la dezvoltarea acestui software!",
-  "contributorsProjectLeader": "Moderator de proiect",
+  "contributorsProjectLeader": "Coordonator de proiect",
   "contributorsTesters": "Testeri",
   "contributorsGithubContributors": "Contribuitori GitHub",
   "contributorsTranslationReviewer": "Corectori ai traducerilor",

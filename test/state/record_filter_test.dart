@@ -89,4 +89,21 @@ void main() {
     expect(state.filter.query, '');
     expect(state.sort, isNull);
   });
+
+  test('withAvailableItemTypes：清單裡沒有的類型視為不限，其餘條件不變', () {
+    const s = RecordFilterState(
+      filter: RecordFilter(
+        rarity: RarityFilter.fiveStar,
+        itemType: 'kind:character',
+        query: 'a',
+      ),
+      sort: TableSort(column: SortColumn.time, direction: SortDirection.asc),
+    );
+    expect(identical(s.withAvailableItemTypes(['kind:character']), s), isTrue);
+    final cleared = s.withAvailableItemTypes(['kind:weapon']);
+    expect(cleared.filter.itemType, isNull);
+    expect(cleared.filter.rarity, RarityFilter.fiveStar);
+    expect(cleared.filter.query, 'a');
+    expect(cleared.sort, s.sort);
+  });
 }

@@ -6,7 +6,7 @@ void main() {
   group('GachaRecord.fromApiJson', () {
     test('解析典型卡池 zh-tw API 回傳', () {
       final json = {
-        'uid': '801057625',
+        'uid': '800000005',
         'gacha_type': '200',
         'item_id': '',
         'count': '1',
@@ -19,7 +19,7 @@ void main() {
       };
       final record = GachaRecord.fromApiJson(json, gachaType: '200');
       expect(record.id, '1758632760000221425');
-      expect(record.uid, '801057625');
+      expect(record.uid, '800000005');
       expect(record.gachaType, '200');
       expect(record.name, '討龍英傑譚');
       expect(record.itemType, '武器');
@@ -33,7 +33,7 @@ void main() {
       final json = {
         'id': '1761240000000038925',
         'region': 'os_asia',
-        'uid': '801057625',
+        'uid': '800000005',
         'schedule_id': '20',
         'item_type': '裝扮套裝',
         'item_id': '265044',
@@ -45,7 +45,7 @@ void main() {
       };
       final record = GachaRecord.fromApiJson(json, gachaType: '2000');
       expect(record.id, '1761240000000038925');
-      expect(record.uid, '801057625');
+      expect(record.uid, '800000005');
       // 用查詢的 banner 級 gacha_type，不取 op_gacha_type
       expect(record.gachaType, '2000');
       expect(record.name, '女性裝扮·「燭影狂歡夜」');
@@ -59,7 +59,7 @@ void main() {
     test('頌願無 lang 時，以 fallbackLang 補上', () {
       final json = {
         'id': '1761240000000038925',
-        'uid': '801057625',
+        'uid': '800000005',
         'item_type': '裝扮套裝',
         'item_name': '女性裝扮·「燭影狂歡夜」',
         'rank_type': '5',
@@ -76,7 +76,7 @@ void main() {
 
     test('API 已帶 lang 時，fallbackLang 被忽略', () {
       final json = {
-        'uid': '801057625',
+        'uid': '800000005',
         'gacha_type': '200',
         'time': '2025-09-23 21:27:37',
         'name': '討龍英傑譚',
@@ -95,7 +95,7 @@ void main() {
 
     test('API 回傳空字串 lang 時，以 fallbackLang 補上', () {
       final json = {
-        'uid': '801057625',
+        'uid': '800000005',
         'gacha_type': '200',
         'time': '2025-09-23 21:27:37',
         'name': '討龍英傑譚',
@@ -117,7 +117,7 @@ void main() {
     test('toStorageJson / fromStorageJson roundtrip', () {
       final original = GachaRecord(
         id: '1758632760000221425',
-        uid: '801057625',
+        uid: '800000005',
         gachaType: '200',
         name: '討龍英傑譚',
         itemType: '武器',
@@ -143,7 +143,7 @@ void main() {
     test('只改 lang，其餘欄位不變', () {
       final original = GachaRecord(
         id: '1',
-        uid: '801057625',
+        uid: '800000005',
         gachaType: '2000',
         name: 'x',
         itemType: '裝扮套裝',
@@ -165,7 +165,7 @@ void main() {
     test('不傳 lang 則沿用原值', () {
       final original = GachaRecord(
         id: '1',
-        uid: '801057625',
+        uid: '800000005',
         gachaType: '2000',
         name: 'x',
         itemType: '裝扮套裝',
@@ -202,7 +202,7 @@ void main() {
     test('serialize/deserialize 保留 5 個 banner key', () {
       final record = GachaRecord(
         id: '1',
-        uid: '801057625',
+        uid: '800000005',
         gachaType: '301',
         name: '雷電將軍',
         itemType: '角色',
@@ -211,7 +211,7 @@ void main() {
         lang: 'zh-tw',
       );
       final original = BannerStorage(
-        uid: '801057625',
+        uid: '800000005',
         lastUpdated: DateTime.utc(2026, 5, 9, 3, 30),
         banners: {
           '301': [record],
@@ -223,7 +223,7 @@ void main() {
       );
 
       final json = original.toJson();
-      expect(json['uid'], '801057625');
+      expect(json['uid'], '800000005');
       expect(json['last_updated'], '2026-05-09T03:30:00.000Z');
       expect((json['banners'] as Map)['301'], hasLength(1));
 

@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Претварање није успело, подаци нису промењени. Проверите везу и покушајте поново.",
+  "settingsDataLanguageUnifyPartialFailed": "Налози који нису претворени: {failed}. Њихови подаци нису промењени. Проверите везу и покушајте поново.",
   "settingsDataManagement": "Управљање подацима",
   "settingsGameDir": "Фасцикла игре",
   "@settingsGameDir": {
@@ -461,8 +462,8 @@
   "cloudSyncAutoToggle": "Аутоматска синхронизација",
   "cloudSyncAutoToggleHint": "Синхронизује се аутоматски при покретању апликације и након промене података; када је искључено, ручна синхронизација остаје доступна.",
   "cloudSyncNow": "Синхронизуј сада",
-  "cloudSyncUnlink": "Прекини повезивање",
-  "cloudSyncUnlinkConfirmTitle": "Прекини повезивање",
+  "cloudSyncUnlink": "Прекини везу",
+  "cloudSyncUnlinkConfirmTitle": "Прекини везу",
   "cloudSyncUnlinkConfirmBody": "Синхронизација ће престати. Локални подаци и резервна копија у облаку се задржавају.",
   "cloudSyncLastSynced": "Последња синхронизација: {time}",
   "@cloudSyncLastSynced": {

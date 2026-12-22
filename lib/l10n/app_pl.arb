@@ -376,7 +376,7 @@
     }
   },
   "errorNoRecords": "To konto nie ma jeszcze rekordów w Wish",
-  "pageOverviewTitle": "Przegląd (wszystkie bannery)",
+  "pageOverviewTitle": "Przegląd (wszystkie banery)",
   "pageOverviewGachaSection": "Przegląd Wish",
   "pageOverviewOdesSection": "Przegląd Ode",
   "pageBannerRecordList": "Lista rekordów",
@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Konwersja nie powiodła się, dane bez zmian. Sprawdź połączenie z siecią i spróbuj ponownie.",
+  "settingsDataLanguageUnifyPartialFailed": "Konta, których nie udało się przekonwertować: {failed}. Ich dane nie zostały zmienione. Sprawdź połączenie z siecią i spróbuj ponownie.",
   "settingsDataManagement": "Zarządzanie danymi",
   "settingsGameDir": "Folder gry",
   "@settingsGameDir": {
@@ -542,7 +543,7 @@
   "gameVersionsFuture": "W przyszłości mogą dojść kolejne gry...",
   "contributorsTitle": "Współtwórcy",
   "contributorsSubtitle": "Szczególne podziękowania dla poniższych osób, które przyczyniły się do rozwoju tego oprogramowania!",
-  "contributorsProjectLeader": "Moderator projektu",
+  "contributorsProjectLeader": "Opiekun projektu",
   "contributorsTesters": "Testerzy",
   "contributorsGithubContributors": "Współtwórcy na GitHub",
   "contributorsTranslationReviewer": "Korektorzy tłumaczeń",

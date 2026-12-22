@@ -191,8 +191,8 @@ void main() {
           _bundle(
             app: accountsBundleAppId,
             accounts: [
-              _account('801057625', ['301']),
-              _account('801057625', ['301']),
+              _account('800000005', ['301']),
+              _account('800000005', ['301']),
             ],
           ),
         ),
@@ -202,6 +202,6 @@ void main() {
 
     final warning = records.singleWhere((r) => r.level == Level.WARNING);
     expect(warning.message, contains('Duplicate UID'));
-    expect(warning.message, isNot(contains('801057625')));
+    expect(warning.message, isNot(contains('800000005')));
   });
 }

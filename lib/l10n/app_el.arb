@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Η μετατροπή απέτυχε, τα δεδομένα δεν άλλαξαν. Ελέγξτε το δίκτυό σας και δοκιμάστε ξανά.",
+  "settingsDataLanguageUnifyPartialFailed": "Λογαριασμοί που δεν μετατράπηκαν: {failed}. Τα δεδομένα τους δεν άλλαξαν. Ελέγξτε το δίκτυό σας και δοκιμάστε ξανά.",
   "settingsDataManagement": "Διαχείριση δεδομένων",
   "settingsGameDir": "Φάκελος παιχνιδιού",
   "@settingsGameDir": {

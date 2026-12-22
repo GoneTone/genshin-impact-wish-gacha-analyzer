@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Échec de la conversion, les données n'ont pas été modifiées. Veuillez vérifier votre connexion et réessayer.",
+  "settingsDataLanguageUnifyPartialFailed": "Comptes dont la conversion a échoué : {failed}. Leurs données n'ont pas été modifiées. Veuillez vérifier votre connexion et réessayer.",
   "settingsDataManagement": "Gestion des données",
   "settingsGameDir": "Dossier du jeu",
   "@settingsGameDir": {
@@ -459,7 +460,7 @@
     }
   },
   "cloudSyncAutoToggle": "Synchronisation automatique",
-  "cloudSyncAutoToggleHint": "Synchronise automatiquement au démarrage de l'app et après chaque modification des données ; la synchronisation manuelle reste possible si désactivée.",
+  "cloudSyncAutoToggleHint": "Synchronise automatiquement au démarrage de l'app et après chaque modification des données ; la synchronisation manuelle reste possible si cette option est désactivée.",
   "cloudSyncNow": "Synchroniser maintenant",
   "cloudSyncUnlink": "Dissocier",
   "cloudSyncUnlinkConfirmTitle": "Dissocier",

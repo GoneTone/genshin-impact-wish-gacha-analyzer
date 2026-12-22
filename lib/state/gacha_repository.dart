@@ -1657,11 +1657,15 @@ class GachaRepository extends Notifier<GachaState> {
       _runImport(bundle);
 
   /// 把所有帳號的卡池資料統一成目前設定的資料語言；回傳聚合計數。
-  /// 立即彈出進度（[Preparing]），結尾主動清進度。未設定資料語言時回零結果。
+  /// 立即彈出進度（[Preparing]），結尾主動清進度。未設定資料語言時回零結果，
+  /// 正在更新或匯入時丟 [StateError]。
   Future<LangConvertResult> unifyDataLanguage() async {
     final targetLang = ref.read(dataLanguageProvider);
     if (targetLang == null) return const LangConvertResult();
-    if (_isUpdating) return const LangConvertResult();
+    if (_isUpdating) {
+      Logger('wish.langconvert').info('unify rejected: another update running');
+      throw StateError('another update is running');
+    }
     _isUpdating = true;
     _cancelTriggered = false;
     // 點擊當下即彈進度框（與更新／匯入流程一致）。
@@ -1677,6 +1681,7 @@ class GachaRepository extends Notifier<GachaState> {
       final allHints = <({String name, String lang, String id, int menuId})>[];
       for (final uid in state.byUid.keys.toList()) {
         final data = state.byUid[uid]!;
+        agg = agg + const LangConvertResult(accounts: 1);
         try {
           final outcome = await converter.convert(data, targetLang);
           // 沒有任何記錄需要轉換時不重寫檔案、不換物件：寫檔與整份 state 替換都會卡住畫面。
@@ -1694,6 +1699,7 @@ class GachaRepository extends Notifier<GachaState> {
           }
           agg = agg + outcome.result;
         } catch (e, st) {
+          agg = agg + const LangConvertResult(failedAccounts: 1);
           Logger(
             'wish.langconvert',
           ).warning('unify skip uid=${sanitizeUid(uid)}', e, st);

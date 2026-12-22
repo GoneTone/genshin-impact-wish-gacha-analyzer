@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Konverteringen mislykkedes; data er uændrede. Tjek din forbindelse, og prøv igen.",
+  "settingsDataLanguageUnifyPartialFailed": "Konti, der ikke kunne konverteres: {failed}. Deres data er uændrede. Tjek din forbindelse, og prøv igen.",
   "settingsDataManagement": "Datahåndtering",
   "settingsGameDir": "Spilmappe",
   "@settingsGameDir": {
@@ -569,7 +570,7 @@
       }
     }
   },
-  "pityDistance": "{n, plural, =1{1 pull til garanteret} other{{n} pulls til garanteret}}",
+  "pityDistance": "{n, plural, =1{1 pull til garanti} other{{n} pulls til garanti}}",
   "@pityDistance": {
     "placeholders": {
       "n": {
@@ -577,7 +578,7 @@
       }
     }
   },
-  "pityClose": "{n, plural, =1{Tæt på garanteret! 1 pull tilbage} other{Tæt på garanteret! {n} pulls tilbage}}",
+  "pityClose": "{n, plural, =1{Tæt på garanti! 1 pull tilbage} other{Tæt på garanti! {n} pulls tilbage}}",
   "@pityClose": {
     "placeholders": {
       "n": {

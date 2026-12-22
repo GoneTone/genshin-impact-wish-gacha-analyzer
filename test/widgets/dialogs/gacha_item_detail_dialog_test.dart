@@ -31,7 +31,7 @@ GachaRecord _rec({
   int rankType = 5,
 }) => GachaRecord(
   id: '1',
-  uid: '801057625',
+  uid: '800000005',
   gachaType: gachaType,
   name: name,
   itemType: 'Character',

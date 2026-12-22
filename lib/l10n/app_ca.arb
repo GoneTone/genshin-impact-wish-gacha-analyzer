@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "La conversió ha fallat, les dades no han canviat. Comprova la xarxa i torna-ho a provar.",
+  "settingsDataLanguageUnifyPartialFailed": "Comptes que no s'han pogut convertir: {failed}. Les seves dades no han canviat. Comprova la xarxa i torna-ho a provar.",
   "settingsDataManagement": "Gestió de dades",
   "settingsGameDir": "Carpeta del joc",
   "@settingsGameDir": {
@@ -542,7 +543,7 @@
   "gameVersionsFuture": "En el futur potser s'admetran més jocs...",
   "contributorsTitle": "Col·laboradors",
   "contributorsSubtitle": "Moltes gràcies a tots els col·laboradors que han contribuït al desenvolupament d'aquest programari!",
-  "contributorsProjectLeader": "Moderador del projecte",
+  "contributorsProjectLeader": "Responsable del projecte",
   "contributorsTesters": "Provadors",
   "contributorsGithubContributors": "Col·laboradors de GitHub",
   "contributorsTranslationReviewer": "Revisors de la traducció",
@@ -639,7 +640,7 @@
       }
     }
   },
-  "timelineNowSinceCrossPool": "{n, plural, =1{{n} tirada des de l'últim {star} entre bàners} other{{n} tirades des de l'últim {star} entre bàners}}",
+  "timelineNowSinceCrossPool": "{n, plural, =1{{n} tirada des de l'últim {star} (tots els bàners)} other{{n} tirades des de l'últim {star} (tots els bàners)}}",
   "@timelineNowSinceCrossPool": {
     "placeholders": {
       "star": {

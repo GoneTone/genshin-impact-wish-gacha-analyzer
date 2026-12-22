@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "A conversão falhou, os dados não foram alterados. Verifique a sua rede e tente novamente.",
+  "settingsDataLanguageUnifyPartialFailed": "Contas que não foi possível converter: {failed}. Os respetivos dados não foram alterados. Verifique a sua rede e tente novamente.",
   "settingsDataManagement": "Gestão de dados",
   "settingsGameDir": "Pasta do jogo",
   "@settingsGameDir": {
@@ -459,7 +460,7 @@
     }
   },
   "cloudSyncAutoToggle": "Sincronização automática",
-  "cloudSyncAutoToggleHint": "Sincroniza automaticamente ao iniciar a aplicação e após alterações aos dados; se estiver desativada, a sincronização manual continua disponível.",
+  "cloudSyncAutoToggleHint": "Sincroniza automaticamente ao iniciar a aplicação e após alterações aos dados; com esta opção desativada, a sincronização manual continua disponível.",
   "cloudSyncNow": "Sincronizar agora",
   "cloudSyncUnlink": "Desassociar",
   "cloudSyncUnlinkConfirmTitle": "Desassociar",
@@ -639,7 +640,7 @@
       }
     }
   },
-  "timelineNowSinceCrossPool": "{n, plural, =1{{n} oração desde o último {star} entre banners} other{{n} orações desde o último {star} entre banners}}",
+  "timelineNowSinceCrossPool": "{n, plural, =1{{n} oração desde o último {star} (todos os banners)} other{{n} orações desde o último {star} (todos os banners)}}",
   "@timelineNowSinceCrossPool": {
     "placeholders": {
       "star": {

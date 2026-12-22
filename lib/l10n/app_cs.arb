@@ -413,6 +413,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Převod selhal, data zůstala beze změny. Zkontrolujte připojení k síti a zkuste to znovu.",
+  "settingsDataLanguageUnifyPartialFailed": "Účty, které se nepodařilo převést: {failed}. Jejich data zůstala beze změny. Zkontrolujte připojení k síti a zkuste to znovu.",
   "settingsDataManagement": "Správa dat",
   "settingsGameDir": "Složka hry",
   "@settingsGameDir": {
@@ -542,7 +543,7 @@
   "gameVersionsFuture": "V budoucnu mohou přibýt další hry...",
   "contributorsTitle": "Přispěvatelé",
   "contributorsSubtitle": "Zvláštní poděkování následujícím partnerům, kteří přispěli k vývoji tohoto softwaru!",
-  "contributorsProjectLeader": "Moderátor projektu",
+  "contributorsProjectLeader": "Správce projektu",
   "contributorsTesters": "Testeři",
   "contributorsGithubContributors": "Přispěvatelé na GitHubu",
   "contributorsTranslationReviewer": "Korektoři překladů",

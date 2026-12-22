@@ -118,7 +118,7 @@ const _weaponStrings = {'武器', 'Weapon', '무기'};
 
 ```json
 {
-  "uid": "801057625",
+  "uid": "800000005",
   "last_updated": "2026-05-08T14:30:00.000Z",
   "banners": {
     "301": [ /* WishRecord[]，desc by id */ ],
@@ -145,7 +145,7 @@ const _weaponStrings = {'武器', 'Weapon', '무기'};
 
 ```json
 {
-  "uid": "801057625",
+  "uid": "800000005",
   "url": "https://.../getGachaLog?...&authkey=...&...",
   "captured_at": "2026-05-08T14:30:00.000Z"
 }
@@ -466,7 +466,7 @@ final appRouter = GoRouter(
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ AppBar: 卡池分析  [UID: 801057625 ▾]      [更新資料]      │
+│ AppBar: 卡池分析  [UID: 800000005 ▾]      [更新資料]      │
 ├──────┬───────────────────────────────────────────────────┤
 │ ▣ 綜合│                                                    │
 │ ▣ 角色│                                                    │
@@ -481,7 +481,7 @@ final appRouter = GoRouter(
 | 元件 | 細節 |
 |---|---|
 | `NavigationRail` | 6 個 destination（綜合 + 5 banner，順序對齊 `gachaTypes`，綜合放最前）；`selectedIndex` 由 `GoRouterState.uri.path` 決定 |
-| AppBar trailing：UID indicator | `PopupMenuButton<String>`：trigger 顯示 `UID: 801057625` + 下拉箭頭；點開 menu 列已知 UID + 「重新攔截 / 切換帳號」 |
+| AppBar trailing：UID indicator | `PopupMenuButton<String>`：trigger 顯示 `UID: 800000005` + 下拉箭頭；點開 menu 列已知 UID + 「重新攔截 / 切換帳號」 |
 | AppBar trailing：「更新資料」 | `FilledButton.icon(icon: Icons.refresh)`；點下 → `repository.update()` |
 | 底部 status bar | 顯示 `repository.activeData?.lastUpdated`，無資料時「尚未同步」 |
 | repository 注入 | `main.dart` 在 `MaterialApp` 上層包 `ProviderScope`；任一 widget 用 `ref.watch(wishRepositoryProvider.select(...))` 取狀態，`ref.read(wishRepositoryProvider.notifier).update()` / `setActiveUid(...)` 呼叫 method |
@@ -490,7 +490,7 @@ UID popup menu：
 
 ```
 ┌──────────────────────────┐
-│  ✓ 801057625（活躍）     │
+│  ✓ 800000005（活躍）     │
 │    912345678            │
 │    ─────────────        │
 │    🔄 重新攔截 / 切換帳號 │

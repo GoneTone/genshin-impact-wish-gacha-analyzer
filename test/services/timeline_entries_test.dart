@@ -302,4 +302,15 @@ void main() {
       );
     });
   });
+
+  test('同一時間的多筆維持同池的抽取順序', () {
+    final t = DateTime(2025, 1, 1);
+    final entries = buildTimelineEntriesAcrossBanners({
+      '1': [
+        for (var i = 0; i < 50; i++)
+          _r(id: '${50 - i}', gachaType: '301', rank: 5, name: '$i', time: t),
+      ],
+    }, rankFor: (_) => 5);
+    expect(entries.map((e) => e.name), [for (var i = 0; i < 50; i++) '$i']);
+  });
 }

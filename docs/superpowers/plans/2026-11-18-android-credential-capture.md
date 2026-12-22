@@ -15,7 +15,7 @@
 - 換術語：鳴潮 → 原神、喚取記錄 → 祈願紀錄、`Client.log`／遊戲記錄檔 → 系統記錄（logcat），依 `docs/術語表.md`；
 - 其餘（結構、流程、錯誤處理、逾時、log 格式、測試案例）逐字一致。不確定是否要偏離時，回報 NEEDS_CONTEXT，不要自行改寫。
 
-移植筆記在 `C:\Users\p2902\.t3\userdata\attachments\e5876792-ebce-4c0e-b110-5aaa3874cab1-66f23b36-5edf-4703-888c-59303b7ad260-md.md`（#2、#19～#21、#52、#53 與這個子專案有關）。
+移植筆記在 `C:\Users\<使用者>\.t3\userdata\attachments\e5876792-ebce-4c0e-b110-5aaa3874cab1-66f23b36-5edf-4703-888c-59303b7ad260-md.md`（#2、#19～#21、#52、#53 與這個子專案有關）。
 
 ## Global Constraints
 
