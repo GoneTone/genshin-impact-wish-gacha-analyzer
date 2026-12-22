@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "変換に失敗しました。データは変更されていません。ネットワークを確認してから再試行してください。",
   "settingsDataLanguageUnifyPartialFailed": "{failed} 件のアカウントの変換に失敗しました（データは変更されていません）。ネットワーク接続を確認して、もう一度お試しください。",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "データ管理",
   "settingsGameDir": "ゲームフォルダ",
   "@settingsGameDir": {

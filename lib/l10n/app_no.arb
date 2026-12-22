@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "Konverteringen mislyktes. Dataene er uendret. Sjekk tilkoblingen og prøv igjen.",
   "settingsDataLanguageUnifyPartialFailed": "Kontoer som ikke kunne konverteres: {failed}. Dataene deres er uendret. Sjekk tilkoblingen og prøv igjen.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "Databehandling",
   "settingsGameDir": "Spillmappe",
   "@settingsGameDir": {

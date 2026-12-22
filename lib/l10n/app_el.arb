@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "Η μετατροπή απέτυχε, τα δεδομένα δεν άλλαξαν. Ελέγξτε το δίκτυό σας και δοκιμάστε ξανά.",
   "settingsDataLanguageUnifyPartialFailed": "Λογαριασμοί που δεν μετατράπηκαν: {failed}. Τα δεδομένα τους δεν άλλαξαν. Ελέγξτε το δίκτυό σας και δοκιμάστε ξανά.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "Διαχείριση δεδομένων",
   "settingsGameDir": "Φάκελος παιχνιδιού",
   "@settingsGameDir": {

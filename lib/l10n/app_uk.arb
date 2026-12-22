@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "Не вдалося перетворити, дані не змінено. Перевірте підключення і спробуйте знову.",
   "settingsDataLanguageUnifyPartialFailed": "Не вдалося перетворити акаунтів: {failed}. Їхні дані не змінено. Перевірте підключення і спробуйте знову.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "Керування даними",
   "settingsGameDir": "Папка гри",
   "@settingsGameDir": {

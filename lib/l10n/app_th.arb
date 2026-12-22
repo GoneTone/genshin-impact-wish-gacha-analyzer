@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "การแปลงล้มเหลว ข้อมูลไม่มีการเปลี่ยนแปลง กรุณาตรวจสอบเครือข่ายแล้วลองใหม่อีกครั้ง",
   "settingsDataLanguageUnifyPartialFailed": "การแปลงล้มเหลว {failed} บัญชี ข้อมูลของบัญชีดังกล่าวไม่มีการเปลี่ยนแปลง กรุณาตรวจสอบเครือข่ายแล้วลองใหม่อีกครั้ง",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "จัดการข้อมูล",
   "settingsGameDir": "โฟลเดอร์เกม",
   "@settingsGameDir": {

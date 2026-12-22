@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "La conversión falló, los datos no se modificaron. Comprueba tu conexión e inténtalo de nuevo.",
   "settingsDataLanguageUnifyPartialFailed": "Cuentas que no se pudieron convertir: {failed}. Sus datos no se modificaron. Comprueba tu conexión e inténtalo de nuevo.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "Gestión de datos",
   "settingsGameDir": "Carpeta del juego",
   "@settingsGameDir": {

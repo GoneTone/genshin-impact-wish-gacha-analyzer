@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "فشل التحويل ولم تتغير البيانات. تحقّق من اتصالك وحاول مجددًا.",
   "settingsDataLanguageUnifyPartialFailed": "عدد الحسابات التي فشل تحويلها: {failed}. لم تتغير بياناتها. تحقّق من اتصالك وحاول مجددًا.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "إدارة البيانات",
   "settingsGameDir": "مجلد اللعبة",
   "@settingsGameDir": {

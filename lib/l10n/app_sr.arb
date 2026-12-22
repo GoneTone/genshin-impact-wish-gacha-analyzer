@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "Претварање није успело, подаци нису промењени. Проверите везу и покушајте поново.",
   "settingsDataLanguageUnifyPartialFailed": "Налози који нису претворени: {failed}. Њихови подаци нису промењени. Проверите везу и покушајте поново.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "Управљање подацима",
   "settingsGameDir": "Фасцикла игре",
   "@settingsGameDir": {
