@@ -1394,7 +1394,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "무선 디버깅에 연결하지 못했습니다. 페어링이 만료되었을 수 있으니 다시 페어링해 주세요. 그래도 안 되면 이 기기는 자동 읽기를 지원하지 않을 수 있습니다. 대신 URL을 직접 입력하세요.",
+  "logUnavailableAdbFailed": "무선 디버깅에 연결하지 못했습니다. 취소한 후 다시 업데이트해 주세요. 계속 연결되지 않으면 페어링이 만료되었을 수 있으니 다시 페어링해 주세요. 그래도 안 되면 이 기기는 자동 읽기를 지원하지 않을 수 있습니다. 대신 URL을 직접 입력하세요.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },

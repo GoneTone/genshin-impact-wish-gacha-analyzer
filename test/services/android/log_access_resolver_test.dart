@@ -183,7 +183,62 @@ void main() {
       final r = await res.resolve() as LogAccessBlocked;
       expect(r.reason, LogAccessUnavailable.adbConnectFailed);
       expect(platform.discoverCalls, res.discoverAttempts);
-      expect(platform.adbWifiWrites, [true, false]);
+      expect(platform.adbWifiWrites, [true, false, true, false]);
+    });
+
+    test(
+      'restarts wireless debugging when NSD keeps finding nothing',
+      () async {
+        // 系統的 mDNS 服務還沒啟動時，adbd 登記失敗就不會再公布連接埠；要關掉再打開才會重新登記。
+        platform
+          ..adbWifiOn = true
+          ..discoveries.addAll([[], []])
+          ..ports = [37000];
+        expect(await resolver().discoverConnectPorts(), [37000]);
+        expect(platform.adbWifiWrites, [false, true]);
+        expect(platform.discoverCalls, 3);
+      },
+    );
+
+    test('restarts wireless debugging only once', () async {
+      platform
+        ..adbWifiOn = true
+        ..ports = [];
+      final res = resolver();
+      expect(await res.discoverConnectPorts(), isEmpty);
+      expect(platform.adbWifiWrites, [false, true]);
+      expect(platform.discoverCalls, res.discoverAttempts);
+    });
+
+    test('does not turn on wireless debugging that is off', () async {
+      platform.ports = [];
+      expect(await resolver().discoverConnectPorts(), isEmpty);
+      expect(platform.adbWifiWrites, isEmpty);
+    });
+
+    test(
+      'keeps searching when it may not restart wireless debugging',
+      () async {
+        platform
+          ..adbWifiOn = true
+          ..canWriteSettings = false
+          ..discoveries.addAll([[], []])
+          ..ports = [37000];
+        expect(await resolver().discoverConnectPorts(), [37000]);
+        expect(platform.adbWifiWrites, isEmpty);
+      },
+    );
+
+    test('abort stops the search without a restart', () async {
+      platform
+        ..adbWifiOn = true
+        ..ports = [];
+      expect(
+        await resolver().discoverConnectPorts(isAborted: () => true),
+        isEmpty,
+      );
+      expect(platform.adbWifiWrites, isEmpty);
+      expect(platform.discoverCalls, 1);
     });
 
     test('abort during the retry wait stops further attempts', () {

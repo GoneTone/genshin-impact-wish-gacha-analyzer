@@ -1394,7 +1394,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "Kan geen verbinding maken met draadloze foutopsporing. De koppeling is mogelijk verlopen; koppel opnieuw. Werkt het nog steeds niet? Dan ondersteunt dit apparaat automatisch uitlezen mogelijk niet. Voer de URL in plaats daarvan handmatig in.",
+  "logUnavailableAdbFailed": "Kan geen verbinding maken met draadloze foutopsporing. Annuleer en werk opnieuw bij. Als het blijft mislukken, is de koppeling mogelijk verlopen; koppel opnieuw. Werkt het nog steeds niet? Dan ondersteunt dit apparaat automatisch uitlezen mogelijk niet. Voer de URL in plaats daarvan handmatig in.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },

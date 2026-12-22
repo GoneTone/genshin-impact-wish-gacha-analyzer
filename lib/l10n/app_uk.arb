@@ -1394,7 +1394,7 @@
   "@logSamsungAutoBlockerHint": {
     "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
   },
-  "logUnavailableAdbFailed": "Не вдалося підключитися до налагодження через Wi‑Fi. Можливо, підключення застаріло — виконайте його знову. Якщо це не допомогло, можливо, пристрій не підтримує автоматичне зчитування. Введіть URL вручну.",
+  "logUnavailableAdbFailed": "Не вдалося підключитися до налагодження через Wi‑Fi. Скасуйте й оновіть ще раз. Якщо підключитися ніяк не вдається, можливо, підключення застаріло — виконайте його знову. Якщо це не допомогло, можливо, пристрій не підтримує автоматичне зчитування. Введіть URL вручну.",
   "@logUnavailableAdbFailed": {
     "description": "Reason shown when connecting to wireless debugging failed"
   },
