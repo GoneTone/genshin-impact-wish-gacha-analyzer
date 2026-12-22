@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "La conversió ha fallat, les dades no han canviat. Comprova la xarxa i torna-ho a provar.",
   "settingsDataLanguageUnifyPartialFailed": "Comptes que no s'han pogut convertir: {failed}. Les seves dades no han canviat. Comprova la xarxa i torna-ho a provar.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "Gestió de dades",
   "settingsGameDir": "Carpeta del joc",
   "@settingsGameDir": {
