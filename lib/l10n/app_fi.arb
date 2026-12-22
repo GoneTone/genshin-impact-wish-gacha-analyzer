@@ -414,6 +414,14 @@
   },
   "settingsDataLanguageUnifyFailed": "Muunnos epäonnistui, tietoja ei muutettu. Tarkista verkkoyhteytesi ja yritä uudelleen.",
   "settingsDataLanguageUnifyPartialFailed": "Tilit, joiden muunnos epäonnistui: {failed}. Niiden tietoja ei muutettu. Tarkista verkkoyhteytesi ja yritä uudelleen.",
+  "@settingsDataLanguageUnifyPartialFailed": {
+    "description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "settingsDataManagement": "Tietojen hallinta",
   "settingsGameDir": "Pelikansio",
   "@settingsGameDir": {
