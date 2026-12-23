@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
 
@@ -43,6 +45,36 @@ double? _fontSizeOf(WidgetTester tester, String text) {
     visit((element.widget as RichText).text, null);
   }
   return found;
+}
+
+/// 回傳滑鼠移到 [position] 時顯示的游標。
+Future<MouseCursor?> _cursorAt(WidgetTester tester, Offset position) async {
+  final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+  await mouse.addPointer(location: Offset.zero);
+  await mouse.moveTo(position);
+  await tester.pump();
+  final cursor = RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(
+    1,
+  );
+  await mouse.removePointer();
+  return cursor;
+}
+
+/// 回傳畫面上第一段 [text] 所在的範圍（全域座標）。
+Rect _rectOf(WidgetTester tester, String text) {
+  for (final element in find.byType(RichText).evaluate()) {
+    final paragraph = element.renderObject! as RenderParagraph;
+    final start = paragraph.text.toPlainText().indexOf(text);
+    if (start < 0) continue;
+    return paragraph
+        .getBoxesForSelection(
+          TextSelection(baseOffset: start, extentOffset: start + text.length),
+        )
+        .first
+        .toRect()
+        .shift(paragraph.localToGlobal(Offset.zero));
+  }
+  throw StateError('text not found: $text');
 }
 
 /// 測試用的 release 頁網址。
@@ -373,6 +405,56 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(launcher.launched, ['https://x.test/win', 'https://x.test/play']);
+  });
+
+  testWidgets('滑鼠游標：文字為選取、連結與徽章為手指、空白處為箭頭', (tester) async {
+    await _pumpNotes(
+      tester,
+      'Short text\n\n'
+      '- Bullet [docs](https://x.test/docs) and **[bold](https://x.test/b)**\n\n'
+      '`code` https://x.test/plain\n\n'
+      '<a href="https://x.test/win"><img src="https://example.invalid/w.svg" '
+      'alt="Download for Windows" height="80"></a>',
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(seconds: 1)),
+    );
+    await tester.pumpAndSettle();
+
+    final text = _rectOf(tester, 'Short text');
+    final cursors = {
+      'text': await _cursorAt(tester, text.center),
+      'code': await _cursorAt(tester, _rectOf(tester, 'code').center),
+      'right of text': await _cursorAt(
+        tester,
+        text.centerRight + const Offset(100, 0),
+      ),
+      'below text': await _cursorAt(
+        tester,
+        text.bottomLeft + const Offset(5, 6),
+      ),
+      'link': await _cursorAt(tester, _rectOf(tester, 'docs').center),
+      'bold link': await _cursorAt(tester, _rectOf(tester, 'bold').center),
+      'plain url': await _cursorAt(
+        tester,
+        _rectOf(tester, 'x.test/plain').center,
+      ),
+      'badge': await _cursorAt(
+        tester,
+        tester.getCenter(find.text('Download for Windows')),
+      ),
+    };
+
+    expect(cursors, {
+      'text': SystemMouseCursors.text,
+      'code': SystemMouseCursors.text,
+      'right of text': SystemMouseCursors.basic,
+      'below text': SystemMouseCursors.basic,
+      'link': SystemMouseCursors.click,
+      'bold link': SystemMouseCursors.click,
+      'plain url': SystemMouseCursors.click,
+      'badge': SystemMouseCursors.click,
+    });
   });
 
   testWidgets('標題字級依序為 22／18／16，正文 14', (tester) async {
