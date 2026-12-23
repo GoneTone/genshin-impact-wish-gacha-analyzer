@@ -6,7 +6,8 @@ run-name: release ${{ inputs.tag }}
 #   build-windows／build-android：同時建置該 commit（版本號只在 runner 上改），產物存成 workflow artifact。
 #   publish：兩邊都成功才執行，推版本號 commit 到 master、建 GitHub Release 草稿、上傳 AAB 到 Play 內部測試軌道。
 # 任一邊建置失敗時什麼都不發佈；修好後在 run 頁面按「Re-run failed jobs」只重跑失敗的那邊，成功後 publish 會接著跑。
-# Play 的「新功能」由維護者在 Play Console 升級正式版時手動填寫。
+# 更新內容（github_notes、play_notes_en、play_notes_zh）選填：有給就填進 GitHub 草稿最上方與 Play 的「新功能」，留空則由維護者手動填寫。
+# 網頁的 Run workflow 表單是單行欄位，貼多行內容會失去換行，要用 gh 帶檔案執行（見 docs/release.md）。
 # 預覽版（-rc.N）只留在內部測試，不要升級正式版（App 內查 GitHub 更新說明時會略過預覽版）。
 
 on:
@@ -20,6 +21,15 @@ on:
         description: 'Mark as pre-release'
         type: boolean
         default: false
+      github_notes:
+        description: 'GitHub release notes (optional; leave empty here, multi-line text needs the gh command)'
+        type: string
+      play_notes_en:
+        description: 'Google Play what''s new, en-US (optional; leave empty here, use the gh command)'
+        type: string
+      play_notes_zh:
+        description: 'Google Play what''s new, zh-TW (optional; leave empty here, use the gh command)'
+        type: string
 
 permissions:
   contents: read
@@ -61,6 +71,24 @@ jobs:
           "pubspec_version=$semver+${{ github.run_number }}" | Out-File $env:GITHUB_OUTPUT -Append
           "base_sha=$sha" | Out-File $env:GITHUB_OUTPUT -Append
           Write-Host "Base commit: $sha"
+
+      # Play 每種語言上限 500 字元，超過時上傳會被拒絕；在建置前就擋下來。
+      - name: Check Play release notes
+        shell: pwsh
+        env:
+          PLAY_NOTES_EN: ${{ inputs.play_notes_en }}
+          PLAY_NOTES_ZH: ${{ inputs.play_notes_zh }}
+        run: |
+          $lengths = foreach ($name in 'PLAY_NOTES_EN', 'PLAY_NOTES_ZH') {
+            $text = "$([Environment]::GetEnvironmentVariable($name))".Replace("`r", '').Trim()
+            $length = @($text.EnumerateRunes()).Count
+            Write-Host "${name}: $length characters"
+            if ($length -gt 500) { throw "$name has $length characters; Google Play allows at most 500" }
+            $length
+          }
+          if (($lengths[0] -eq 0) -ne ($lengths[1] -eq 0)) {
+            throw 'play_notes_en and play_notes_zh must be given together'
+          }
 
   build-windows:
     needs: prepare
@@ -395,6 +423,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ inputs.tag }}
           PRERELEASE: ${{ inputs.prerelease }}
+          RELEASE_NOTES: ${{ inputs.github_notes }}
         run: |
           $tag = $env:TAG
           # inputs.prerelease 是 workflow_dispatch boolean，傳進環境變數後是字串 "true"/"false"，故用字串比較
@@ -415,8 +444,8 @@ jobs:
 
             # 在自動產生的 What's Changed 上下用 `---` 包夾，並於底部附上固定文案
             # （下載徽章／翻譯邀請／防毒說明，維護於 .github/release-footer.md）。
-            # 上方分隔線預留給維護者編輯 draft 時手動補上的版本說明文案，使最終結構為：
-            #   [手動版本說明]\n\n---\n\n## What's Changed ...\n\n---\n\n[footer]
+            # 上方分隔線之前是 github_notes 的版本說明；沒給時留空，由維護者編輯 draft 時手動補上，使最終結構為：
+            #   [版本說明]\n\n---\n\n## What's Changed ...\n\n---\n\n[footer]
             # ConvertFrom-Json 取 body 為單一字串，避免 pwsh 把多行 stdout 切成陣列。
             # TrimEnd 去掉上游可能帶的尾換行，確保與 `---` 之間固定剛好一個空行。
             $generated = (gh release view "$tag" --json body | ConvertFrom-Json).body.TrimEnd()
@@ -424,12 +453,28 @@ jobs:
             # footer 的 Windows 下載徽章直接連到這個版本的安裝檔；草稿沒有 tag，Publish 後網址才有效。
             $installerUrl = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$tag/$([uri]::EscapeDataString($env:INSTALLER_NAME))"
             $footer = $footer.Replace('{{INSTALLER_URL}}', $installerUrl)
+            $notes = "$env:RELEASE_NOTES".Replace("`r", '').Trim()
+            if ($notes) { $notes += "`n`n" }
             $bodyFile = Join-Path $env:RUNNER_TEMP "release_body.md"
-            Set-Content -Path $bodyFile -Value "---`n`n$generated`n`n---`n`n$footer" -Encoding UTF8 -NoNewline
+            Set-Content -Path $bodyFile -Value "$notes---`n`n$generated`n`n---`n`n$footer" -Encoding UTF8 -NoNewline
             gh release edit "$tag" --notes-file $bodyFile
           }
 
       # === D. Upload to Play ========================================
+      - name: Write Play release notes
+        id: whatsnew
+        if: inputs.play_notes_en != ''
+        shell: pwsh
+        env:
+          PLAY_NOTES_EN: ${{ inputs.play_notes_en }}
+          PLAY_NOTES_ZH: ${{ inputs.play_notes_zh }}
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'whatsnew'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Set-Content (Join-Path $dir 'whatsnew-en-US') -Value $env:PLAY_NOTES_EN.Replace("`r", '').Trim() -Encoding UTF8 -NoNewline
+          Set-Content (Join-Path $dir 'whatsnew-zh-TW') -Value $env:PLAY_NOTES_ZH.Replace("`r", '').Trim() -Encoding UTF8 -NoNewline
+          "dir=$dir" | Out-File $env:GITHUB_OUTPUT -Append
+
       - name: Upload to Play internal track
         # 這一步拿得到 Play 服務帳戶金鑰，釘在 commit 上，避免 tag 被改指向別的程式碼。
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
@@ -441,6 +486,8 @@ jobs:
           tracks: internal
           # 直接推出給內部測試人員；Play 只在 App 從沒推出過任何版本時要求 draft，第一版由維護者手動上傳並推出。
           status: completed
+          # 沒給更新內容時是空字串，action 會略過。
+          whatsNewDirectory: ${{ steps.whatsnew.outputs.dir }}
 
       # === E. Step summary ==========================================
       - name: Write step summary
@@ -467,5 +514,5 @@ jobs:
           - **Size**: $([math]::Round((Get-Item $aab).Length / 1MB, 2)) MB
           - **SHA-256**: ``$((Get-FileHash $aab -Algorithm SHA256).Hash)``
           - **Play track**: internal (completed)
-          - Next: fill in "What's new" and promote to production in Play Console (stable tags only)
+          - Next: check "What's new" and promote to production in Play Console (stable tags only)
           "@ | Out-File $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
